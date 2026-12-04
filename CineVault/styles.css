@@ -3348,3 +3348,101 @@ button, a, input, select, textarea { touch-action: manipulation; }
     outline-width: 3px;
   }
 }
+/* =========================================================
+   AUTOMATED BUTTON CENTERING & DYNAMIC ISLAND STATUS
+   ========================================================= */
+
+/* Center all buttons & icons */
+button,
+.btn,
+.btn-ios-blue,
+.btn-gold,
+.btn-ios-tinted,
+.btn-danger,
+.btn-circle-icon,
+.btn-circle,
+.btn-hero-play,
+.btn-hero-info,
+.btn-mini-play,
+.btn-mini-icon,
+.status-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
+}
+
+.btn-circle-icon,
+.btn-circle,
+.btn-mini-icon {
+  padding: 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.2;
+}
+
+/* Dynamic Island: expanded with live status text while loading */
+.dynamic-island {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto !important;
+  min-width: 32px;
+  max-width: 260px;
+  height: 30px !important;
+  padding: 0 13px !important;
+  border-radius: 999px;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dynamic-island #statusText {
+  display: inline-block !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dynamic Island: collapsed into a green dot once everything is loaded */
+.dynamic-island.is-ready {
+  width: 14px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  padding: 0 !important;
+  gap: 0;
+  background: rgba(52, 199, 89, 0.18);
+  border-color: rgba(52, 199, 89, 0.55);
+  box-shadow: 0 0 10px rgba(52, 199, 89, 0.45);
+}
+
+.dynamic-island.is-ready #statusText {
+  display: none !important;
+}
+
+.dynamic-island.is-ready .dot {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  background: var(--ios-green, #34c759);
+  box-shadow: 0 0 8px var(--ios-green, #34c759);
+}
+
+@media (max-width: 600px) {
+  .dynamic-island {
+    max-width: 170px;
+    padding: 0 10px !important;
+  }
+  .dynamic-island.is-ready {
+    flex: 0 0 14px;
+    padding: 0 !important;
+  }
+}
