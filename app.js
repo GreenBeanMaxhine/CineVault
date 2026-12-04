@@ -50,11 +50,11 @@ function dehydrateMovie(m){
 
     // Owner-supplied poster artwork for titles whose automatic poster lookup failed.
     const POSTER_OVERRIDES = {
-      "drv-385": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBGAgwq6drI0FyImcYEbCnLVIgphuu_c9mxTJrUIvj_g\u0026s=10", // Evil Bong 1
-      "drv-439": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg35HLMZaRH17riWQEigYupKh8UAWpdBszVEu5-BUY8A\u0026s=10", // Pokémon Camp Pikachu
-      "drv-600": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ6FUvzyS5do4iy9ytFG3yJl9uoLiudgcTTY3_Q9Gtbw\u0026s=10", // Legend of the Northwest
-      "drv-741": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQnVr6RCGQ_bUGANHK5oEpvPMymZK5pGrbzY3zhDlkEA\u0026s=10", // Clownado
-      "drv-946": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsDTgNtcykkDFAShVMVb_K7y40u1npB2sG1NoaWEAA9Q\u0026s=10" // Hustler Dreams
+      "drv-285": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBGAgwq6drI0FyImcYEbCnLVIgphuu_c9mxTJrUIvj_g\u0026s=10", // Evil Bong 1
+      "drv-339": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg35HLMZaRH17riWQEigYupKh8UAWpdBszVEu5-BUY8A\u0026s=10", // Pokémon Camp Pikachu
+      "drv-498": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ6FUvzyS5do4iy9ytFG3yJl9uoLiudgcTTY3_Q9Gtbw\u0026s=10", // Legend of the Northwest
+      "drv-639": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQnVr6RCGQ_bUGANHK5oEpvPMymZK5pGrbzY3zhDlkEA\u0026s=10", // Clownado
+      "drv-844": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsDTgNtcykkDFAShVMVb_K7y40u1npB2sG1NoaWEAA9Q\u0026s=10" // Hustler Dreams
     };
 
     const deletedSet = new Set(deletedIds);
@@ -2799,35 +2799,4 @@ function dehydrateMovie(m){
     hydrateTop10Ratings();
     hydrateAllPosters(false);
     hydrateMissingDescriptions();
-  /* =========================================================
-   AUTOMATED DYNAMIC ISLAND OBSERVER (AUTO-COLLAPSE TO GREEN DOT)
-   ========================================================= */
-(function initAutoDynamicIsland() {
-  const capsule = document.getElementById("posterStatus");
-  const statusDot = document.getElementById("statusDot");
-  const statusText = document.getElementById("statusText");
-  if (!capsule || !statusDot || !statusText) return;
-
-  function syncCapsuleState() {
-    const text = (statusText.textContent || "").trim();
-    const isDone = statusDot.classList.contains("done") || /ready|verified/i.test(text);
-    const hasError = statusDot.classList.contains("error") || /broken/i.test(text);
-
-    capsule.title = text || "Library status";
-
-    if (isDone && !hasError) {
-      statusDot.classList.add("done");
-      capsule.classList.add("is-ready");
-    } else {
-      capsule.classList.remove("is-ready");
-    }
-  }
-
-  // Watch for any text or class changes made by hydrateAllPosters / scanAllDriveLinks
-  const observer = new MutationObserver(syncCapsuleState);
-  observer.observe(statusText, { childList: true, characterData: true, subtree: true });
-  observer.observe(statusDot, { attributes: true, attributeFilter: ["class"] });
-
-  // Run initial check
-  syncCapsuleState();
-})();
+  
