@@ -2799,4 +2799,35 @@ function dehydrateMovie(m){
     hydrateTop10Ratings();
     hydrateAllPosters(false);
     hydrateMissingDescriptions();
-  
+  /* =========================================================
+   AUTOMATED DYNAMIC ISLAND OBSERVER (AUTO-COLLAPSE TO GREEN DOT)
+   ========================================================= */
+(function initAutoDynamicIsland() {
+  const capsule = document.getElementById("posterStatus");
+  const statusDot = document.getElementById("statusDot");
+  const statusText = document.getElementById("statusText");
+  if (!capsule || !statusDot || !statusText) return;
+
+  function syncCapsuleState() {
+    const text = (statusText.textContent || "").trim();
+    const isDone = statusDot.classList.contains("done") || /ready|verified/i.test(text);
+    const hasError = statusDot.classList.contains("error") || /broken/i.test(text);
+
+    capsule.title = text || "Library status";
+
+    if (isDone && !hasError) {
+      statusDot.classList.add("done");
+      capsule.classList.add("is-ready");
+    } else {
+      capsule.classList.remove("is-ready");
+    }
+  }
+
+  // Watch for any text or class changes made by hydrateAllPosters / scanAllDriveLinks
+  const observer = new MutationObserver(syncCapsuleState);
+  observer.observe(statusText, { childList: true, characterData: true, subtree: true });
+  observer.observe(statusDot, { attributes: true, attributeFilter: ["class"] });
+
+  // Run initial check
+  syncCapsuleState();
+})();
