@@ -3283,7 +3283,7 @@ const RAW_MOVIES = [
     "genre": "Horror",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Z1709P16r9X4THrhcrAE0nb8cUB7RDyO/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/2jQ28K8yD6d7b1eC2uL8zY5pW1x.jpg",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTQ5OTk5MDY2OF5BMl5BanBnXkFtZTgwMzEzMTA2MDE@._V1_.jpg",
     "notes": "",
     "description": "A group of friends discovers a mysterious bong that brings an unusual supernatural presence into their lives."
   },
@@ -3931,7 +3931,7 @@ const RAW_MOVIES = [
     "genre": "Animation",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1FZQRsodI7ar8cKSJNG4qlmw15rpgBSsZ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/5n8y7sP2L3V0xZ9qK4mR1wT6vB8.jpg",
+    "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg35HLMZaRH17riWQEigYupKh8UAWpdBszVEu5-BUY8A&s=10",
     "notes": "",
     "description": "The Pichu Brothers fall off their train and land in a forest, where they meet Pikachu, Totodile and friends who are camping by a waterfall, and everyone teams up to help them get back to their train."
   },
@@ -5811,7 +5811,7 @@ const RAW_MOVIES = [
     "id": "drv-485",
     "title": "Legend of the Northwest",
     "type": "movie",
-    "year": 2013,
+    "year": 1978,
     "genre": "Drama",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/17gQID5uDhAnDnHQ5c4OP9u-pDBzx8UJl/view?usp=drivesdk",
@@ -7507,7 +7507,7 @@ const RAW_MOVIES = [
     "genre": "Horror",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1YzlEFWU49VfJO50oe90hstLVo5fhEKPd/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/8kM1nJ9vP4xR2tL7wQ5zC3yH6fG.jpg",
+    "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVKGMr9io3N_W9JdPC02HwuIxpy2VEkNGQW2v2XmKvnVobVx9KKgnXOtyO&s=10",
     "notes": "",
     "description": "A strange storm brings a supernatural clown into a small community, where a group of people struggles to understand and survive the chaos."
   },
