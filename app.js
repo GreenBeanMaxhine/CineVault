@@ -1603,9 +1603,115 @@ function dehydrateMovie(m){
       hydrateAllPosters(false);
     }
 
-    function refreshAllPosters() {
-      hydrateAllPosters(true);
+    async function refreshAllDescriptions() {
+  const builtInIds = new Set(RAW_MOVIES.map(item => item.id));
+
+  // Refresh descriptions for built-in movies, not shows or user-added titles.
+  const pending = library.filter(item =>
+    item.type !== "show" &&
+    builtInIds.has(item.id)
+  );
+
+  let updated = 0;
+  let failed = 0;
+
+  const batchSize = 4;
+
+  for (let i = 0; i < pending.length; i += batchSize) {
+    const batch = pending.slice(i, i + batchSize);
+
+    await Promise.all(batch.map(async item => {
+      try {
+        const description = await fetchTmdbDescription(item);
+
+        if (description) {
+          item.description = description;
+          descriptionCache[item.id] = description;
+
+          const saved = userState[item.id] || {};
+          userState[item.id] = {
+            ...saved,
+            customDescription: description
+          };
+
+          const customRec = customItems.find(entry => entry.id === item.id);
+          if (customRec) customRec.description = description;
+
+          updated++;
+        } else {
+          failed++;
+        }
+      } catch (error) {
+        failed++;
+      }
+    }));
+
+    // Save progress after each batch.
+    try {
+      localStorage.setItem(
+        DESCRIPTION_CACHE_KEY,
+        JSON.stringify(descriptionCache)
+      );
+
+      localStorage.setItem(
+        STATE_CACHE_KEY,
+        JSON.stringify(userState)
+      );
+
+      saveCustomItems();
+    } catch (error) {}
+
+    renderCatalog();
+
+    if (spotlightItem) {
+      renderSpotlight();
     }
+  }
+
+  return { updated, failed };
+}
+
+
+async function refreshAllPosters() {
+  const button = document.querySelector(
+    'button[onclick*="refreshAllPosters()"]'
+  );
+
+  const originalLabel = button?.querySelector("span:first-child")?.textContent;
+
+  if (button) {
+    button.disabled = true;
+
+    const label = button.querySelector("span:first-child");
+    if (label) label.textContent = "Refreshing Posters & Descriptions...";
+  }
+
+  try {
+    // First refresh all posters.
+    await hydrateAllPosters(true);
+
+    // Then refresh movie descriptions.
+    const results = await refreshAllDescriptions();
+
+    showToast(
+      `Refresh complete! Updated ${results.updated} descriptions. ${results.failed} could not be matched.`
+    );
+
+  } catch (error) {
+    console.error("Artwork refresh error:", error);
+    showToast("Something went wrong while refreshing artwork.");
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+
+      const label = button.querySelector("span:first-child");
+      if (label && originalLabel) {
+        label.textContent = originalLabel;
+      }
+    }
+  }
+}
 
     function updateCardPosterDOM(id, url) {
       document.querySelectorAll(`[data-poster-img="${id}"]`).forEach((img) => {
