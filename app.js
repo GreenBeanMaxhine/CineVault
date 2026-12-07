@@ -48,14 +48,6 @@ function dehydrateMovie(m){
       }
     } catch (e) {}
 
-    // Owner-supplied poster artwork for titles whose automatic poster lookup failed.
-    const POSTER_OVERRIDES = {
-      "drv-285": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBGAgwq6drI0FyImcYEbCnLVIgphuu_c9mxTJrUIvj_g\u0026s=10", // Evil Bong 1
-      "drv-339": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg35HLMZaRH17riWQEigYupKh8UAWpdBszVEu5-BUY8A\u0026s=10", // Pokémon Camp Pikachu
-      "drv-498": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ6FUvzyS5do4iy9ytFG3yJl9uoLiudgcTTY3_Q9Gtbw\u0026s=10", // Legend of the Northwest
-      "drv-639": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQnVr6RCGQ_bUGANHK5oEpvPMymZK5pGrbzY3zhDlkEA\u0026s=10", // Clownado
-      "drv-844": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsDTgNtcykkDFAShVMVb_K7y40u1npB2sG1NoaWEAA9Q\u0026s=10" // Hustler Dreams
-    };
 
     const deletedSet = new Set(deletedIds);
 
@@ -67,7 +59,7 @@ function dehydrateMovie(m){
           ...item,
           driveUrl: saved.customDriveUrl || item.driveUrl,
           status: saved.status || item.status || "unwatched",
-          poster: saved.customPoster || POSTER_OVERRIDES[item.id] || posterCache[item.id] || item.poster || "",
+          poster: saved.customPoster || posterCache[item.id] || item.poster || "",
           description: saved.customDescription !== undefined ? saved.customDescription : (item.description || "")
         };
       });
@@ -1531,7 +1523,7 @@ function dehydrateMovie(m){
         if (!item.poster) continue;
         const identity = posterIdentity(item.poster);
         if (!identity) continue;
-        if (seenPosterIdentities.has(identity) && !userState[item.id]?.customPoster && !POSTER_OVERRIDES[item.id]) {
+        if (seenPosterIdentities.has(identity) && !userState[item.id]?.customPoster) {
           item.poster = "";
           delete posterCache[item.id];
           removedDuplicatePoster = true;
