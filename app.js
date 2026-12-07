@@ -20,6 +20,16 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
+    const APP_BUILD_VERSION = "2026.12.07.1";
+    const APP_VERSION_KEY = "cinevault_app_version";
+
+    try {
+      if (localStorage.getItem(APP_VERSION_KEY) !== APP_BUILD_VERSION) {
+        localStorage.removeItem("cinevault_descriptions_v1");
+        localStorage.removeItem("cinevault_tmdb_top10_ratings_v1");
+        localStorage.setItem(APP_VERSION_KEY, APP_BUILD_VERSION);
+      }
+    } catch (e) {}
 
     let tmdbApiKey = "";
     let posterCache = {};
@@ -2040,83 +2050,118 @@ async function refreshAllPosters() {
     ];
     const GENERIC_NOTES = /^(tv special|full drive series folder|chapter|season|miniseries|tv miniseries|ova|anime|\d{4} miniseries)/i;
 
-    const TOP10_RATING_CACHE_KEY = "cinevault_tmdb_top10_ratings_v1";
-    const TOP10_RATING_CACHE_TTL = 12 * 60 * 60 * 1000;
-    let top10RatingCache = {};
-    try { top10RatingCache = JSON.parse(localStorage.getItem(TOP10_RATING_CACHE_KEY) || "{}"); } catch (e) {}
-    let top10HydrationPromise = null;
+    const STOP_WORDS = new Set([
+      "the", "and", "for", "with", "from", "into", "that", "this", "movie",
+      "part", "vol", "volume", "edition", "extended", "directors", "cut", "eng", "dub"
+    ]);
 
-    function getRatedTop10Items() {
-      const ranked = library
+    function extractKeywords(text) {
+      return normalizeCompareStr(text)
+        .split(" ")
+        .filter((w) => w.length >= 4 && !STOP_WORDS.has(w));
+    }
+
+    function getBaseFranchiseName(title) {
+      return normalizeCompareStr(cleanTitleForSearch(title))
+        .replace(/\b(?:part\s*)?(?:1|2|3|4|5|6|7|8|9|10|i|ii|iii|iv|v)\b$/g, "")
+        .trim();
+    }
+
+    function getTop10Items() {
+      return library
         .filter((m) => m.type !== "show" && linkHealth[m.id] !== "flagged")
-        .map((m) => ({ item: m, rating: top10RatingCache[m.id] }))
-        .filter((entry) => entry.rating && Number(entry.rating.vote_average) >= 6.5 && Number(entry.rating.vote_count) >= 100)
-        .sort((a, b) => Number(b.rating.vote_average) - Number(a.rating.vote_average)
-          || Number(b.rating.vote_count) - Number(a.rating.vote_count)
-          || String(a.item.title).localeCompare(String(b.item.title)))
+        .map((m) => {
+          let score = 0;
+          if (userState[m.id]?.watchlist) score += 25;
+          if (m.status === "watched") score += 10;
+          if (m.poster) score += 15;
+          if (m.description) score += 10;
+          if (m.quality === "4K" || m.quality === "1080p") score += 5;
+          score += Math.min(20, Math.max(0, ((m.year || 2000) - 1990) * 0.5));
+          return { item: m, score };
+        })
+        .sort((a, b) => b.score - a.score || (b.item.year || 0) - (a.item.year || 0))
         .slice(0, 10)
         .map((entry) => entry.item);
-      return ranked;
     }
 
-    function top10TitleMatch(candidate, item) {
-      const candidateTitle = candidate.title || candidate.original_title || "";
-      const candidateYear = candidate.release_date ? parseInt(candidate.release_date.slice(0, 4), 10) : null;
-      const itemYear = parseInt(item.year, 10) || null;
-      const yearOkay = !candidateYear || !itemYear || Math.abs(candidateYear - itemYear) <= 2;
-      return yearOkay && tmdbTitleSimilarity(candidateTitle, item.title) >= 0.86;
-    }
+    function getPersonalizedNextWatch() {
+      const heroId = spotlightItem ? spotlightItem.id : null;
+      const history = library.filter(
+        (m) =>
+          m.status === "watched" ||
+          m.status === "watching" ||
+          Boolean(userState[m.id]?.watchlist)
+      );
 
-    async function hydrateTop10Ratings() {
-      if (top10HydrationPromise) return top10HydrationPromise;
-      top10HydrationPromise = (async () => {
-        if (!tmdbApiKey) return;
-        const now = Date.now();
-        const cachedAt = Number(top10RatingCache._updatedAt || 0);
-        if (cachedAt && now - cachedAt < TOP10_RATING_CACHE_TTL && getRatedTop10Items().length >= Math.min(10, library.filter((m) => m.type !== "show").length)) return;
+      const genreWeights = {};
+      const keywordWeights = {};
+      const watchedFranchises = new Set();
+      let yearSum = 0;
+      let yearCount = 0;
 
-        const movies = library.filter((m) => m.type !== "show" && linkHealth[m.id] !== "flagged");
-        const matched = new Set();
-        const collectPages = async (minimumVotes, pageCount) => {
-          for (let page = 1; page <= pageCount; page++) {
-            const params = new URLSearchParams({
-              api_key: tmdbApiKey,
-              language: "en-US",
-              sort_by: "vote_average.desc",
-              include_adult: "false",
-              include_video: "false",
-              "vote_count.gte": String(minimumVotes),
-              page: String(page)
-            });
-            const data = await fetchJsonWithTimeout(`https://api.themoviedb.org/3/discover/movie?${params.toString()}`, 10000);
-            if (!data || !Array.isArray(data.results)) break;
-            for (const candidate of data.results) {
-              if (Number(candidate.vote_average) < 6.5 || Number(candidate.vote_count) < minimumVotes) continue;
-              for (const item of movies) {
-                if (matched.has(item.id) || !top10TitleMatch(candidate, item)) continue;
-                top10RatingCache[item.id] = {
-                  vote_average: Number(candidate.vote_average),
-                  vote_count: Number(candidate.vote_count),
-                  tmdb_id: candidate.id,
-                  matched_title: candidate.title || candidate.original_title || ""
-                };
-                matched.add(item.id);
-              }
-            }
-            // Stop early once the vault has enough well-supported candidates.
-            if (getRatedTop10Items().length >= 10) break;
+      for (const item of history) {
+        const weight =
+          item.status === "watched" ? 3 : item.status === "watching" ? 2.5 : 2;
+
+        if (item.genre && item.genre !== "Uncategorized") {
+          genreWeights[item.genre] = (genreWeights[item.genre] || 0) + weight;
+        }
+
+        const baseName = getBaseFranchiseName(item.title);
+        if (baseName.length >= 4) watchedFranchises.add(baseName);
+
+        const tokens = extractKeywords(`${item.title} ${item.notes || ""} ${item.description || ""}`);
+        for (const tok of new Set(tokens)) {
+          keywordWeights[tok] = (keywordWeights[tok] || 0) + weight * 0.4;
+        }
+
+        if (item.year) {
+          yearSum += item.year * weight;
+          yearCount += weight;
+        }
+      }
+
+      const avgPreferredYear = yearCount ? yearSum / yearCount : null;
+
+      return library
+        .filter(
+          (m) =>
+            m.status === "unwatched" &&
+            m.id !== heroId &&
+            linkHealth[m.id] !== "flagged"
+        )
+        .map((m) => {
+          let score = 0;
+
+          if (m.genre && genreWeights[m.genre]) {
+            score += genreWeights[m.genre] * 4;
           }
-        };
 
-        // First pass uses a substantial vote-count floor; second pass broadens coverage
-        // without allowing tiny-sample ratings to dominate the shelf.
-        await collectPages(300, 10);
-        if (getRatedTop10Items().length < 10) await collectPages(100, 10);
-        top10RatingCache._updatedAt = Date.now();
-        try { localStorage.setItem(TOP10_RATING_CACHE_KEY, JSON.stringify(top10RatingCache)); } catch (e) {}
-        if (viewMode === "rows") renderCatalog();
-      })().finally(() => { top10HydrationPromise = null; });
-      return top10HydrationPromise;
+          const candidateBase = getBaseFranchiseName(m.title);
+          if (candidateBase && watchedFranchises.has(candidateBase)) {
+            score += 35;
+          }
+
+          const candidateTokens = new Set(
+            extractKeywords(`${m.title} ${m.notes || ""} ${m.description || ""}`)
+          );
+          for (const tok of candidateTokens) {
+            if (keywordWeights[tok]) score += Math.min(8, keywordWeights[tok]);
+          }
+
+          if (avgPreferredYear && m.year) {
+            const yearDiff = Math.abs(m.year - avgPreferredYear);
+            score += Math.max(0, 6 - yearDiff * 0.3);
+          }
+
+          if (m.poster) score += 6;
+          score += sessionRank(m.id) * 4;
+
+          return { item: m, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .map((entry) => entry.item);
     }
 
     function buildCuratedSwimlanes() {
@@ -2161,21 +2206,18 @@ async function refreshAllPosters() {
         });
       }
 
-      // 3. Ready for Your Next Watch — unwatched titles, artwork first, shuffled per visit
-      const heroId = spotlightItem ? spotlightItem.id : null;
-      const unwatched = library
-        .filter((m) => m.status === "unwatched" && m.id !== heroId)
-        .sort((a, b) => {
-          const pa = a.poster ? 1 : 0;
-          const pb = b.poster ? 1 : 0;
-          if (pa !== pb) return pb - pa;
-          return sessionRank(a.id) - sessionRank(b.id);
-        });
+      // 3. Ready for Your Next Watch — personalized from watched, watching & watchlist history
+      const hasHistory = library.some(
+        (m) => m.status === "watched" || m.status === "watching" || Boolean(userState[m.id]?.watchlist)
+      );
+      const unwatched = getPersonalizedNextWatch();
       if (unwatched.length) {
         lanes.push({
           id: "lane-next",
           title: "Ready for Your Next Watch",
-          subtitle: "Unwatched picks waiting in your vault",
+          subtitle: hasHistory
+            ? "Picked based on movies you've watched & saved"
+            : "Unwatched picks waiting in your vault",
           items: unwatched,
           limit: 24,
           onExplore: () => {
@@ -2185,13 +2227,13 @@ async function refreshAllPosters() {
         });
       }
 
-      // 4. Top 10 in Your Vault — only titles matched to genuinely well-rated TMDB movies.
-      const top10Items = getRatedTop10Items();
+      // 4. Top 10 in Your Vault
+      const top10Items = getTop10Items();
       if (top10Items.length) {
         lanes.push({
           id: "lane-top10",
           title: "Top 10 in Your Vault",
-          subtitle: "Your highest-rated movies, ranked by TMDB rating",
+          subtitle: "The top picks across your vault",
           ranked: true,
           items: top10Items
         });
@@ -2552,7 +2594,6 @@ async function refreshAllPosters() {
               <span>${m.year}</span>
               <span>${escapeHtml(m.genre || "Uncategorized")}</span>
               ${m.quality ? `<span>${escapeHtml(m.quality)}</span>` : ""}
-              ${top10RatingCache[m.id]?.vote_average ? `<span class="clean-rating">★ ${Number(top10RatingCache[m.id].vote_average).toFixed(1)} TMDB</span>` : ""}
               ${m.status === "watched" ? `<span class="clean-watched">✓ Watched</span>` : ""}
             </div>
             ${m.description ? `<p class="clean-detail-desc">${escapeHtml(m.description)}</p>` : ""}
@@ -2898,7 +2939,6 @@ async function refreshAllPosters() {
     renderSpotlight();
     renderCatalog();
     startFeaturedAutoShuffle();
-    hydrateTop10Ratings();
     hydrateAllPosters(false);
     hydrateMissingDescriptions();
   
