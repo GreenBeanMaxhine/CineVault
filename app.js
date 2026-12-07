@@ -131,9 +131,13 @@ function dehydrateMovie(m){
         const parsed = new URL(url, window.location.href);
         const host = parsed.hostname.toLowerCase();
         const path = parsed.pathname.replace(/\/t\/p\/(?:w\d+|original)\//i, "/t/p/*/");
-        // Google encrypted thumbnails all use the same /images path; their query
-        // string contains the unique image token, so retain it for deduplication.
-        if (host === "encrypted-tbn0.gstatic.com" || host.endsWith(".gstatic.com")) {
+        // Google encrypted thumbnails and Google Drive thumbnails share a single
+        // pathname (/images or /thumbnail) and identify the image via query params.
+        if (
+          host === "encrypted-tbn0.gstatic.com" ||
+          host.endsWith(".gstatic.com") ||
+          (host === "drive.google.com" && parsed.searchParams.has("id"))
+        ) {
           return host + path.toLowerCase() + "?" + parsed.searchParams.toString();
         }
         return host + path.toLowerCase();
