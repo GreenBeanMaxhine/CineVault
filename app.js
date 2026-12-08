@@ -730,18 +730,9 @@ function dehydrateMovie(m){
     }
 
     // --- In-Site Cinema Player ---
-    // Keep the header visible briefly after the pointer leaves it.
+    // Reveal near the top, then hide 2 seconds after the last pointer movement.
     let playerHeaderHideTimer = null;
     const PLAYER_HEADER_HIDE_DELAY = 2000;
-
-    function showPlayerHeader() {
-      if (playerHeaderHideTimer) {
-        clearTimeout(playerHeaderHideTimer);
-        playerHeaderHideTimer = null;
-      }
-      const shell = document.getElementById("playerShell");
-      if (shell) shell.classList.add("player-header-visible");
-    }
 
     function schedulePlayerHeaderHide() {
       if (playerHeaderHideTimer) clearTimeout(playerHeaderHideTimer);
@@ -752,18 +743,35 @@ function dehydrateMovie(m){
       }, PLAYER_HEADER_HIDE_DELAY);
     }
 
-    // Moving to the top edge reveals the header. Moving away starts a delay.
+    function showPlayerHeader() {
+      const shell = document.getElementById("playerShell");
+      if (!shell) return;
+      if (playerHeaderHideTimer) {
+        clearTimeout(playerHeaderHideTimer);
+        playerHeaderHideTimer = null;
+      }
+      shell.classList.add("player-header-visible");
+      // Start the inactivity countdown immediately. Every later movement resets it.
+      schedulePlayerHeaderHide();
+    }
+
+    // Any pointer movement while the header is visible restarts the countdown.
+    // Movement near the top edge reveals it, even if it was previously hidden.
     window.addEventListener("pointermove", (event) => {
       const backdrop = document.getElementById("playerBackdrop");
       if (!backdrop || !backdrop.classList.contains("open")) return;
-      if (event.clientY <= 110) showPlayerHeader();
-      else if (document.getElementById("playerShell")?.classList.contains("player-header-visible")) {
+
+      const shell = document.getElementById("playerShell");
+      if (!shell) return;
+
+      if (event.clientY <= 110) {
+        showPlayerHeader();
+      } else if (shell.classList.contains("player-header-visible")) {
         schedulePlayerHeaderHide();
       }
     }, { passive: true });
 
-    // These handlers also cover moving from the header onto the cross-origin video iframe,
-    // where the parent page may no longer receive pointermove events.
+    // Keep the timer reliable when entering/leaving the title or close-button area.
     document.addEventListener("DOMContentLoaded", () => {
       ["playerIntro", "playerCloseZone"].forEach((id) => {
         const el = document.getElementById(id);
