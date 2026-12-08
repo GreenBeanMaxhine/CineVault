@@ -3579,3 +3579,22 @@ button,
 @media (prefers-reduced-motion: reduce) {
   .player-topbar, .player-close-zone, .player-close-btn { transition: none !important; }
 }
+
+
+/* ===== Smoother delayed cinema header motion ===== */
+.player-topbar,
+.player-close-zone {
+  transition-property: transform, opacity, visibility !important;
+  transition-duration: .68s, .48s, 0s !important;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1), ease, linear !important;
+  transition-delay: 0s, 0s, .68s !important;
+  will-change: transform, opacity;
+}
+.player-shell.player-header-visible .player-topbar,
+.player-shell.player-header-visible .player-close-zone {
+  transition-delay: 0s, 0s, 0s !important;
+}
+.player-topbar { transform: translate3d(0, -110%, 0); }
+.player-shell.player-header-visible .player-topbar { transform: translate3d(0, 0, 0); }
+.player-close-zone { transform: translate3d(0, -18px, 0); }
+.player-shell.player-header-visible .player-close-zone { transform: translate3d(0, 0, 0); }
