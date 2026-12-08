@@ -730,15 +730,48 @@ function dehydrateMovie(m){
     }
 
     // --- In-Site Cinema Player ---
-    // Reveal the movie header when the pointer approaches the top edge.
-    // Moving away from the top smoothly hides the header again.
+    // Keep the header visible briefly after the pointer leaves it.
+    let playerHeaderHideTimer = null;
+    const PLAYER_HEADER_HIDE_DELAY = 2000;
+
+    function showPlayerHeader() {
+      if (playerHeaderHideTimer) {
+        clearTimeout(playerHeaderHideTimer);
+        playerHeaderHideTimer = null;
+      }
+      const shell = document.getElementById("playerShell");
+      if (shell) shell.classList.add("player-header-visible");
+    }
+
+    function schedulePlayerHeaderHide() {
+      if (playerHeaderHideTimer) clearTimeout(playerHeaderHideTimer);
+      playerHeaderHideTimer = setTimeout(() => {
+        const shell = document.getElementById("playerShell");
+        if (shell) shell.classList.remove("player-header-visible");
+        playerHeaderHideTimer = null;
+      }, PLAYER_HEADER_HIDE_DELAY);
+    }
+
+    // Moving to the top edge reveals the header. Moving away starts a delay.
     window.addEventListener("pointermove", (event) => {
       const backdrop = document.getElementById("playerBackdrop");
       if (!backdrop || !backdrop.classList.contains("open")) return;
-      const shell = document.getElementById("playerShell");
-      if (!shell) return;
-      shell.classList.toggle("player-header-visible", event.clientY <= 105);
+      if (event.clientY <= 110) showPlayerHeader();
+      else if (document.getElementById("playerShell")?.classList.contains("player-header-visible")) {
+        schedulePlayerHeaderHide();
+      }
     }, { passive: true });
+
+    // These handlers also cover moving from the header onto the cross-origin video iframe,
+    // where the parent page may no longer receive pointermove events.
+    document.addEventListener("DOMContentLoaded", () => {
+      ["playerIntro", "playerCloseZone"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("pointerenter", showPlayerHeader);
+        el.addEventListener("pointerleave", schedulePlayerHeaderHide);
+      });
+    });
 
     function watchInSite(id) {
       const m = library.find((item) => item.id === id);
