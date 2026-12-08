@@ -730,6 +730,16 @@ function dehydrateMovie(m){
     }
 
     // --- In-Site Cinema Player ---
+    // Reveal the movie header when the pointer approaches the top edge.
+    // Moving away from the top smoothly hides the header again.
+    window.addEventListener("pointermove", (event) => {
+      const backdrop = document.getElementById("playerBackdrop");
+      if (!backdrop || !backdrop.classList.contains("open")) return;
+      const shell = document.getElementById("playerShell");
+      if (!shell) return;
+      shell.classList.toggle("player-header-visible", event.clientY <= 105);
+    }, { passive: true });
+
     function watchInSite(id) {
       const m = library.find((item) => item.id === id);
       if (!m) return;
@@ -763,10 +773,8 @@ function dehydrateMovie(m){
       const playerIntro = document.getElementById("playerIntro");
       playerIntro.classList.remove("player-intro-fade");
       playerBackdrop.classList.add("open");
-      // Let the opening frame paint before starting the title/poster fade.
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => playerIntro.classList.add("player-intro-fade"));
-      });
+      // The title header now appears on pointer hover near the top edge.
+      // It is no longer auto-faded after the player opens.
       document.getElementById("playerIframe").src = getEmbedPlayerUrl(m.driveUrl);
     }
 
@@ -798,6 +806,7 @@ function dehydrateMovie(m){
     }
 
     function closePlayer() {
+      document.getElementById("playerShell").classList.remove("player-header-visible");
       document.getElementById("playerBackdrop").classList.remove("open");
       document.getElementById("playerEditBar").classList.remove("open");
       document.getElementById("playerIframe").src = "";
