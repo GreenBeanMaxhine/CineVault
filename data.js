@@ -11159,7 +11159,7 @@ const RAW_MOVIES = [
     "type": "movie",
     "year": 2026,
     "genre": "Action",
-    "rating": "PG-13",
+    "rating": "R",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1ZWEQ9sefcNmwWKRlzCgx96gNzMSpI2iQ/view",
     "poster": "https://drive.google.com/thumbnail?id=1HjW25a11AKA0iSpxCybx_jj6D41dJUPk&sz=w500",
