@@ -806,6 +806,10 @@ function dehydrateMovie(m){
     }
 
     function closePlayer() {
+      if (playerHeaderHideTimer) {
+        clearTimeout(playerHeaderHideTimer);
+        playerHeaderHideTimer = null;
+      }
       document.getElementById("playerShell").classList.remove("player-header-visible");
       document.getElementById("playerBackdrop").classList.remove("open");
       document.getElementById("playerEditBar").classList.remove("open");
