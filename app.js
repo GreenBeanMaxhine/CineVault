@@ -1992,7 +1992,10 @@ async function refreshAllPosters() {
       const isFlagged = linkHealth[m.id] === "flagged";
       const isWatched = m.status === "watched";
       const pct = opts.variant === "resume" ? getProgressPct(m) : null;
-      const caption = opts.caption !== undefined ? opts.caption : `${m.year} • ${m.genre}`;
+      const rating = String(m.rating || "").trim();
+      const caption = opts.caption !== undefined
+        ? [opts.caption, rating].filter(Boolean).join(" • ")
+        : [m.year, m.genre, rating].filter(Boolean).join(" • ");
       const safeTitle = escapeHtml(m.title);
       const resumeClearButton = opts.variant === "resume"
         ? `<div class="cv-resume-actions"><button class="cv-resume-clear" onclick="event.stopPropagation(); markContinueFinished('${m.id}')" aria-label="Mark ${safeTitle} as finished">Mark finished</button><button class="cv-resume-clear" onclick="event.stopPropagation(); clearContinueWatching('${m.id}')" aria-label="Remove ${safeTitle} from Continue Watching">Remove</button></div>`
@@ -2012,7 +2015,7 @@ async function refreshAllPosters() {
             />
             <div class="poster-fallback" data-poster-fb="${m.id}" style="display:${hasPoster ? "none" : "flex"}">
               <span>${safeTitle}</span>
-              <small>${m.year} • ${escapeHtml(m.genre)}</small>
+              <small>${[m.year, m.genre, rating].filter(Boolean).map((value) => escapeHtml(value)).join(" • ")}</small>
             </div>
 
             ${isWatched ? `<span class="cv-badge-watched" title="Watched">${ICON_CHECK}</span>` : ""}
@@ -2023,7 +2026,7 @@ async function refreshAllPosters() {
               <button class="cv-play-btn" onclick="event.stopPropagation(); watchInSite('${m.id}')" aria-label="${m.status === "watching" ? "Resume" : "Play"} ${safeTitle}" title="${m.status === "watching" ? "Resume" : "Play"}">${ICON_PLAY}</button>
               <button class="cv-check-btn ${isWatched ? "is-on" : ""}" onclick="quickToggleWatched('${m.id}', event)" aria-label="${isWatched ? "Mark unwatched" : "Mark watched"}" title="${isWatched ? "Mark Unwatched" : "Mark Watched"}">${ICON_CHECK}</button>
               <div class="cv-overlay-title">${safeTitle}</div>
-              <div class="cv-overlay-sub">${m.year} • ${escapeHtml(m.genre)}${m.quality ? ` • ${escapeHtml(m.quality)}` : ""}</div>
+              <div class="cv-overlay-sub">${[m.year, m.genre, m.quality, rating].filter(Boolean).map((value) => escapeHtml(value)).join(" • ")}</div>
             </div>
           </div>
           <div class="cv-card-caption">
