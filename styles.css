@@ -3598,3 +3598,21 @@ button,
 .player-shell.player-header-visible .player-topbar { transform: translate3d(0, 0, 0); }
 .player-close-zone { transform: translate3d(0, -18px, 0); }
 .player-shell.player-header-visible .player-close-zone { transform: translate3d(0, 0, 0); }
+
+
+/* ===== Player header: smooth slide + true pointer-inactivity timeout ===== */
+.player-topbar,
+.player-close-zone {
+  transition:
+    transform 0.58s cubic-bezier(.22, .9, .32, 1),
+    opacity 0.38s ease,
+    visibility 0s linear 0.58s !important;
+  will-change: transform, opacity;
+}
+.player-shell.player-header-visible .player-topbar,
+.player-shell.player-header-visible .player-close-zone {
+  transition:
+    transform 0.58s cubic-bezier(.22, .9, .32, 1),
+    opacity 0.38s ease,
+    visibility 0s linear 0s !important;
+}
