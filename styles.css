@@ -3465,174 +3465,117 @@ button,
 }
 
 
-/* =========================================================
-   CineVault immersive player repair
-   Restores the minimal player UI used by the current index.html.
-   ========================================================= */
-.player-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  padding: 0 !important;
-  background: #000 !important;
-  z-index: 130 !important;
-}
-
-.player-backdrop .player-shell,
-.player-backdrop .player-shell.expanded {
-  position: relative !important;
+/* ===== Sliding cinema header: reveal on pointer near top edge ===== */
+.player-shell {
+  position: relative;
   isolation: isolate;
-  width: 100% !important;
-  max-width: none !important;
-  height: 100% !important;
-  max-height: none !important;
-  min-height: 100% !important;
-  margin: 0 !important;
-  display: block !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: #000 !important;
 }
 
-/* The title/poster is a temporary overlay, not a separate player row. */
-.player-backdrop #playerIntro {
+.player-topbar {
   position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  z-index: 5 !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  min-height: 78px;
+  padding: 12px 76px 12px 22px !important;
   display: flex !important;
-  align-items: center !important;
-  min-height: 88px !important;
-  padding: 14px 22px !important;
-  background: linear-gradient(180deg, rgba(0,0,0,.82), rgba(0,0,0,0)) !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  background: linear-gradient(to bottom, rgba(0,0,0,.88), rgba(0,0,0,.58) 72%, transparent) !important;
   border: 0 !important;
-  pointer-events: none !important;
+  opacity: 0;
+  transform: translateY(-105%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .42s cubic-bezier(.22,1,.36,1), opacity .32s ease, visibility .42s;
+}
+
+.player-shell.player-header-visible .player-topbar {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.player-topbar .player-info {
+  min-width: 0;
+}
+
+.player-mini-poster {
+  display: block !important;
+  width: 42px;
+  height: 60px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.player-title {
+  font-size: 1.05rem !important;
+}
+
+.player-sub {
+  display: block !important;
+  margin-top: 3px;
+}
+
+.player-close-zone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 22;
+  width: 76px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity .32s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility .42s;
+}
+
+.player-shell.player-header-visible .player-close-zone {
   opacity: 1;
   visibility: visible;
-  transition: opacity .85s ease 2s, visibility 0s linear 0s !important;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
-.player-backdrop #playerIntro.player-intro-fade {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transition: opacity .85s ease 2s, visibility 0s linear 2.85s !important;
+.player-close-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: rgba(35,35,38,.72);
+  color: #fff;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
 }
 
-.player-backdrop .player-info {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  min-width: 0 !important;
+.player-close-btn:hover {
+  background: rgba(85,85,90,.88);
+  transform: scale(1.06);
 }
 
-.player-backdrop .player-mini-poster {
-  display: block !important;
-  width: 44px !important;
-  height: 64px !important;
-  object-fit: cover !important;
-  border-radius: 8px !important;
-  flex: 0 0 auto !important;
-}
-
-.player-backdrop .player-title {
-  color: #fff !important;
-  font-size: 1.05rem !important;
-  font-weight: 700 !important;
-  margin: 0 !important;
-}
-
-.player-backdrop .player-sub {
-  display: block !important;
-  color: rgba(255,255,255,.72) !important;
-  font-size: .76rem !important;
-  margin-top: 3px !important;
-}
-
-/* Video fills the entire player, including the space behind the intro. */
-.player-backdrop .player-frame-wrap {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  aspect-ratio: auto !important;
-  display: block !important;
-  background: #000 !important;
-}
-
-.player-backdrop .player-frame-wrap iframe {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  border: 0 !important;
-}
-
-/* Legacy controls stay in the DOM for app.js compatibility, but never show. */
-.player-backdrop .player-legacy-fields,
-.player-backdrop #playerEditBar,
-.player-backdrop .player-controls,
-.player-backdrop .player-hint {
+.player-legacy-fields,
+.player-edit-bar,
+.player-hint {
   display: none !important;
-  visibility: hidden !important;
 }
 
-/* Close button is positioned at the top-right and only appears on hover. */
-.player-backdrop .player-close-zone {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  z-index: 20 !important;
-  width: 92px !important;
-  height: 92px !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: flex-end !important;
-  padding: 17px 19px 0 0 !important;
-  pointer-events: none !important;
-}
-
-.player-backdrop .player-close-btn {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 38px !important;
-  height: 38px !important;
-  padding: 0 !important;
-  border: 1px solid rgba(255,255,255,.22) !important;
-  border-radius: 50% !important;
-  background: rgba(25,25,25,.62) !important;
-  color: #fff !important;
-  font-size: 27px !important;
-  line-height: 1 !important;
-  cursor: pointer !important;
-  opacity: 0 !important;
-  pointer-events: auto !important;
-  transition: opacity .18s ease, background .18s ease !important;
-}
-
-.player-backdrop .player-close-zone:hover .player-close-btn,
-.player-backdrop .player-close-btn:focus-visible {
-  opacity: .88 !important;
-}
-
-.player-backdrop .player-close-btn:hover {
-  opacity: 1 !important;
-  background: rgba(70,70,70,.82) !important;
-}
-
-@media (hover: none) {
-  .player-backdrop .player-close-btn {
-    opacity: .72 !important;
-  }
+@media (max-width: 600px) {
+  .player-topbar { padding-left: 14px !important; min-height: 72px; }
+  .player-close-zone { width: 64px; height: 72px; }
+  .player-mini-poster { width: 36px; height: 52px; }
+  .player-title { font-size: .95rem !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-backdrop #playerIntro,
-  .player-backdrop .player-close-btn {
-    transition-duration: .01ms !important;
-    transition-delay: 0ms !important;
-  }
+  .player-topbar, .player-close-zone, .player-close-btn { transition: none !important; }
 }
