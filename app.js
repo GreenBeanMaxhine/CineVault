@@ -759,8 +759,15 @@ function dehydrateMovie(m){
       document.getElementById("playerStatusSelect").value = m.status;
       document.getElementById("playerDriveInput").value = m.driveUrl;
       document.getElementById("playerFallbackLink").href = m.driveUrl;
+      const playerBackdrop = document.getElementById("playerBackdrop");
+      const playerIntro = document.getElementById("playerIntro");
+      playerIntro.classList.remove("player-intro-fade");
+      playerBackdrop.classList.add("open");
+      // Let the opening frame paint before starting the title/poster fade.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => playerIntro.classList.add("player-intro-fade"));
+      });
       document.getElementById("playerIframe").src = getEmbedPlayerUrl(m.driveUrl);
-      document.getElementById("playerBackdrop").classList.add("open");
     }
 
     function togglePlayerEditBar() {
@@ -2873,12 +2880,14 @@ async function refreshAllPosters() {
         document.getElementById("searchInput").focus();
       } else if (e.key === "Escape") {
         closeToolsMenu();
-        if (document.getElementById("deleteBackdrop").classList.contains("open")) {
+        // The active cinema player takes priority: Esc always exits playback.
+        if (document.getElementById("playerBackdrop").classList.contains("open")) {
+          e.preventDefault();
+          closePlayer();
+        } else if (document.getElementById("deleteBackdrop").classList.contains("open")) {
           closeDeleteModal();
         } else if (document.getElementById("addBackdrop").classList.contains("open")) {
           closeAddModal();
-        } else if (document.getElementById("playerBackdrop").classList.contains("open")) {
-          closePlayer();
         } else if (document.getElementById("modalBackdrop").classList.contains("open")) {
           closeModal();
         }
