@@ -23,6 +23,107 @@ function dehydrateMovie(m){
     const APP_BUILD_VERSION = "2026.12.07.1";
     const APP_VERSION_KEY = "cinevault_app_version";
 
+    // --- Admin gate (client-side; change this password) ---
+    // Anyone who can view page source can find this. Fine for a private household vault.
+    const ADMIN_PASSWORD = "cinevault";
+    const ADMIN_SESSION_KEY = "cinevault_admin_session_v1";
+    let isAdmin = false;
+
+    function readAdminSession() {
+      try {
+        return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function writeAdminSession(on) {
+      try {
+        if (on) sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    function requireAdmin(actionLabel) {
+      if (isAdmin) return true;
+      showToast(actionLabel ? `Admin only: ${actionLabel}` : "Admin login required");
+      openAdminLogin();
+      return false;
+    }
+
+    function applyAdminUI() {
+      document.body.classList.toggle("is-admin", isAdmin);
+      document.querySelectorAll(".admin-only").forEach((el) => {
+        el.hidden = !isAdmin;
+      });
+      const lockBtn = document.getElementById("adminLoginBtn");
+      if (lockBtn) {
+        lockBtn.textContent = isAdmin ? "🔓" : "🔒";
+        lockBtn.title = isAdmin ? "Admin active — click to log out" : "Admin login";
+      }
+    }
+
+    function openAdminLogin() {
+      if (isAdmin) {
+        adminLogout();
+        return;
+      }
+      const backdrop = document.getElementById("adminLoginBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("open");
+      setTimeout(() => document.getElementById("adminPasswordInput")?.focus(), 40);
+    }
+
+    function closeAdminLogin() {
+      document.getElementById("adminLoginBackdrop")?.classList.remove("open");
+      const input = document.getElementById("adminPasswordInput");
+      if (input) input.value = "";
+    }
+
+    function closeAdminLoginOnBackdrop(e) {
+      if (e.target.id === "adminLoginBackdrop") closeAdminLogin();
+    }
+
+    function toggleAdminLogin() {
+      if (isAdmin) adminLogout();
+      else openAdminLogin();
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminPasswordInput");
+      const pwd = (input && input.value) || "";
+      if (pwd === ADMIN_PASSWORD) {
+        isAdmin = true;
+        writeAdminSession(true);
+        applyAdminUI();
+        closeAdminLogin();
+        showToast("Admin unlocked");
+      } else {
+        showToast("Wrong password");
+        if (input) {
+          input.value = "";
+          input.focus();
+        }
+      }
+    }
+
+    function adminLogout() {
+      isAdmin = false;
+      writeAdminSession(false);
+      applyAdminUI();
+      closeToolsMenu();
+      showToast("Admin locked");
+    }
+
+    // Restore admin session for this browser tab
+    isAdmin = readAdminSession();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", applyAdminUI);
+    } else {
+      applyAdminUI();
+    }
+
     try {
       if (localStorage.getItem(APP_VERSION_KEY) !== APP_BUILD_VERSION) {
         localStorage.removeItem("cinevault_descriptions_v1");
@@ -384,6 +485,7 @@ function dehydrateMovie(m){
     }
 
     async function scanAllDriveLinks() {
+      if (!requireAdmin("scan Drive links")) return;
       if (isScanningLinks || !library.length) return;
       isScanningLinks = true;
 
@@ -472,6 +574,7 @@ function dehydrateMovie(m){
 
     // --- Add Movie / Show Workflow ---
     function openAddModal() {
+      if (!requireAdmin("add titles")) return;
       document.getElementById("addForm").reset();
       document.getElementById("addYear").value = new Date().getFullYear();
       document.getElementById("addBackdrop").classList.add("open");
@@ -621,6 +724,7 @@ function dehydrateMovie(m){
     // --- Delete Single or Bulk Flagged Workflow ---
     function promptDelete(id, event) {
       if (event) event.stopPropagation();
+      if (!requireAdmin("delete titles")) return;
       const item = library.find((m) => m.id === id);
       if (!item) return;
 
@@ -1878,6 +1982,7 @@ async function refreshAllPosters() {
     }
 
     function filterToMissingPosters() {
+      if (!requireAdmin("filter missing posters")) return;
       document.getElementById("posterFilter").value = "missing-poster";
       setViewMode("grid");
     }
@@ -2935,7 +3040,7 @@ async function refreshAllPosters() {
               <div class="clean-option-actions">
                 <button class="btn" onclick="refreshSinglePoster('${m.id}')">↻ Re-fetch Poster</button>
                 <button class="btn" onclick="recheckSingleLink('${m.id}')">Test Link</button>
-                <button class="btn btn-danger" onclick="promptDelete('${m.id}', event)">Delete Title</button>
+                ${isAdmin ? `<button class="btn btn-danger" onclick="promptDelete('${m.id}', event)">Delete Title</button>` : ""}
               </div>
             </div>
           </div>
@@ -3039,6 +3144,7 @@ async function refreshAllPosters() {
     }
 
     function exportUpdatedJson() {
+      if (!requireAdmin("export JSON")) return;
       const blob = new Blob([JSON.stringify(library.map(dehydrateMovie))], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -3047,6 +3153,7 @@ async function refreshAllPosters() {
     }
 
     async function exportSelfContainedHtml() {
+      if (!requireAdmin("export HTML")) return;
       const bakedMovies = library.map((m) => ({
         id: m.id,
         title: m.title,
@@ -3113,6 +3220,10 @@ async function refreshAllPosters() {
     }
 
     function handleImportJson(event) {
+      if (!requireAdmin("import JSON")) {
+        event.target.value = "";
+        return;
+      }
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -3225,6 +3336,8 @@ async function refreshAllPosters() {
         if (playerOpen) {
           e.preventDefault();
           closePlayer();
+        } else if (document.getElementById("adminLoginBackdrop")?.classList.contains("open")) {
+          closeAdminLogin();
         } else if (document.getElementById("deleteBackdrop").classList.contains("open")) {
           closeDeleteModal();
         } else if (document.getElementById("addBackdrop").classList.contains("open")) {
