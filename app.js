@@ -61,6 +61,14 @@ function dehydrateMovie(m){
         lockBtn.textContent = isAdmin ? "🔓" : "🔒";
         lockBtn.title = isAdmin ? "Admin active — click to log out" : "Admin login";
       }
+      // Re-filter catalog so incomplete titles only show for admin
+      try {
+        if (typeof library !== "undefined" && Array.isArray(library) && library.length) {
+          if (typeof renderCatalog === "function") renderCatalog();
+          if (typeof renderSpotlight === "function") renderSpotlight();
+          if (typeof updateLibraryStatusCapsule === "function") updateLibraryStatusCapsule();
+        }
+      } catch (e) {}
     }
 
     function openAdminLogin() {
@@ -123,6 +131,52 @@ function dehydrateMovie(m){
     } else {
       applyAdminUI();
     }
+
+    function isCompleteTitle(m) {
+      if (!m) return false;
+      const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
+      return (
+        has(m.title) &&
+        has(m.year) &&
+        has(m.genre) &&
+        has(m.rating) &&
+        has(m.driveUrl) &&
+        has(m.poster) &&
+        has(m.description)
+      );
+    }
+
+    function getVisibleLibrary() {
+      if (isAdmin) return library;
+      return library.filter(isCompleteTitle);
+    }
+
+    function countCompleteTitles() {
+      return library.filter(isCompleteTitle).length;
+    }
+
+    function updateLibraryStatusCapsule(extra) {
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+      if (!statusText) return;
+      const complete = countCompleteTitles();
+      const total = library.length;
+      const incomplete = total - complete;
+      if (extra) {
+        statusText.textContent = extra;
+        return;
+      }
+      if (isAdmin && incomplete > 0) {
+        statusText.textContent = `${complete} Movies ready · ${incomplete} incomplete`;
+        statusDot?.classList.add("error");
+        statusDot?.classList.remove("done");
+      } else {
+        statusText.textContent = `${complete} Movie${complete === 1 ? "" : "s"} ready`;
+        statusDot?.classList.remove("error");
+        statusDot?.classList.add("done");
+      }
+    }
+
 
     try {
       if (localStorage.getItem(APP_VERSION_KEY) !== APP_BUILD_VERSION) {
@@ -948,6 +1002,10 @@ function dehydrateMovie(m){
     function watchInSite(id) {
       const m = library.find((item) => item.id === id);
       if (!m) return;
+      if (!isAdmin && !isCompleteTitle(m)) {
+        showToast("This title is incomplete (admin only)");
+        return;
+      }
 
       closeModal();
       activePlayerItemId = id;
@@ -1789,8 +1847,7 @@ function dehydrateMovie(m){
 
       const alreadyReady = library.filter((m) => Boolean(m.poster)).length;
       if (alreadyReady === library.length) {
-        statusDot.classList.add("done");
-        statusText.textContent = `${library.length}/${library.length} Posters Ready`;
+        updateLibraryStatusCapsule();
         updatePosterStatsUI();
         return;
       }
@@ -1800,7 +1857,7 @@ function dehydrateMovie(m){
       let processed = 0;
       const batchSize = 4;
 
-      statusText.textContent = `Syncing ${alreadyReady}/${library.length}...`;
+      statusText.textContent = `Updating library ${alreadyReady}/${library.length}...`;
 
       try {
         for (let i = 0; i < pending.length; i += batchSize) {
@@ -1821,7 +1878,7 @@ function dehydrateMovie(m){
               }
               processed++;
               const readyNow = library.filter((m) => Boolean(m.poster)).length;
-              statusText.textContent = `Artwork ${readyNow}/${library.length}`;
+              statusText.textContent = `Updating ${readyNow}/${library.length}...`;
             })
           );
           savePosterCache();
@@ -1834,15 +1891,11 @@ function dehydrateMovie(m){
 
       const matchedCount = library.filter((m) => Boolean(m.poster)).length;
       const unmatchedCount = library.length - matchedCount;
-      statusDot.classList.toggle("error", unmatchedCount > 0);
-      statusDot.classList.toggle("done", unmatchedCount === 0);
-      statusText.textContent = unmatchedCount
-        ? `${matchedCount}/${library.length} Posters Ready • ${unmatchedCount} need matching`
-        : `${matchedCount}/${library.length} Posters Ready`;
+      updateLibraryStatusCapsule();
       updatePosterStatsUI();
       showToast(unmatchedCount
-        ? `Poster sync complete: ${matchedCount} matched; ${unmatchedCount} still need a reliable match.`
-        : `Poster sync complete: all ${matchedCount} titles have artwork!`);
+        ? `Library updated: ${countCompleteTitles()} complete; ${unmatchedCount} still missing artwork.`
+        : `Library ready: ${countCompleteTitles()} movies.`);
     }
 
     function retryMissingPosters() {
@@ -2013,11 +2066,12 @@ async function refreshAllPosters() {
 
     // --- Featured Title Selection (always drawn from the real library) ---
     function pickFeatured(excludeId) {
+      const pool = getVisibleLibrary();
       const tiers = [
-        library.filter((m) => m.poster && m.description && m.status !== "watched" && linkHealth[m.id] !== "flagged"),
-        library.filter((m) => m.poster && m.status !== "watched"),
-        library.filter((m) => m.poster),
-        library
+        pool.filter((m) => m.poster && m.description && m.status !== "watched" && linkHealth[m.id] !== "flagged"),
+        pool.filter((m) => m.poster && m.status !== "watched"),
+        pool.filter((m) => m.poster),
+        pool
       ];
       // Use the best available tier, but cycle through every eligible title before repeating.
       for (const tier of tiers) {
@@ -2421,7 +2475,7 @@ async function refreshAllPosters() {
     }
 
     function getTop10Items() {
-      return library
+      return getVisibleLibrary()
         .filter((m) => m.type !== "show" && linkHealth[m.id] !== "flagged")
         .map((m) => {
           let score = 0;
@@ -2440,7 +2494,8 @@ async function refreshAllPosters() {
 
     function getPersonalizedNextWatch() {
       const heroId = spotlightItem ? spotlightItem.id : null;
-      const history = library.filter(
+      const visible = getVisibleLibrary();
+      const history = visible.filter(
         (m) =>
           m.status === "watched" ||
           m.status === "watching" ||
@@ -2477,7 +2532,7 @@ async function refreshAllPosters() {
 
       const avgPreferredYear = yearCount ? yearSum / yearCount : null;
 
-      return library
+      return visible
         .filter(
           (m) =>
             m.status === "unwatched" &&
@@ -2519,9 +2574,10 @@ async function refreshAllPosters() {
 
     function buildCuratedSwimlanes() {
       const lanes = [];
+      const visible = getVisibleLibrary();
 
       // 1. Continue Watching — started but not finished, most recently played first
-      const watchingList = library
+      const watchingList = visible
         .filter((m) => m.status === "watching")
         .sort((a, b) => getLastPlayed(b.id) - getLastPlayed(a.id));
       if (watchingList.length) {
@@ -2548,7 +2604,7 @@ async function refreshAllPosters() {
       }
 
       // 2. My List — titles the user has explicitly saved for later.
-      const myListItems = library
+      const myListItems = visible
         .filter((m) => Boolean(userState[m.id]?.watchlist))
         .sort((a, b) => (userState[b.id]?.watchlistAt || 0) - (userState[a.id]?.watchlistAt || 0));
       if (myListItems.length) {
@@ -2562,7 +2618,7 @@ async function refreshAllPosters() {
       }
 
       // 3. Ready for Your Next Watch — personalized from watched, watching & watchlist history
-      const hasHistory = library.some(
+      const hasHistory = visible.some(
         (m) => m.status === "watched" || m.status === "watching" || Boolean(userState[m.id]?.watchlist)
       );
       const unwatched = getPersonalizedNextWatch();
@@ -2595,7 +2651,7 @@ async function refreshAllPosters() {
       }
 
       // 5. Recently Added — newest first (added date when known, otherwise vault order)
-      const recentlyAdded = [...library].sort((a, b) => {
+      const recentlyAdded = [...visible].sort((a, b) => {
         const ta = a.addedAt || 0;
         const tb = b.addedAt || 0;
         if (ta !== tb) return tb - ta;
@@ -2614,7 +2670,7 @@ async function refreshAllPosters() {
 
       // 5. Genre collections
       const genreShelf = (id, title, subtitle, genres, exploreGenre) => {
-        const items = library.filter((m) => genres.includes(m.genre)).sort(byArtworkThenYear);
+        const items = visible.filter((m) => genres.includes(m.genre)).sort(byArtworkThenYear);
         if (!items.length) return;
         lanes.push({ id, title, subtitle, items, limit: 30, onExplore: () => setGenre(exploreGenre) });
       };
@@ -2830,7 +2886,7 @@ async function refreshAllPosters() {
       const posterVal = document.getElementById("posterFilter").value;
       const sortVal = document.getElementById("sortSelect").value;
 
-      let list = library.filter((m) => {
+      let list = getVisibleLibrary().filter((m) => {
         if (selectedGenre !== "All" && m.genre !== selectedGenre) return false;
         if (typeVal !== "all" && m.type !== typeVal) return false;
         if (statusVal === "flagged") {
@@ -2861,7 +2917,7 @@ async function refreshAllPosters() {
     function renderGrid() {
       const filtered = getFilteredMovies();
       const grid = document.getElementById("movieGrid");
-      document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${library.length} titles`;
+      document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${getVisibleLibrary().length} titles`;
 
       if (!filtered.length) {
         const emptyMessage = activeNavTab === "shows"
@@ -2877,7 +2933,7 @@ async function refreshAllPosters() {
     function renderList() {
       const filtered = getFilteredMovies();
       const listEl = document.getElementById("movieList");
-      document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${library.length} titles`;
+      document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${getVisibleLibrary().length} titles`;
 
       if (!filtered.length) {
         listEl.innerHTML = `<div style="text-align:center; padding:48px 16px; color:var(--text-secondary);">No matching movies or shows found.</div>`;
@@ -2986,6 +3042,10 @@ async function refreshAllPosters() {
     function openModal(id) {
       const m = library.find((item) => item.id === id);
       if (!m) return;
+      if (!isAdmin && !isCompleteTitle(m)) {
+        showToast("This title is incomplete (admin only)");
+        return;
+      }
       const backdrop = document.getElementById("modalBackdrop");
       const content = document.getElementById("modalContent");
 
