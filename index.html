@@ -34,22 +34,22 @@
       <div class="ios-nav-right">
         <button class="btn btn-circle-icon" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Appearance">☀︎</button>
 
-        <button class="btn btn-ios-blue" onclick="openAddModal()">
-          <span style="font-size:1.05rem; line-height:1;">+</span> Add
-        </button>
+        <button class="btn btn-circle-icon" id="adminLoginBtn" onclick="toggleAdminLogin()" title="Admin">🔒</button>
 
         <div class="dropdown-wrap">
           <button class="btn btn-circle-icon" onclick="toggleToolsMenu(event)" title="Vault Tools">•••</button>
           <div class="dropdown-menu" id="toolsDropdown">
-            <div class="dropdown-section-label">Diagnostics</div>
-            <button class="dropdown-item" id="scanLinksBtn" onclick="closeToolsMenu(); scanAllDriveLinks()"><span>Scan Drive Links</span><span>🔍</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); filterToMissingPosters()"><span>Missing Posters</span><span>🖼</span></button>
-            <div class="dropdown-divider"></div>
-            <div class="dropdown-section-label">Library</div>
-            <button class="dropdown-item" onclick="closeToolsMenu(); exportSelfContainedHtml()"><span>Save Self-Contained HTML</span><span>💾</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); exportUpdatedJson()"><span>Export JSON</span><span>↓</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); document.getElementById('importJsonInput').click()"><span>Import JSON</span><span>↑</span></button>
-            <div class="dropdown-divider"></div>
+            <div class="dropdown-section-label admin-only" hidden>Admin</div>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); openAddModal()"><span>Add Title</span><span>＋</span></button>
+            <button class="dropdown-item admin-only" id="scanLinksBtn" hidden onclick="closeToolsMenu(); scanAllDriveLinks()"><span>Scan Drive Links</span><span>🔍</span></button>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); filterToMissingPosters()"><span>Missing Posters</span><span>🖼</span></button>
+            <div class="dropdown-divider admin-only" hidden></div>
+            <div class="dropdown-section-label admin-only" hidden>Library</div>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); exportSelfContainedHtml()"><span>Save Self-Contained HTML</span><span>💾</span></button>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); exportUpdatedJson()"><span>Export JSON</span><span>↓</span></button>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); document.getElementById('importJsonInput').click()"><span>Import JSON</span><span>↑</span></button>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); adminLogout()"><span>Log out admin</span><span>↩</span></button>
+            <div class="dropdown-divider admin-only" hidden></div>
             <div class="dropdown-section-label">Credits</div>
             <div style="padding:8px 12px;font-size:11px;line-height:1.5;opacity:.78;white-space:normal;max-width:260px;">
               This product uses the TMDB API but is not endorsed or certified by TMDB.
@@ -360,6 +360,25 @@
     <div class="modal" id="modalContent"></div>
   </div>
 
+  <!-- Admin login sheet -->
+  <div class="modal-backdrop" id="adminLoginBackdrop" onclick="closeAdminLoginOnBackdrop(event)">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <div class="ios-sheet-grabber"></div>
+      <h2 class="modal-title" id="adminLoginTitle" style="font-size:1.12rem; margin-bottom:8px;">Admin Login</h2>
+      <p style="color:var(--text-secondary); font-size:0.86rem; line-height:1.45; margin:0 0 14px;">
+        Enter the admin password to add titles, import/export, and manage the vault.
+      </p>
+      <form id="adminLoginForm" onsubmit="submitAdminLogin(event)">
+        <label class="form-label" for="adminPasswordInput">Password</label>
+        <input type="password" id="adminPasswordInput" autocomplete="current-password" required placeholder="Admin password" style="width:100%; margin-bottom:14px;" />
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button type="button" class="btn" style="flex:1;" onclick="closeAdminLogin()">Cancel</button>
+          <button type="submit" class="btn btn-ios-blue" style="flex:1;">Log in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Dynamic Island Notification Pill -->
   <div class="toast" id="toast">
     <span id="toastText">Removed from library</span>
@@ -367,7 +386,7 @@
   </div>
 
   <script src="data.js?v=3"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
   <script src="features.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator) {
