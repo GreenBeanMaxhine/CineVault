@@ -791,6 +791,12 @@ function dehydrateMovie(m){
     function schedulePlayerHeaderHide() {
       if (playerHeaderHideTimer) clearTimeout(playerHeaderHideTimer);
       playerHeaderHideTimer = setTimeout(() => {
+        // Keep header up while the user is typing a resume time
+        const active = document.activeElement;
+        if (active && (active.id === "playerProgressInput" || active.closest?.("#playerProgressBar"))) {
+          schedulePlayerHeaderHide();
+          return;
+        }
         const shell = document.getElementById("playerShell");
         if (shell) shell.classList.remove("player-header-visible");
         playerHeaderHideTimer = null;
@@ -916,8 +922,6 @@ function dehydrateMovie(m){
       document.getElementById("playerShell").classList.remove("player-header-visible");
       document.getElementById("playerBackdrop").classList.remove("open");
       document.getElementById("playerEditBar").classList.remove("open");
-      const banner = document.getElementById("playerResumeBanner");
-      if (banner) banner.hidden = true;
       document.getElementById("playerIframe").src = "";
       activePlayerItemId = null;
       if (viewMode === "rows") renderCatalog();
@@ -2107,19 +2111,9 @@ async function refreshAllPosters() {
     function syncPlayerProgressUI(id) {
       const input = document.getElementById("playerProgressInput");
       const savedEl = document.getElementById("playerProgressSaved");
-      const banner = document.getElementById("playerResumeBanner");
-      const bannerText = document.getElementById("playerResumeBannerText");
       const label = getProgressTimeLabel(id);
       if (input) input.value = label || "";
       if (savedEl) savedEl.textContent = label ? `Saved: ${label}` : "";
-      if (banner && bannerText) {
-        if (label) {
-          banner.hidden = false;
-          bannerText.textContent = `You left off at ${label}`;
-        } else {
-          banner.hidden = true;
-        }
-      }
     }
 
     function savePlayerProgressTime() {
@@ -2444,26 +2438,6 @@ async function refreshAllPosters() {
           onExplore: () => {
             document.getElementById("statusFilter").value = "watching";
             setViewMode("grid");
-          }
-        });
-      }
-
-      // 1b. Recently Played
-      const recentlyPlayed = library
-        .filter((m) => getLastPlayed(m.id) > 0)
-        .sort((a, b) => getLastPlayed(b.id) - getLastPlayed(a.id));
-      if (recentlyPlayed.length) {
-        lanes.push({
-          id: "lane-played",
-          title: "Recently Played",
-          subtitle: "Titles you opened in CineVault Theater",
-          items: recentlyPlayed,
-          limit: 24,
-          caption: (m) => {
-            const played = getLastPlayed(m.id);
-            const timeLabel = getProgressTimeLabel(m);
-            if (timeLabel) return `Left at ${timeLabel} • ${timeAgo(played)}`;
-            return played ? timeAgo(played) : "";
           }
         });
       }
@@ -3268,6 +3242,7 @@ async function refreshAllPosters() {
           togglePlayerFullscreen();
         } else if (key === "s") {
           e.preventDefault();
+          if (typeof showPlayerHeader === "function") showPlayerHeader();
           const input = document.getElementById("playerProgressInput");
           if (input) { input.focus(); input.select(); }
         } else if (key === "w") {
