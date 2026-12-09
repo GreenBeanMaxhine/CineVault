@@ -498,6 +498,53 @@ function dehydrateMovie(m){
       return `drv-${String(maxNum + 1).padStart(3, "0")}`;
     }
 
+    function normalizeTitleKey(title) {
+      return normalizeSearchText(title)
+        .replace(/\b(the|a|an)\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findSimilarTitles(title, year) {
+      const key = normalizeTitleKey(title);
+      if (!key) return [];
+      const keyTokens = key.split(" ").filter((t) => t.length > 1);
+      return library.filter((m) => {
+        const other = normalizeTitleKey(m.title);
+        if (!other) return false;
+        if (other === key) return true;
+        if (year && m.year === year) {
+          const otherTokens = new Set(other.split(" ").filter((t) => t.length > 1));
+          const overlap = keyTokens.filter((t) => otherTokens.has(t)).length;
+          if (keyTokens.length && overlap / Math.max(keyTokens.length, otherTokens.size) >= 0.75) return true;
+        }
+        if (Math.abs(other.length - key.length) <= 2 && editDistance(other, key) <= 2) return true;
+        return false;
+      });
+    }
+
+    function scanDuplicateTitles() {
+      const groups = new Map();
+      for (const m of library) {
+        const key = normalizeTitleKey(m.title);
+        if (!key) continue;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(m);
+      }
+      const dups = [...groups.entries()].filter(([, items]) => items.length > 1).sort((a, b) => b[1].length - a[1].length);
+      if (!dups.length) {
+        showToast("No exact-title duplicates found.");
+        return;
+      }
+      const preview = dups.slice(0, 8).map(([, items]) => {
+        const years = items.map((i) => i.year).join("/");
+        return `• ${items[0].title} (${items.length}× — ${years})`;
+      }).join("\n");
+      const more = dups.length > 8 ? `\n…and ${dups.length - 8} more groups` : "";
+      window.alert(`Found ${dups.length} duplicate title group${dups.length === 1 ? "" : "s"}:\n\n${preview}${more}\n\nTip: open Library, search the title, and delete the extra copy.`);
+      showToast(`${dups.length} duplicate title group${dups.length === 1 ? "" : "s"} found`);
+    }
+
     async function handleAddSubmit(e) {
       e.preventDefault();
       const title = document.getElementById("addTitle").value.trim();
@@ -512,6 +559,13 @@ function dehydrateMovie(m){
       const customPoster = document.getElementById("addPoster").value.trim();
 
       if (!title || !driveUrl) return;
+
+      const similars = findSimilarTitles(title, year);
+      if (similars.length) {
+        const list = similars.slice(0, 5).map((m) => `• ${m.title} (${m.year})`).join("\n");
+        const ok = window.confirm(`Possible duplicate${similars.length > 1 ? "s" : ""} already in your vault:\n\n${list}\n\nAdd "${title}" anyway?`);
+        if (!ok) return;
+      }
 
       const newItem = {
         id: generateNextId(),
@@ -722,7 +776,7 @@ function dehydrateMovie(m){
       const nextStatus = m.status === "watched" ? "unwatched" : "watched";
       m.status = nextStatus;
       userState[id] = { ...(userState[id] || {}), status: nextStatus };
-      if (nextStatus === "watched") { delete userState[id].progress; delete userState[id].lastPlayed; }
+      if (nextStatus === "watched") { clearProgressFields(userState[id]); }
       saveUserState();
       renderCatalog();
       if (spotlightItem && spotlightItem.id === id) renderSpotlight();
@@ -810,9 +864,10 @@ function dehydrateMovie(m){
       document.getElementById("playerStatusSelect").value = m.status;
       document.getElementById("playerDriveInput").value = m.driveUrl;
       document.getElementById("playerFallbackLink").href = m.driveUrl;
+      if (typeof syncPlayerProgressUI === "function") syncPlayerProgressUI(id);
       const playerBackdrop = document.getElementById("playerBackdrop");
       const playerIntro = document.getElementById("playerIntro");
-      playerIntro.classList.remove("player-intro-fade");
+      if (playerIntro) playerIntro.classList.remove("player-intro-fade");
       playerBackdrop.classList.add("open");
       // The title header now appears on pointer hover near the top edge.
       // It is no longer auto-faded after the player opens.
@@ -851,9 +906,18 @@ function dehydrateMovie(m){
         clearTimeout(playerHeaderHideTimer);
         playerHeaderHideTimer = null;
       }
+      if (activePlayerItemId) {
+        const input = document.getElementById("playerProgressInput");
+        if (input && input.value.trim() && typeof parseProgressTime === "function") {
+          const parsed = parseProgressTime(input.value);
+          if (parsed) persistProgressTime(activePlayerItemId, parsed);
+        }
+      }
       document.getElementById("playerShell").classList.remove("player-header-visible");
       document.getElementById("playerBackdrop").classList.remove("open");
       document.getElementById("playerEditBar").classList.remove("open");
+      const banner = document.getElementById("playerResumeBanner");
+      if (banner) banner.hidden = true;
       document.getElementById("playerIframe").src = "";
       activePlayerItemId = null;
       if (viewMode === "rows") renderCatalog();
@@ -873,8 +937,15 @@ function dehydrateMovie(m){
       if (!m) return;
       m.status = newStatus;
       userState[activePlayerItemId] = { ...(userState[activePlayerItemId] || {}), status: newStatus };
-      if (newStatus === "watched") { delete userState[activePlayerItemId].progress; delete userState[activePlayerItemId].lastPlayed; }
+      if (newStatus === "watched") {
+        if (typeof clearProgressFields === "function") clearProgressFields(userState[activePlayerItemId]);
+        else {
+          delete userState[activePlayerItemId].progress;
+          delete userState[activePlayerItemId].lastPlayed;
+        }
+      }
       saveUserState();
+      if (typeof syncPlayerProgressUI === "function") syncPlayerProgressUI(activePlayerItemId);
       renderCatalog();
     }
 
@@ -1962,6 +2033,127 @@ async function refreshAllPosters() {
     }
 
     // --- Viewing helpers (only real data is ever surfaced) ---
+    function clearProgressFields(stateObj) {
+      if (!stateObj) return;
+      delete stateObj.progress;
+      delete stateObj.progressTime;
+      delete stateObj.progressSeconds;
+      delete stateObj.lastPlayed;
+    }
+
+    function parseProgressTime(raw) {
+      if (raw === undefined || raw === null) return null;
+      let s = String(raw).trim().toLowerCase();
+      if (!s) return null;
+      const hmsMatch = s.match(/^(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*(?:(\d+)\s*s)?$/i);
+      if (hmsMatch && (hmsMatch[1] || hmsMatch[2] || hmsMatch[3]) && /[hms]/.test(s)) {
+        const total = parseInt(hmsMatch[1] || "0", 10) * 3600 + parseInt(hmsMatch[2] || "0", 10) * 60 + parseInt(hmsMatch[3] || "0", 10);
+        if (total <= 0) return null;
+        return { seconds: total, label: formatProgressSeconds(total) };
+      }
+      if (s.includes(":")) {
+        const parts = s.split(":").map((p) => p.trim());
+        if (parts.some((p) => p === "" || !/^\d+$/.test(p))) return null;
+        const nums = parts.map((p) => parseInt(p, 10));
+        let total = 0;
+        if (nums.length === 3) total = nums[0] * 3600 + nums[1] * 60 + nums[2];
+        else if (nums.length === 2) total = nums[0] * 60 + nums[1];
+        else if (nums.length === 1) total = nums[0] * 60;
+        else return null;
+        if (!isFinite(total) || total <= 0) return null;
+        return { seconds: total, label: formatProgressSeconds(total) };
+      }
+      if (/^\d+(\.\d+)?$/.test(s)) {
+        const total = Math.round(parseFloat(s) * 60);
+        if (!isFinite(total) || total <= 0) return null;
+        return { seconds: total, label: formatProgressSeconds(total) };
+      }
+      return null;
+    }
+
+    function formatProgressSeconds(totalSeconds) {
+      const s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+      return `${m}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function getProgressTimeLabel(idOrItem) {
+      const id = typeof idOrItem === "string" ? idOrItem : idOrItem && idOrItem.id;
+      if (!id) return null;
+      const saved = userState[id] || {};
+      if (saved.progressTime) return String(saved.progressTime);
+      if (typeof saved.progressSeconds === "number" && saved.progressSeconds > 0) return formatProgressSeconds(saved.progressSeconds);
+      return null;
+    }
+
+    function persistProgressTime(id, parsed) {
+      if (!id || !parsed) return;
+      const m = library.find((item) => item.id === id);
+      if (m && (m.status === "unwatched" || m.status === "watched")) m.status = "watching";
+      userState[id] = {
+        ...(userState[id] || {}),
+        status: m ? m.status : "watching",
+        progressTime: parsed.label,
+        progressSeconds: parsed.seconds,
+        lastPlayed: Date.now()
+      };
+      delete userState[id].progress;
+      saveUserState();
+    }
+
+    function syncPlayerProgressUI(id) {
+      const input = document.getElementById("playerProgressInput");
+      const savedEl = document.getElementById("playerProgressSaved");
+      const banner = document.getElementById("playerResumeBanner");
+      const bannerText = document.getElementById("playerResumeBannerText");
+      const label = getProgressTimeLabel(id);
+      if (input) input.value = label || "";
+      if (savedEl) savedEl.textContent = label ? `Saved: ${label}` : "";
+      if (banner && bannerText) {
+        if (label) {
+          banner.hidden = false;
+          bannerText.textContent = `You left off at ${label}`;
+        } else {
+          banner.hidden = true;
+        }
+      }
+    }
+
+    function savePlayerProgressTime() {
+      if (!activePlayerItemId) return;
+      const input = document.getElementById("playerProgressInput");
+      if (!input) return;
+      const parsed = parseProgressTime(input.value);
+      if (!parsed) {
+        showToast("Enter a time like 1:23:45, 45:30, or 90 (minutes).");
+        input.focus();
+        return;
+      }
+      persistProgressTime(activePlayerItemId, parsed);
+      input.value = parsed.label;
+      syncPlayerProgressUI(activePlayerItemId);
+      renderCatalog();
+      showToast(`Saved resume point at ${parsed.label}`);
+    }
+
+    function clearPlayerProgressTime() {
+      if (!activePlayerItemId) return;
+      const saved = userState[activePlayerItemId] || {};
+      delete saved.progress;
+      delete saved.progressTime;
+      delete saved.progressSeconds;
+      userState[activePlayerItemId] = saved;
+      saveUserState();
+      const input = document.getElementById("playerProgressInput");
+      if (input) input.value = "";
+      syncPlayerProgressUI(activePlayerItemId);
+      renderCatalog();
+      showToast("Cleared saved resume time");
+    }
+
     function getProgressPct(m) {
       const saved = userState[m.id] && userState[m.id].progress;
       const raw = saved !== undefined && saved !== null && saved !== "" ? saved : m.progress;
@@ -1988,8 +2180,7 @@ async function refreshAllPosters() {
       if (!item) return;
       item.status = "watched";
       const saved = { ...(userState[id] || {}), status: "watched" };
-      delete saved.progress;
-      delete saved.lastPlayed;
+      clearProgressFields(saved);
       userState[id] = saved;
       saveUserState();
       renderCatalog();
@@ -2002,8 +2193,7 @@ async function refreshAllPosters() {
       item.status = "unwatched";
       const saved = { ...(userState[id] || {}) };
       saved.status = "unwatched";
-      delete saved.progress;
-      delete saved.lastPlayed;
+      clearProgressFields(saved);
       userState[id] = saved;
       saveUserState();
       renderCatalog();
@@ -2244,6 +2434,8 @@ async function refreshAllPosters() {
           items: watchingList,
           limit: 24,
           caption: (m) => {
+            const timeLabel = getProgressTimeLabel(m);
+            if (timeLabel) return `Resume • left at ${timeLabel}`;
             const pct = getProgressPct(m);
             const played = getLastPlayed(m.id);
             if (pct !== null) return `Resume • ${pct}% watched`;
@@ -2252,6 +2444,26 @@ async function refreshAllPosters() {
           onExplore: () => {
             document.getElementById("statusFilter").value = "watching";
             setViewMode("grid");
+          }
+        });
+      }
+
+      // 1b. Recently Played
+      const recentlyPlayed = library
+        .filter((m) => getLastPlayed(m.id) > 0)
+        .sort((a, b) => getLastPlayed(b.id) - getLastPlayed(a.id));
+      if (recentlyPlayed.length) {
+        lanes.push({
+          id: "lane-played",
+          title: "Recently Played",
+          subtitle: "Titles you opened in CineVault Theater",
+          items: recentlyPlayed,
+          limit: 24,
+          caption: (m) => {
+            const played = getLastPlayed(m.id);
+            const timeLabel = getProgressTimeLabel(m);
+            if (timeLabel) return `Left at ${timeLabel} • ${timeAgo(played)}`;
+            return played ? timeAgo(played) : "";
           }
         });
       }
@@ -2316,7 +2528,8 @@ async function refreshAllPosters() {
           title: "Recently Added",
           subtitle: "The newest arrivals in your vault",
           items: recentlyAdded,
-          limit: 24
+          limit: 24,
+          caption: (m) => (m.addedAt ? `Added ${timeAgo(m.addedAt)}` : `${m.year || ""}`.trim())
         });
       }
 
@@ -2471,8 +2684,67 @@ async function refreshAllPosters() {
       }
     }
 
+    function normalizeSearchText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function tokenizeSearch(str) {
+      return normalizeSearchText(str).split(" ").filter((t) => t.length > 0);
+    }
+
+    function editDistance(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const cols = b.length + 1;
+      const dp = new Array(cols);
+      for (let j = 0; j < cols; j++) dp[j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        let prev = dp[0];
+        dp[0] = i;
+        for (let j = 1; j < cols; j++) {
+          const tmp = dp[j];
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+          prev = tmp;
+        }
+      }
+      return dp[b.length];
+    }
+
+    function tokenMatchesHaystack(token, haystack, hayTokens) {
+      if (!token) return true;
+      if (haystack.includes(token)) return true;
+      if (hayTokens.some((w) => w.startsWith(token))) return true;
+      if (token.length >= 4) {
+        const maxDist = token.length >= 7 ? 2 : 1;
+        if (hayTokens.some((w) => Math.abs(w.length - token.length) <= maxDist && editDistance(token, w) <= maxDist)) return true;
+      }
+      return false;
+    }
+
+    function matchesSmartSearch(m, query) {
+      const q = String(query || "").trim();
+      if (!q) return true;
+      const titleNorm = normalizeSearchText(m.title);
+      const haystack = normalizeSearchText(`${m.title} ${m.description || ""} ${m.year} ${m.genre} ${m.notes || ""} ${m.quality || ""} ${m.id}`);
+      const hayTokens = haystack.split(" ").filter(Boolean);
+      const qNorm = normalizeSearchText(q);
+      if (qNorm && haystack.includes(qNorm)) return true;
+      const tokens = tokenizeSearch(q);
+      if (!tokens.length) return true;
+      return tokens.every((t) => tokenMatchesHaystack(t, haystack, hayTokens) || titleNorm.includes(t));
+    }
+
     function getFilteredMovies() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const q = document.getElementById("searchInput").value.trim();
       const typeVal = document.getElementById("typeFilter").value;
       const statusVal = document.getElementById("statusFilter").value;
       const qualityVal = document.getElementById("qualityFilter").value;
@@ -2490,10 +2762,7 @@ async function refreshAllPosters() {
         if (qualityVal !== "all" && m.quality !== qualityVal) return false;
         if (posterVal === "has-poster" && !m.poster) return false;
         if (posterVal === "missing-poster" && m.poster) return false;
-        if (q) {
-          const haystack = `${m.title} ${m.description || ""} ${m.year} ${m.genre} ${m.notes} ${m.id}`.toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
+        if (q && !matchesSmartSearch(m, q)) return false;
         return true;
       });
 
@@ -2742,7 +3011,7 @@ async function refreshAllPosters() {
       if (!m) return;
       m.status = newStatus;
       userState[id] = { ...(userState[id] || {}), status: newStatus };
-      if (newStatus === "watched") { delete userState[id].progress; delete userState[id].lastPlayed; }
+      if (newStatus === "watched") { clearProgressFields(userState[id]); }
       saveUserState();
       renderCatalog();
       openModal(id);
@@ -2931,14 +3200,55 @@ async function refreshAllPosters() {
         .replace(/"/g, "&quot;");
     }
 
+    function isTypingTarget(el) {
+      if (!el) return false;
+      const tag = (el.tagName || "").toLowerCase();
+      return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
+    }
+
+    function cyclePlayerWatchStatus() {
+      if (!activePlayerItemId) return;
+      const order = ["unwatched", "watching", "watched"];
+      const m = library.find((item) => item.id === activePlayerItemId);
+      if (!m) return;
+      const next = order[(order.indexOf(m.status) + 1) % order.length];
+      const select = document.getElementById("playerStatusSelect");
+      if (select) select.value = next;
+      updateStatusFromPlayer(next);
+      showToast(`Status: ${next}`);
+    }
+
+    function togglePlayerFullscreen() {
+      const shell = document.getElementById("playerShell") || document.getElementById("playerBackdrop");
+      if (!shell) return;
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          const req = shell.requestFullscreen || shell.webkitRequestFullscreen;
+          if (req) req.call(shell);
+          else document.getElementById("playerShell")?.classList.add("expanded");
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) exit.call(document);
+          else document.getElementById("playerShell")?.classList.remove("expanded");
+        }
+      } catch (err) {
+        document.getElementById("playerShell")?.classList.toggle("expanded");
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      const playerOpen = document.getElementById("playerBackdrop")?.classList.contains("open");
+      const typing = isTypingTarget(document.activeElement);
+
+      if (e.key === "/" && !typing) {
         e.preventDefault();
         document.getElementById("searchInput").focus();
-      } else if (e.key === "Escape") {
+        return;
+      }
+
+      if (e.key === "Escape") {
         closeToolsMenu();
-        // The active cinema player takes priority: Esc always exits playback.
-        if (document.getElementById("playerBackdrop").classList.contains("open")) {
+        if (playerOpen) {
           e.preventDefault();
           closePlayer();
         } else if (document.getElementById("deleteBackdrop").classList.contains("open")) {
@@ -2947,6 +3257,22 @@ async function refreshAllPosters() {
           closeAddModal();
         } else if (document.getElementById("modalBackdrop").classList.contains("open")) {
           closeModal();
+        }
+        return;
+      }
+
+      if (playerOpen && !typing) {
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (key === "f") {
+          e.preventDefault();
+          togglePlayerFullscreen();
+        } else if (key === "s") {
+          e.preventDefault();
+          const input = document.getElementById("playerProgressInput");
+          if (input) { input.focus(); input.select(); }
+        } else if (key === "w") {
+          e.preventDefault();
+          cyclePlayerWatchStatus();
         }
       }
     });
