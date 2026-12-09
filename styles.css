@@ -17,15 +17,17 @@
       --text-secondary: rgba(235, 235, 245, 0.68);
       --text-tertiary: rgba(235, 235, 245, 0.40);
 
-      --ios-blue: #0a84ff;
-      --ios-blue-hover: #409cff;
-      --ios-blue-tint: rgba(10, 132, 255, 0.18);
+      --brand-red: #fd0315;
+      --brand-red-deep: #b8000e;
+      --ios-blue: #fd0315;
+      --ios-blue-hover: #ff2a3a;
+      --ios-blue-tint: rgba(253, 3, 21, 0.18);
       --ios-indigo: #5e5ce6;
       --ios-green: #30d158;
       --ios-green-tint: rgba(48, 209, 88, 0.18);
       --ios-orange: #ff9f0a;
       --ios-orange-tint: rgba(255, 159, 10, 0.18);
-      --ios-red: #ff453a;
+      --ios-red: #fd0315;
       --ios-red-tint: rgba(255, 69, 58, 0.18);
       --ios-yellow: #ffd60a;
 
@@ -59,15 +61,17 @@
       --text-secondary: rgba(60, 60, 67, 0.72);
       --text-tertiary: rgba(60, 60, 67, 0.44);
 
-      --ios-blue: #007aff;
-      --ios-blue-hover: #0066d6;
-      --ios-blue-tint: rgba(0, 122, 255, 0.12);
+      --brand-red: #e10600;
+      --brand-red-deep: #b8000e;
+      --ios-blue: #e10600;
+      --ios-blue-hover: #ff1a1a;
+      --ios-blue-tint: rgba(225, 6, 0, 0.12);
       --ios-indigo: #5856d6;
       --ios-green: #34c759;
       --ios-green-tint: rgba(52, 199, 89, 0.14);
       --ios-orange: #ff9500;
       --ios-orange-tint: rgba(255, 149, 0, 0.15);
-      --ios-red: #ff3b30;
+      --ios-red: #e10600;
       --ios-red-tint: rgba(255, 59, 48, 0.13);
       --ios-yellow: #ffcc00;
 
@@ -155,17 +159,20 @@
     }
 
     .ios-app-icon {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      background: linear-gradient(145deg, #0a84ff 0%, #5e5ce6 100%);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      letter-spacing: -0.02em;
+      overflow: hidden;
+      background: #000;
       display: grid;
       place-items: center;
-      box-shadow: 0 3px 10px rgba(10, 132, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .ios-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .ios-inline-title {
@@ -271,7 +278,7 @@
 
     .btn-ios-blue,
     .btn-gold {
-      background: var(--ios-blue);
+      background: linear-gradient(135deg, #fd0315, #b8000e);
       color: #ffffff;
       box-shadow: 0 2px 10px rgba(10, 132, 255, 0.28);
     }
