@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="CineVault" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff4b55'/%3E%3Cstop offset='1' stop-color='%239b0712'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%230d1018'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='url(%23g)'/%3E%3Cpath d='M41 19a18 18 0 1 0 0 26l-6-6a10 10 0 1 1 0-14z' fill='white'/%3E%3Cpath d='M43 19h5v26h-5z' fill='white'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=7" />
+<link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="home-mode cv-booting">
   <!-- iOS Frosted Navigation Bar with Dynamic Island Status Capsule -->
@@ -43,17 +43,9 @@
           <div class="dropdown-menu" id="toolsDropdown">
             <div class="dropdown-section-label">Diagnostics</div>
             <button class="dropdown-item" id="scanLinksBtn" onclick="closeToolsMenu(); scanAllDriveLinks()"><span>Scan Drive Links</span><span>🔍</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); scanDuplicateTitles()"><span>Scan Duplicate Titles</span><span>👥</span></button>
             <button class="dropdown-item" onclick="closeToolsMenu(); filterToMissingPosters()"><span>Missing Posters</span><span>🖼</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); shuffleSpotlight()"><span>Shuffle Spotlight</span><span>🎲</span></button>
             <div class="dropdown-divider"></div>
-            <div class="dropdown-section-label">Artwork Engine</div>
-            <button class="dropdown-item" onclick="closeToolsMenu(); configureTmdbApiKey()"><span>TMDB API Setup</span><span>🎬</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); retryMissingPosters()"><span>Fetch Missing Posters</span><span>✨</span></button>
-            <button class="dropdown-item" onclick="closeToolsMenu(); refreshAllPosters()"><span>Refresh All Posters</span><span>↻</span></button>
-            <div class="dropdown-divider"></div>
-            <div class="dropdown-section-label">Library &amp; Layout</div>
-            <button class="dropdown-item" onclick="closeToolsMenu(); toggleCompactContainer()"><span>Toggle Reading Width</span><span>↔</span></button>
+            <div class="dropdown-section-label">Library</div>
             <button class="dropdown-item" onclick="closeToolsMenu(); exportSelfContainedHtml()"><span>Save Self-Contained HTML</span><span>💾</span></button>
             <button class="dropdown-item" onclick="closeToolsMenu(); exportUpdatedJson()"><span>Export JSON</span><span>↓</span></button>
             <button class="dropdown-item" onclick="closeToolsMenu(); document.getElementById('importJsonInput').click()"><span>Import JSON</span><span>↑</span></button>
@@ -217,6 +209,22 @@
             <div class="player-sub" id="playerSub">Year • Genre • Quality</div>
           </div>
         </div>
+        <!-- Resume time lives in the hover header only (not always on screen) -->
+        <div class="player-progress-bar" id="playerProgressBar" title="Press S to focus · Enter to save">
+          <label class="player-progress-label" for="playerProgressInput">Left off at</label>
+          <input
+            type="text"
+            id="playerProgressInput"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="1:23:45 or 45:30"
+            aria-label="Time you paused at"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();savePlayerProgressTime();}"
+          />
+          <button class="btn btn-gold" type="button" onclick="savePlayerProgressTime()">Save time</button>
+          <button class="btn" type="button" onclick="clearPlayerProgressTime()" title="Clear saved resume time">Clear</button>
+          <span class="player-progress-saved" id="playerProgressSaved"></span>
+        </div>
       </div>
 
       <!-- Retained hidden compatibility fields for existing player logic. -->
@@ -226,28 +234,6 @@
         <a id="playerFallbackLink" href="#" tabindex="-1">Drive</a>
       </div>
       <div class="player-edit-bar" id="playerEditBar" aria-hidden="true"></div>
-
-      <!-- Manual resume time (Drive embeds cannot report currentTime). Press S to focus. -->
-      <div class="player-progress-bar" id="playerProgressBar">
-        <label class="player-progress-label" for="playerProgressInput">Left off at</label>
-        <input
-          type="text"
-          id="playerProgressInput"
-          inputmode="numeric"
-          autocomplete="off"
-          placeholder="1:23:45 or 45:30"
-          aria-label="Time you paused at"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();savePlayerProgressTime();}"
-        />
-        <button class="btn btn-gold" type="button" onclick="savePlayerProgressTime()">Save time</button>
-        <button class="btn" type="button" onclick="clearPlayerProgressTime()" title="Clear saved resume time">Clear</button>
-        <span class="player-progress-saved" id="playerProgressSaved"></span>
-        <span class="player-progress-keys">F fullscreen · S time · W status · Esc close</span>
-      </div>
-      <div class="player-resume-banner" id="playerResumeBanner" hidden>
-        <span id="playerResumeBannerText">You left off at —</span>
-        <span class="player-resume-banner-hint">Scrub the Drive timeline to that point, then keep watching.</span>
-      </div>
 
       <div class="player-frame-wrap">
         <iframe id="playerIframe" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -381,7 +367,7 @@
   </div>
 
   <script src="data.js?v=3"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
   <script src="features.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator) {
