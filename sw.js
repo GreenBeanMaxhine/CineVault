@@ -1,5 +1,5 @@
-const CACHE_NAME = "cinevault-shell-v2";
-const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./features.js", "./manifest.webmanifest", "./tv-shows.json"];
+const CACHE_NAME = "cinevault-shell-v3";
+const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./features.js", "./manifest.webmanifest", "./tv-shows-data.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
