@@ -17,10 +17,11 @@ function dehydrateMovie(m){
     const CUSTOM_ITEMS_KEY = "cinevault_custom_items_v1";
     const DELETED_IDS_KEY = "cinevault_deleted_ids_v1";
     const LINK_HEALTH_KEY = "cinevault_link_health_v1";
+    const REMOVED_EPISODES_KEY = "cinevault_removed_episodes_v1";
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.6";
+    const APP_BUILD_VERSION = "2026.12.11.8";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -197,6 +198,7 @@ function dehydrateMovie(m){
     let customItems = [];
     let deletedIds = [];
     let linkHealth = {};
+    let removedEpisodes = {};
 
     try {
       const legacyPosters = JSON.parse(localStorage.getItem(LEGACY_POSTER_CACHE_KEY) || "{}");
@@ -206,6 +208,7 @@ function dehydrateMovie(m){
       customItems = JSON.parse(localStorage.getItem(CUSTOM_ITEMS_KEY) || "[]");
       deletedIds = JSON.parse(localStorage.getItem(DELETED_IDS_KEY) || "[]");
       linkHealth = JSON.parse(localStorage.getItem(LINK_HEALTH_KEY) || "{}");
+      removedEpisodes = JSON.parse(localStorage.getItem(REMOVED_EPISODES_KEY) || "{}");
       tmdbApiKey = localStorage.getItem(TMDB_API_KEY_STORAGE) || TMDB_API_KEY_DEFAULT;
       if (tmdbApiKey && !localStorage.getItem(TMDB_API_KEY_STORAGE)) {
         localStorage.setItem(TMDB_API_KEY_STORAGE, tmdbApiKey);
@@ -215,13 +218,53 @@ function dehydrateMovie(m){
 
     const deletedSet = new Set(deletedIds);
 
+    function isTmdbPosterUrl(url) {
+      return /(?:^|\/\/)(?:image\.tmdb\.org|www\.themoviedb\.org)/i.test(String(url || ""));
+    }
+
+    function drivePosterFromShow(item) {
+      if (!item) return "";
+      const seasons = item.seasons || {};
+      const keys = Object.keys(seasons).sort((a, b) => {
+        const na = /^\d+$/.test(a) ? parseInt(a, 10) : 9999;
+        const nb = /^\d+$/.test(b) ? parseInt(b, 10) : 9999;
+        return na - nb || String(a).localeCompare(String(b));
+      });
+      for (const key of keys) {
+        for (const ep of seasons[key] || []) {
+          let fid = ep.fileId || "";
+          if (!fid && ep.driveLink) {
+            const m = String(ep.driveLink).match(/\/d\/([^/?#]+)/);
+            if (m) fid = m[1];
+          }
+          if (fid) return `https://drive.google.com/thumbnail?id=${fid}&sz=w500`;
+        }
+      }
+      try {
+        const info = extractDriveInfo(item.driveUrl || "");
+        if (info.kind === "file" && info.id) {
+          return `https://drive.google.com/thumbnail?id=${info.id}&sz=w500`;
+        }
+      } catch (e) {}
+      return "";
+    }
+
     function applyUserOverlays(item) {
       const saved = userState[item.id] || {};
+      let poster = saved.customPoster || posterCache[item.id] || item.poster || "";
+      // School networks often block TMDB image CDN — keep shows on Drive thumbnails.
+      if (item.type === "show") {
+        if (!poster || isTmdbPosterUrl(poster)) {
+          const drivePoster = drivePosterFromShow(item);
+          if (drivePoster) poster = drivePoster;
+          else if (isTmdbPosterUrl(poster)) poster = "";
+        }
+      }
       return {
         ...item,
         driveUrl: saved.customDriveUrl || item.driveUrl,
         status: saved.status || item.status || "unwatched",
-        poster: saved.customPoster || posterCache[item.id] || item.poster || "",
+        poster,
         description: saved.customDescription !== undefined ? saved.customDescription : (item.description || "")
       };
     }
@@ -335,6 +378,149 @@ function dehydrateMovie(m){
     function saveLinkHealth() {
       try { localStorage.setItem(LINK_HEALTH_KEY, JSON.stringify(linkHealth)); } catch (e) {}
     }
+
+    function saveRemovedEpisodes() {
+      try { localStorage.setItem(REMOVED_EPISODES_KEY, JSON.stringify(removedEpisodes)); } catch (e) {}
+    }
+
+    function episodeHealthKey(showId, seasonKey, epIndex) {
+      return `${showId}::ep::${seasonKey}::${epIndex}`;
+    }
+
+    function episodeIdentity(ep) {
+      if (!ep) return "";
+      if (ep.fileId) return String(ep.fileId);
+      const m = String(ep.driveLink || "").match(/\/d\/([^/?#]+)/);
+      return m ? m[1] : String(ep.driveLink || "");
+    }
+
+    function isEpisodeRemoved(showId, ep) {
+      const list = removedEpisodes[showId];
+      if (!list || !list.length) return false;
+      const id = episodeIdentity(ep);
+      return id ? list.includes(id) : false;
+    }
+
+    function markEpisodeRemoved(showId, ep) {
+      const id = episodeIdentity(ep);
+      if (!id) return;
+      const list = removedEpisodes[showId] ? removedEpisodes[showId].slice() : [];
+      if (!list.includes(id)) list.push(id);
+      removedEpisodes[showId] = list;
+    }
+
+    function applyRemovedEpisodesToShow(item) {
+      if (!item || item.type !== "show" || !item.seasons) return item;
+      const next = {};
+      let total = 0;
+      Object.keys(item.seasons).forEach((sk) => {
+        const kept = (item.seasons[sk] || []).filter((ep) => !isEpisodeRemoved(item.id, ep));
+        if (kept.length) {
+          next[sk] = kept;
+          total += kept.length;
+        }
+      });
+      item.seasons = next;
+      item.totalEpisodes = total;
+      const keys = Object.keys(next).sort((a, b) => {
+        const na = /^\d+$/.test(a) ? parseInt(a, 10) : 9999;
+        const nb = /^\d+$/.test(b) ? parseInt(b, 10) : 9999;
+        return na - nb || String(a).localeCompare(String(b));
+      });
+      let firstLink = "";
+      for (const k of keys) {
+        for (const ep of next[k]) {
+          if (ep.driveLink) { firstLink = ep.driveLink; break; }
+        }
+        if (firstLink) break;
+      }
+      if (firstLink) item.driveUrl = firstLink;
+      return item;
+    }
+
+    function getShowEpisodeScanTargets(item) {
+      const targets = [];
+      if (!item || item.type !== "show" || !item.seasons) return targets;
+      Object.keys(item.seasons).forEach((sk) => {
+        (item.seasons[sk] || []).forEach((ep, idx) => {
+          if (!ep || !ep.driveLink) return;
+          targets.push({ seasonKey: sk, epIndex: idx, ep, url: ep.driveLink });
+        });
+      });
+      return targets;
+    }
+
+    function countFlaggedEpisodesForShow(showId) {
+      let n = 0;
+      const prefix = showId + "::ep::";
+      Object.keys(linkHealth).forEach((k) => {
+        if (k.startsWith(prefix) && linkHealth[k] === "flagged") n++;
+      });
+      return n;
+    }
+
+    function getTotalFlaggedEpisodeCount() {
+      let n = 0;
+      Object.keys(linkHealth).forEach((k) => {
+        if (k.includes("::ep::") && linkHealth[k] === "flagged") n++;
+      });
+      return n;
+    }
+
+    function refreshShowLinkHealthAggregate(item) {
+      if (!item || item.type !== "show") return;
+      const targets = getShowEpisodeScanTargets(item);
+      if (!targets.length) {
+        if (!item.driveUrl) linkHealth[item.id] = "flagged";
+        return;
+      }
+      let flagged = 0;
+      let known = 0;
+      targets.forEach((t) => {
+        const key = episodeHealthKey(item.id, t.seasonKey, t.epIndex);
+        const st = linkHealth[key];
+        if (st === "flagged") { flagged++; known++; }
+        else if (st === "ok" || st === "folder") known++;
+      });
+      if (known === 0) return;
+      if (flagged === 0) linkHealth[item.id] = "ok";
+      else if (flagged >= targets.length) linkHealth[item.id] = "flagged";
+      else linkHealth[item.id] = "partial";
+    }
+
+    function removeFlaggedEpisodesFromLibrary() {
+      let removedEps = 0;
+      const emptyShowIds = [];
+      for (const item of library) {
+        if (item.type !== "show" || !item.seasons) continue;
+        const targets = getShowEpisodeScanTargets(item);
+        let changed = false;
+        targets.forEach((t) => {
+          const key = episodeHealthKey(item.id, t.seasonKey, t.epIndex);
+          if (linkHealth[key] === "flagged") {
+            markEpisodeRemoved(item.id, t.ep);
+            delete linkHealth[key];
+            removedEps++;
+            changed = true;
+          }
+        });
+        if (changed) {
+          applyRemovedEpisodesToShow(item);
+          // Clear stale episode health keys for this show (indexes shifted)
+          Object.keys(linkHealth).forEach((k) => {
+            if (k.startsWith(item.id + "::ep::")) delete linkHealth[k];
+          });
+          if (!item.totalEpisodes) emptyShowIds.push(item.id);
+          else {
+            linkHealth[item.id] = "ok";
+          }
+        }
+      }
+      saveRemovedEpisodes();
+      saveLinkHealth();
+      return { removedEps, emptyShowIds };
+    }
+
 
     function showToast(message, allowUndo = false) {
       const toast = document.getElementById("toast");
@@ -587,44 +773,79 @@ function dehydrateMovie(m){
       scanBtn.disabled = true;
       statusDot.classList.remove("done");
 
+      const jobs = [];
+      for (const item of library) {
+        if (item.type === "show") {
+          const targets = getShowEpisodeScanTargets(item);
+          if (!targets.length) {
+            jobs.push({ kind: "title", item, url: item.driveUrl });
+          } else {
+            targets.forEach((t) => {
+              jobs.push({
+                kind: "episode",
+                item,
+                url: t.url,
+                seasonKey: t.seasonKey,
+                epIndex: t.epIndex
+              });
+            });
+          }
+        } else {
+          jobs.push({ kind: "title", item, url: item.driveUrl });
+        }
+      }
+
       let checked = 0;
-      const total = library.length;
+      const total = jobs.length || 1;
       const batchSize = 8;
 
-      for (let i = 0; i < total; i += batchSize) {
-        const batch = library.slice(i, i + batchSize);
+      for (let i = 0; i < jobs.length; i += batchSize) {
+        const batch = jobs.slice(i, i + batchSize);
         await Promise.all(
-          batch.map(async (item) => {
-            const result = await probeDriveFileThumbnail(item.driveUrl);
-            linkHealth[item.id] = result;
+          batch.map(async (job) => {
+            const result = await probeDriveFileThumbnail(job.url);
+            if (job.kind === "episode") {
+              linkHealth[episodeHealthKey(job.item.id, job.seasonKey, job.epIndex)] = result;
+            } else {
+              linkHealth[job.item.id] = result;
+            }
             checked++;
-            statusText.textContent = `Scanning ${checked}/${total}...`;
+            statusText.textContent = `Scanning ${checked}/${jobs.length}...`;
           })
         );
+        library.forEach((m) => { if (m.type === "show") refreshShowLinkHealthAggregate(m); });
         saveLinkHealth();
         updateFlaggedUI();
         renderCatalog();
       }
 
+      library.forEach((m) => { if (m.type === "show") refreshShowLinkHealthAggregate(m); });
+      saveLinkHealth();
+
       isScanningLinks = false;
       scanBtn.disabled = false;
-      const flaggedCount = getFlaggedItems().length;
-      statusDot.classList.toggle("error", flaggedCount > 0);
-      statusDot.classList.toggle("done", flaggedCount === 0);
+      const flaggedTitles = getFlaggedItems().length;
+      const flaggedEps = getTotalFlaggedEpisodeCount();
+      statusDot.classList.toggle("error", flaggedTitles > 0 || flaggedEps > 0);
+      statusDot.classList.toggle("done", flaggedTitles === 0 && flaggedEps === 0);
       statusText.textContent =
-        flaggedCount > 0
-          ? `${flaggedCount} broken link${flaggedCount === 1 ? "" : "s"}`
-          : `All ${total} links verified`;
+        flaggedEps > 0 || flaggedTitles > 0
+          ? `${flaggedTitles} title${flaggedTitles === 1 ? "" : "s"} · ${flaggedEps} episode${flaggedEps === 1 ? "" : "s"} broken`
+          : `All ${jobs.length} links verified`;
 
-      if (flaggedCount > 0) {
-        showToast(`Found ${flaggedCount} dead or restricted Drive link${flaggedCount === 1 ? "" : "s"}.`);
+      if (flaggedEps > 0 || flaggedTitles > 0) {
+        showToast(
+          flaggedEps > 0
+            ? `Found ${flaggedEps} broken episode${flaggedEps === 1 ? "" : "s"} across ${flaggedTitles} title${flaggedTitles === 1 ? "" : "s"}.`
+            : `Found ${flaggedTitles} dead or restricted Drive link${flaggedTitles === 1 ? "" : "s"}.`
+        );
       } else {
         showToast("All Drive file links passed the check!");
       }
     }
 
     function getFlaggedItems() {
-      return library.filter((m) => linkHealth[m.id] === "flagged");
+      return library.filter((m) => linkHealth[m.id] === "flagged" || linkHealth[m.id] === "partial");
     }
 
     function updateFlaggedUI() {
@@ -639,9 +860,13 @@ function dehydrateMovie(m){
 
       if (count > 0) {
         banner.classList.add("show");
+        const epCount = getTotalFlaggedEpisodeCount();
         document.getElementById("scanBannerMsg").textContent =
-          `${count} title${count === 1 ? "" : "s"} failed the Drive check (deleted on Drive or restricted).`;
-        document.getElementById("bulkRemoveFlaggedBtn").textContent = `Remove All Flagged (${count})`;
+          epCount > 0
+            ? `${count} title${count === 1 ? "" : "s"} have broken links (${epCount} episode${epCount === 1 ? "" : "s"}). You can remove dead episodes without deleting the whole show.`
+            : `${count} title${count === 1 ? "" : "s"} failed the Drive check (deleted on Drive or restricted).`;
+        document.getElementById("bulkRemoveFlaggedBtn").textContent =
+          epCount > 0 ? `Remove Broken Episodes (${epCount})` : `Remove All Flagged (${count})`;
       } else {
         banner.classList.remove("show");
       }
@@ -834,10 +1059,18 @@ function dehydrateMovie(m){
 
       pendingDeleteMode = "bulk-flagged";
       pendingDeleteId = null;
-      document.getElementById("deleteModalTitle").textContent = `Remove ${flagged.length} Flagged Titles?`;
-      document.getElementById("deleteConfirmText").textContent =
-        `This will remove all ${flagged.length} titles that failed the Google Drive link check. You can tap Undo right afterward if needed.`;
-      document.getElementById("confirmDeleteBtn").textContent = `Remove All (${flagged.length})`;
+      const epCount = getTotalFlaggedEpisodeCount();
+      if (epCount > 0) {
+        document.getElementById("deleteModalTitle").textContent = `Remove ${epCount} Broken Episodes?`;
+        document.getElementById("deleteConfirmText").textContent =
+          `This removes only episodes that failed the Drive check. Shows that still have working episodes stay in your vault. Fully broken movies/shows with no working files are removed entirely.`;
+        document.getElementById("confirmDeleteBtn").textContent = `Remove Broken (${epCount})`;
+      } else {
+        document.getElementById("deleteModalTitle").textContent = `Remove ${flagged.length} Flagged Titles?`;
+        document.getElementById("deleteConfirmText").textContent =
+          `This will remove all ${flagged.length} titles that failed the Google Drive link check. You can tap Undo right afterward if needed.`;
+        document.getElementById("confirmDeleteBtn").textContent = `Remove All (${flagged.length})`;
+      }
       document.getElementById("deleteBackdrop").classList.add("open");
     }
 
@@ -905,11 +1138,31 @@ function dehydrateMovie(m){
       }
 
       if (pendingDeleteMode === "bulk-flagged") {
-        const flaggedIds = getFlaggedItems().map((m) => m.id);
-        const records = removeIdsFromVault(flaggedIds);
+        const epCountBefore = getTotalFlaggedEpisodeCount();
+        let removedEps = 0;
+        let emptyShowIds = [];
+        if (epCountBefore > 0) {
+          const result = removeFlaggedEpisodesFromLibrary();
+          removedEps = result.removedEps;
+          emptyShowIds = result.emptyShowIds || [];
+        }
+
+        // Fully broken movies, or shows with zero episodes left
+        const fullyBrokenIds = getFlaggedItems()
+          .filter((m) => {
+            if (m.type === "show") return emptyShowIds.includes(m.id) || linkHealth[m.id] === "flagged" && countFlaggedEpisodesForShow(m.id) === 0 && getShowEpisodeScanTargets(m).length === 0;
+            return linkHealth[m.id] === "flagged";
+          })
+          .map((m) => m.id);
+        // Also delete empty shows
+        emptyShowIds.forEach((id) => {
+          if (!fullyBrokenIds.includes(id)) fullyBrokenIds.push(id);
+        });
+
+        const records = fullyBrokenIds.length ? removeIdsFromVault(fullyBrokenIds) : [];
         closeDeleteModal();
         closeModal();
-        if (activePlayerItemId && flaggedIds.includes(activePlayerItemId)) closePlayer();
+        if (activePlayerItemId && fullyBrokenIds.includes(activePlayerItemId)) closePlayer();
 
         if (document.getElementById("statusFilter").value === "flagged") {
           document.getElementById("statusFilter").value = "all";
@@ -917,15 +1170,18 @@ function dehydrateMovie(m){
 
         if (records.length) {
           lastDeletedBatch = records;
-          if (spotlightItem && flaggedIds.includes(spotlightItem.id)) {
+          if (spotlightItem && fullyBrokenIds.includes(spotlightItem.id)) {
             spotlightItem = library.length ? library[Math.floor(Math.random() * library.length)] : null;
           }
-          updateFlaggedUI();
-          renderGenres();
-          renderSpotlight();
-          renderCatalog();
-          showToast(`Removed ${records.length} flagged title${records.length === 1 ? "" : "s"}`, true);
         }
+        updateFlaggedUI();
+        renderGenres();
+        renderSpotlight();
+        renderCatalog();
+        const parts = [];
+        if (removedEps) parts.push(`${removedEps} episode${removedEps === 1 ? "" : "s"}`);
+        if (records.length) parts.push(`${records.length} title${records.length === 1 ? "" : "s"}`);
+        showToast(parts.length ? `Removed ${parts.join(" and ")}` : "Nothing to remove", records.length > 0);
       }
     }
 
@@ -1900,12 +2156,30 @@ function dehydrateMovie(m){
         return;
       }
 
+      // Shows: use Google Drive thumbnails only (TMDB CDN is often blocked on school networks).
+      let driveFilled = 0;
+      for (const m of library) {
+        if (m.type !== "show") continue;
+        if (userState[m.id]?.customPoster) continue;
+        const drivePoster = drivePosterFromShow(m);
+        if (drivePoster) {
+          if (!m.poster || isTmdbPosterUrl(m.poster)) {
+            m.poster = drivePoster;
+            posterCache[m.id] = drivePoster;
+            driveFilled++;
+          }
+        } else if (isTmdbPosterUrl(m.poster)) {
+          m.poster = "";
+        }
+      }
+      if (driveFilled) savePosterCache();
+
       isHydratingPosters = true;
-      const pending = library.filter((m) => !m.poster);
+      const pending = library.filter((m) => !m.poster && m.type !== "show");
       let processed = 0;
       const batchSize = 4;
 
-      statusText.textContent = `Updating library ${alreadyReady}/${library.length}...`;
+      statusText.textContent = `Updating library ${library.filter((m) => Boolean(m.poster)).length}/${library.length}...`;
 
       try {
         for (let i = 0; i < pending.length; i += batchSize) {
@@ -2938,7 +3212,7 @@ async function refreshAllPosters() {
         if (selectedGenre !== "All" && m.genre !== selectedGenre) return false;
         if (typeVal !== "all" && m.type !== typeVal) return false;
         if (statusVal === "flagged") {
-          if (linkHealth[m.id] !== "flagged") return false;
+          if (linkHealth[m.id] !== "flagged" && linkHealth[m.id] !== "partial") return false;
         } else if (statusVal !== "all" && m.status !== statusVal) {
           return false;
         }
@@ -3579,8 +3853,12 @@ async function refreshAllPosters() {
       let added = 0;
       for (const series of source) {
         const item = normalizeTvShow(series);
+        applyRemovedEpisodesToShow(item);
+        if (!item.driveUrl || !(item.totalEpisodes > 0 || item.driveUrl)) continue;
         if (!item.driveUrl) continue;
         if (existingIds.has(item.id) || deletedSet.has(item.id)) continue;
+        // Skip shows whose episodes were all removed
+        if (item.type === "show" && item.seasons && item.totalEpisodes === 0) continue;
         existingIds.add(item.id);
         library.push(applyUserOverlays(item));
         added++;
@@ -3623,8 +3901,9 @@ async function refreshAllPosters() {
           const link = ep.driveLink || "";
           if (!link) return "";
           const safe = escapeHtml(label);
-          return `<button type="button" class="ep-item ep-item-codeonly" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safe}">
-            <span class="ep-code">${safe}</span>
+          const dead = linkHealth[episodeHealthKey(item.id, key, idx)] === "flagged";
+          return `<button type="button" class="ep-item ep-item-codeonly${dead ? " ep-dead" : ""}" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safe}" title="${dead ? "Broken Drive link" : safe}">
+            <span class="ep-code">${safe}${dead ? " ⚠" : ""}</span>
           </button>`;
         }).join("");
       };
@@ -3655,8 +3934,9 @@ async function refreshAllPosters() {
         const link = ep.driveLink || "";
         if (!link) return "";
         const safe = escapeHtml(label);
-        return `<button type="button" class="ep-item ep-item-codeonly" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safe}">
-          <span class="ep-code">${safe}</span>
+        const dead = linkHealth[episodeHealthKey(item.id, seasonKey, idx)] === "flagged";
+        return `<button type="button" class="ep-item ep-item-codeonly${dead ? " ep-dead" : ""}" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safe}" title="${dead ? "Broken Drive link" : safe}">
+          <span class="ep-code">${safe}${dead ? " ⚠" : ""}</span>
         </button>`;
       }).join("");
     }
