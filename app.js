@@ -20,7 +20,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.4";
+    const APP_BUILD_VERSION = "2026.12.11.6";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -375,15 +375,49 @@ function dehydrateMovie(m){
       return { kind: "unknown", id: "", resourceKey };
     }
 
-    function getEmbedPlayerUrl(driveUrl) {
+    function getEmbedPlayerUrl(driveUrl, variant) {
       const info = extractDriveInfo(driveUrl);
       if (info.kind === "file") {
-        return `https://drive.google.com/file/d/${info.id}/preview${info.resourceKey ? `?resourcekey=${encodeURIComponent(info.resourceKey)}` : ""}`;
+        const rk = info.resourceKey ? `resourcekey=${encodeURIComponent(info.resourceKey)}` : "";
+        // variant: "preview" (default) | "docs" — alternate hosts sometimes avoid a temporary quota hit
+        if (variant === "docs") {
+          const q = rk ? `?${rk}` : "";
+          return `https://docs.google.com/file/d/${info.id}/preview${q}`;
+        }
+        const q = rk ? `?${rk}` : "";
+        return `https://drive.google.com/file/d/${info.id}/preview${q}`;
       }
       if (info.kind === "folder") {
         return `https://drive.google.com/embeddedfolderview?id=${info.id}${info.resourceKey ? `&resourcekey=${encodeURIComponent(info.resourceKey)}` : ""}#list`;
       }
       return driveUrl;
+    }
+
+    function getDriveOpenUrl(driveUrl) {
+      const info = extractDriveInfo(driveUrl);
+      if (info.kind === "file") {
+        const rk = info.resourceKey ? `?resourcekey=${encodeURIComponent(info.resourceKey)}` : "";
+        return `https://drive.google.com/file/d/${info.id}/view${rk}`;
+      }
+      return driveUrl;
+    }
+
+    let playerEmbedVariant = "preview";
+
+    function retryPlayerWithAlternateEmbed() {
+      if (!activePlayerItemId) return;
+      const m = library.find((x) => x.id === activePlayerItemId);
+      if (!m || !m.driveUrl) return;
+      playerEmbedVariant = playerEmbedVariant === "preview" ? "docs" : "preview";
+      document.getElementById("playerIframe").src = getEmbedPlayerUrl(m.driveUrl, playerEmbedVariant);
+      showToast(playerEmbedVariant === "docs" ? "Trying alternate Drive player…" : "Trying standard Drive player…");
+    }
+
+    function openActiveInDrive() {
+      if (!activePlayerItemId) return;
+      const m = library.find((x) => x.id === activePlayerItemId);
+      if (!m || !m.driveUrl) return;
+      window.open(getDriveOpenUrl(m.driveUrl), "_blank", "noopener,noreferrer");
     }
 
     // --- Navigation Tabs & View Mode Switcher ---
@@ -1042,7 +1076,16 @@ function dehydrateMovie(m){
       playerBackdrop.classList.add("open");
       // The title header now appears on pointer hover near the top edge.
       // It is no longer auto-faded after the player opens.
-      document.getElementById("playerIframe").src = getEmbedPlayerUrl(m.driveUrl);
+      playerEmbedVariant = "preview";
+      document.getElementById("playerIframe").src = getEmbedPlayerUrl(m.driveUrl, "preview");
+      const fallback = document.getElementById("playerFallbackLink");
+      if (fallback) {
+        fallback.href = getDriveOpenUrl(m.driveUrl);
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+      }
+      const quota = document.getElementById("playerQuotaHelp");
+      if (quota) quota.style.display = "flex";
     }
 
     function togglePlayerEditBar() {
@@ -1088,6 +1131,8 @@ function dehydrateMovie(m){
       document.getElementById("playerBackdrop").classList.remove("open");
       document.getElementById("playerEditBar").classList.remove("open");
       document.getElementById("playerIframe").src = "";
+      const quota = document.getElementById("playerQuotaHelp");
+      if (quota) quota.style.display = "none";
       activePlayerItemId = null;
       if (viewMode === "rows") renderCatalog();
     }
@@ -3555,7 +3600,9 @@ async function refreshAllPosters() {
     function episodeLabel(seasonKey, ep, index) {
       const num = ep && ep.episode != null && ep.episode !== "" ? ep.episode : (index + 1);
       const isSpecial = !/^\d+$/.test(String(seasonKey));
-      if (isSpecial) return ep.fileName ? String(ep.fileName).replace(/\.[a-z0-9]{2,4}$/i, "") : `Special ${num}`;
+      if (isSpecial) {
+        return num != null ? `Special ${num}` : "Special";
+      }
       return `S${String(seasonKey).padStart(2, "0")}E${String(num).padStart(2, "0")}`;
     }
 
@@ -3575,10 +3622,9 @@ async function refreshAllPosters() {
           const label = episodeLabel(key, ep, idx);
           const link = ep.driveLink || "";
           if (!link) return "";
-          const safeLabel = escapeHtml(label);
-          return `<button type="button" class="ep-item" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safeLabel}">
-            <span class="ep-code">${safeLabel}</span>
-            <span class="ep-name">${escapeHtml((ep.fileName || "").replace(/\.[a-z0-9]{2,4}$/i, "").slice(0, 72))}</span>
+          const safe = escapeHtml(label);
+          return `<button type="button" class="ep-item ep-item-codeonly" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safe}">
+            <span class="ep-code">${safe}</span>
           </button>`;
         }).join("");
       };
@@ -3608,10 +3654,9 @@ async function refreshAllPosters() {
         const label = episodeLabel(seasonKey, ep, idx);
         const link = ep.driveLink || "";
         if (!link) return "";
-        const safeLabel = escapeHtml(label);
-        return `<button type="button" class="ep-item" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safeLabel}">
-          <span class="ep-code">${safeLabel}</span>
-          <span class="ep-name">${escapeHtml((ep.fileName || "").replace(/\.[a-z0-9]{2,4}$/i, "").slice(0, 72))}</span>
+        const safe = escapeHtml(label);
+        return `<button type="button" class="ep-item ep-item-codeonly" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safe}">
+          <span class="ep-code">${safe}</span>
         </button>`;
       }).join("");
     }
