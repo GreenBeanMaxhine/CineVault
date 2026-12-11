@@ -20,7 +20,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.3";
+    const APP_BUILD_VERSION = "2026.12.11.4";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -3073,10 +3073,11 @@ async function refreshAllPosters() {
             </div>
             ${m.description ? `<p class="clean-detail-desc">${escapeHtml(m.description)}</p>` : ""}
             <div class="clean-detail-actions">
-              <button class="btn btn-ios-blue clean-play-btn" onclick="watchInSite('${m.id}')">▶ &nbsp;${m.status === "watching" ? "Resume" : "Play"}</button>
+              <button class="btn btn-ios-blue clean-play-btn" onclick="watchInSite('${m.id}')">▶ &nbsp;${m.status === "watching" ? "Resume" : "Play"}${m.type === "show" ? " first episode" : ""}</button>
               <button class="btn clean-watchlist-btn ${userState[m.id]?.watchlist ? "is-saved" : ""}" id="watchlistBtn-${m.id}" onclick="toggleWatchlist('${m.id}')">${userState[m.id]?.watchlist ? "✓ In My List" : "+ My List"}</button>
               <button class="btn clean-more-btn" onclick="toggleMovieOptions('${m.id}')">More options</button>
             </div>
+            ${m.type === "show" ? buildEpisodePickerHtml(m) : ""}
             <div class="clean-detail-options" id="movieOptions-${m.id}">
               <div class="field-group">
                 <label>Watch Status</label>
@@ -3478,6 +3479,7 @@ async function refreshAllPosters() {
 
     // --- TV shows (from tv-shows-data.js → RAW_TV_SHOWS) ---
     function firstEpisodeDriveLink(series) {
+      if (series && series.driveUrl) return String(series.driveUrl);
       const seasons = series && series.seasons ? series.seasons : {};
       const keys = Object.keys(seasons).sort((a, b) => {
         const na = /^\d+$/.test(a) ? parseInt(a, 10) : 9999;
@@ -3493,55 +3495,32 @@ async function refreshAllPosters() {
       return "";
     }
 
-    function extractYearFromTitle(title) {
-      const m = String(title || "").match(/\b(19|20)\d{2}\b/);
-      return m ? parseInt(m[0], 10) : null;
-    }
-
-    function countSeriesEpisodes(series) {
-      if (typeof series.totalEpisodes === "number" && series.totalEpisodes > 0) {
-        return series.totalEpisodes;
-      }
-      const seasons = series.seasons || {};
-      let n = 0;
-      Object.keys(seasons).forEach((k) => {
-        n += Array.isArray(seasons[k]) ? seasons[k].length : 0;
-      });
-      return n;
-    }
-
     function normalizeTvShow(series) {
+      // tv-shows-data.js is pre-enriched (clean title, year, poster, seasons).
+      // Still tolerate older raw shapes.
       const driveUrl = firstEpisodeDriveLink(series);
-      const episodeCount = countSeriesEpisodes(series);
-      const seasonCount = Object.keys(series.seasons || {}).length;
-      const seriesStatus = series.status || "";
-      const network = series.network || "";
-      const year = extractYearFromTitle(series.title);
-      const notesParts = [];
-      if (seriesStatus) notesParts.push(seriesStatus);
-      if (episodeCount) notesParts.push(episodeCount + " episode" + (episodeCount === 1 ? "" : "s"));
-      if (seasonCount) notesParts.push(seasonCount + " season" + (seasonCount === 1 ? "" : "s"));
-      if (network) notesParts.push(network);
-
+      const seasons = series.seasons || {};
+      const episodeCount = typeof series.totalEpisodes === "number"
+        ? series.totalEpisodes
+        : Object.keys(seasons).reduce((n, k) => n + (Array.isArray(seasons[k]) ? seasons[k].length : 0), 0);
+      const network = series.network || series.genre || "";
       return {
         id: series.id || ("show-" + String(series.title || "unknown").toLowerCase().replace(/[^a-z0-9]+/g, "-")),
         title: series.title || "Untitled Series",
         type: "show",
-        year: year,
-        genre: network || "TV",
-        rating: "",
-        quality: "",
-        status: "unwatched",
+        year: series.year != null ? series.year : null,
+        genre: series.genre || network || "TV",
+        rating: series.rating || "",
+        quality: series.quality || "",
+        status: series.status && ["unwatched","watching","watched"].includes(series.status) ? series.status : "unwatched",
         driveUrl: driveUrl,
-        poster: "",
-        notes: notesParts.join(" · "),
-        description: network
-          ? (seriesStatus ? seriesStatus + " on " + network + "." : "TV series on " + network + ".")
-          : (seriesStatus || "TV series in your vault."),
+        poster: series.poster || "",
+        notes: series.notes || "",
+        description: series.description || "",
         network: network,
-        seriesStatus: seriesStatus,
+        seriesStatus: series.seriesStatus || "",
         totalEpisodes: episodeCount,
-        seasons: series.seasons || {}
+        seasons: seasons
       };
     }
 
@@ -3564,6 +3543,113 @@ async function refreshAllPosters() {
       return added;
     }
 
+    function getShowSeasonKeys(item) {
+      if (!item || !item.seasons) return [];
+      return Object.keys(item.seasons).sort((a, b) => {
+        const na = /^\d+$/.test(a) ? parseInt(a, 10) : 9999;
+        const nb = /^\d+$/.test(b) ? parseInt(b, 10) : 9999;
+        return na - nb || String(a).localeCompare(String(b));
+      });
+    }
+
+    function episodeLabel(seasonKey, ep, index) {
+      const num = ep && ep.episode != null && ep.episode !== "" ? ep.episode : (index + 1);
+      const isSpecial = !/^\d+$/.test(String(seasonKey));
+      if (isSpecial) return ep.fileName ? String(ep.fileName).replace(/\.[a-z0-9]{2,4}$/i, "") : `Special ${num}`;
+      return `S${String(seasonKey).padStart(2, "0")}E${String(num).padStart(2, "0")}`;
+    }
+
+    function buildEpisodePickerHtml(item) {
+      const keys = getShowSeasonKeys(item);
+      if (!keys.length) return "";
+      const firstKey = keys[0];
+      const seasonOptions = keys.map((k, i) => {
+        const label = /^\d+$/.test(k) ? `Season ${k}` : k;
+        const count = (item.seasons[k] || []).length;
+        return `<option value="${escapeHtml(k)}" ${i === 0 ? "selected" : ""}>${escapeHtml(label)} (${count})</option>`;
+      }).join("");
+
+      const renderEps = (key) => {
+        const eps = item.seasons[key] || [];
+        return eps.map((ep, idx) => {
+          const label = episodeLabel(key, ep, idx);
+          const link = ep.driveLink || "";
+          if (!link) return "";
+          const safeLabel = escapeHtml(label);
+          return `<button type="button" class="ep-item" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safeLabel}">
+            <span class="ep-code">${safeLabel}</span>
+            <span class="ep-name">${escapeHtml((ep.fileName || "").replace(/\.[a-z0-9]{2,4}$/i, "").slice(0, 72))}</span>
+          </button>`;
+        }).join("");
+      };
+
+      return `
+        <div class="episode-picker" id="episodePicker-${item.id}">
+          <div class="episode-picker-header">
+            <label for="seasonSelect-${item.id}">Episodes</label>
+            <select id="seasonSelect-${item.id}" onchange="onSeasonChange('${item.id}', this.value)">
+              ${seasonOptions}
+            </select>
+          </div>
+          <div class="episode-list" id="episodeList-${item.id}">
+            ${renderEps(firstKey)}
+          </div>
+        </div>
+      `;
+    }
+
+    function onSeasonChange(showId, seasonKey) {
+      const item = library.find((x) => x.id === showId);
+      if (!item) return;
+      const list = document.getElementById(`episodeList-${showId}`);
+      if (!list) return;
+      const eps = (item.seasons && item.seasons[seasonKey]) || [];
+      list.innerHTML = eps.map((ep, idx) => {
+        const label = episodeLabel(seasonKey, ep, idx);
+        const link = ep.driveLink || "";
+        if (!link) return "";
+        const safeLabel = escapeHtml(label);
+        return `<button type="button" class="ep-item" data-show-id="${escapeHtml(item.id)}" data-drive-url="${escapeHtml(link)}" data-ep-label="${safeLabel}">
+          <span class="ep-code">${safeLabel}</span>
+          <span class="ep-name">${escapeHtml((ep.fileName || "").replace(/\.[a-z0-9]{2,4}$/i, "").slice(0, 72))}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function playShowEpisode(showId, driveUrl, label) {
+      const m = library.find((x) => x.id === showId);
+      if (!m) return;
+      // Temporarily point this show at the chosen episode for the player
+      m.driveUrl = driveUrl;
+      userState[showId] = { ...(userState[showId] || {}), lastEpisodeUrl: driveUrl, lastEpisodeLabel: label || "" };
+      saveUserState();
+      watchInSite(showId);
+      // After open, refine player subtitle with episode label
+      if (label) {
+        const sub = document.getElementById("playerSub");
+        if (sub) {
+          const base = [m.year, m.genre, m.quality].filter(Boolean).join(" • ");
+          sub.textContent = label + (base ? " • " + base : "");
+        }
+        const titleEl = document.getElementById("playerTitle");
+        if (titleEl) titleEl.textContent = m.title + (label ? " — " + label : "");
+      }
+    }
+
+
+    // Episode list clicks (data-attribute based — safe for arbitrary Drive URLs)
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ep-item");
+      if (!btn) return;
+      const showId = btn.getAttribute("data-show-id");
+      const driveUrl = btn.getAttribute("data-drive-url");
+      const label = btn.getAttribute("data-ep-label") || "";
+      if (showId && driveUrl) {
+        e.preventDefault();
+        playShowEpisode(showId, driveUrl, label);
+      }
+    });
+
     // Run once after helpers exist and library is initialized
     (function mergeShowsNow() {
       try {
@@ -3575,7 +3661,6 @@ async function refreshAllPosters() {
       }
     })();
 
-    // Merge TV series immediately so the first render includes them
     // Initialize CineVault iOS Edition
     setTimeout(() => document.body.classList.remove("cv-booting"), 1800);
     updateFlaggedUI();
