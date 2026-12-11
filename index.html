@@ -48,6 +48,7 @@
             <div class="dropdown-section-label admin-only" hidden>Library</div>
             <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); exportSelfContainedHtml()"><span>Save Self-Contained HTML</span><span>💾</span></button>
             <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); exportUpdatedJson()"><span>Export JSON</span><span>↓</span></button>
+            <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); exportCleanedDataFiles()"><span>Export Cleaned Data Files</span><span>↓</span></button>
             <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); document.getElementById('importJsonInput').click()"><span>Import JSON</span><span>↑</span></button>
             <button class="dropdown-item admin-only" hidden onclick="closeToolsMenu(); adminLogout()"><span>Log out admin</span><span>↩</span></button>
             <div class="dropdown-divider admin-only" hidden></div>
@@ -396,7 +397,7 @@
 
   <script src="data.js?v=3"></script>
   <script src="tv-shows-data.js?v=6"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script src="features.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator) {
