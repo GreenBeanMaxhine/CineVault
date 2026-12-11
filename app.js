@@ -21,7 +21,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.8";
+    const APP_BUILD_VERSION = "2026.12.11.9";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -3534,6 +3534,122 @@ async function refreshAllPosters() {
       a.download = "cinevault_movies.json";
       a.click();
     }
+
+    function downloadTextFile(filename, text, mime) {
+      const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function buildCleanTvShowsArray() {
+      return library
+        .filter((m) => m.type === "show")
+        .map((m) => {
+          const seasons = {};
+          Object.keys(m.seasons || {}).forEach((sk) => {
+            const eps = (m.seasons[sk] || [])
+              .filter((ep) => ep && ep.driveLink)
+              .map((ep) => ({
+                episode: ep.episode != null ? ep.episode : null,
+                fileName: ep.fileName || "",
+                driveLink: ep.driveLink,
+                fileId: ep.fileId || "",
+                ...(ep.name ? { name: ep.name } : {})
+              }));
+            if (eps.length) seasons[sk] = eps;
+          });
+          const totalEpisodes = Object.keys(seasons).reduce((n, k) => n + seasons[k].length, 0);
+          return {
+            id: m.id,
+            title: m.title,
+            type: "show",
+            year: m.year != null ? m.year : null,
+            genre: m.genre || m.network || "TV",
+            network: m.network || "",
+            rating: m.rating || "",
+            quality: m.quality || "",
+            status: "unwatched",
+            driveUrl: m.driveUrl || "",
+            poster: m.poster || "",
+            notes: m.notes || "",
+            description: m.description || "",
+            seriesStatus: m.seriesStatus || "",
+            totalEpisodes,
+            seasons,
+            ...(m.posterFileId ? { posterFileId: m.posterFileId } : {})
+          };
+        })
+        .filter((m) => m.totalEpisodes > 0 || m.driveUrl);
+    }
+
+    function buildCleanMoviesArray() {
+      return library
+        .filter((m) => m.type !== "show")
+        .filter((m) => linkHealth[m.id] !== "flagged")
+        .map((m) => ({
+          id: m.id,
+          title: m.title,
+          type: m.type || "movie",
+          year: m.year,
+          genre: m.genre || "Uncategorized",
+          rating: m.rating || "",
+          status: m.status || "unwatched",
+          driveUrl: m.driveUrl || "",
+          poster: m.poster || "",
+          notes: m.notes || "",
+          description: m.description || "",
+          ...(m.quality ? { quality: m.quality } : {})
+        }));
+    }
+
+    function exportCleanedDataFiles() {
+      if (!requireAdmin("export cleaned data")) return;
+
+      // If a scan already marked broken episodes, strip them first so the export is clean.
+      const epBroken = getTotalFlaggedEpisodeCount();
+      if (epBroken > 0) {
+        removeFlaggedEpisodesFromLibrary();
+      }
+
+      const shows = buildCleanTvShowsArray();
+      const movies = buildCleanMoviesArray();
+
+      // Drop fully empty shows / fully flagged movies already filtered
+      const tvJs =
+        "const RAW_TV_SHOWS = " +
+        JSON.stringify(shows, null, 2) +
+        ";\n";
+      const movieJs =
+        "const RAW_MOVIES = " +
+        JSON.stringify(movies, null, 2) +
+        ";\n";
+
+      downloadTextFile("tv-shows-data.js", tvJs, "text/javascript;charset=utf-8");
+      setTimeout(() => {
+        downloadTextFile("movie-data.js", movieJs, "text/javascript;charset=utf-8");
+      }, 400);
+
+      // Also a small report
+      const report = {
+        exportedAt: new Date().toISOString(),
+        shows: shows.length,
+        showEpisodes: shows.reduce((n, s) => n + (s.totalEpisodes || 0), 0),
+        movies: movies.length,
+        removedEpisodeIds: removedEpisodes,
+        note: "Replace tv-shows-data.js and movie-data.js (or data.js) in your site with these files, then hard-refresh."
+      };
+      setTimeout(() => {
+        downloadTextFile("cinevault-clean-report.json", JSON.stringify(report, null, 2), "application/json");
+      }, 800);
+
+      showToast(`Exported ${movies.length} movies + ${shows.length} shows (cleaned)`);
+      renderCatalog();
+      updateFlaggedUI();
+    }
+
 
     async function exportSelfContainedHtml() {
       if (!requireAdmin("export HTML")) return;
