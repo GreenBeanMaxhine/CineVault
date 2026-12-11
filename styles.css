@@ -3690,3 +3690,93 @@ button,
     opacity 0.38s ease,
     visibility 0s linear 0s !important;
 }
+
+/* ===== TV episode picker ===== */
+.episode-picker {
+  margin-top: 16px;
+  border-radius: 14px;
+  background: var(--surface-2, rgba(255,255,255,0.06));
+  border: 0.5px solid var(--separator, rgba(255,255,255,0.12));
+  overflow: hidden;
+}
+.episode-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 8px;
+}
+.episode-picker-header label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, rgba(235,235,245,0.68));
+}
+.episode-picker-header select {
+  appearance: none;
+  border: none;
+  background: var(--surface-pill, rgba(118,118,128,0.24));
+  color: var(--text-primary, #fff);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 28px 7px 12px;
+  border-radius: 9px;
+  max-width: 60%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23aaa' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.episode-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.ep-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #fff);
+  font: inherit;
+  padding: 10px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.ep-item:hover {
+  background: var(--ios-blue-tint, rgba(253,3,21,0.18));
+}
+.ep-item:active {
+  transform: scale(0.99);
+}
+.ep-code {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ios-blue, #fd0315);
+  background: var(--ios-blue-tint, rgba(253,3,21,0.18));
+  padding: 3px 8px;
+  border-radius: 6px;
+  min-width: 64px;
+  text-align: center;
+}
+.ep-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary, rgba(235,235,245,0.78));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
