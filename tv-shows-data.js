@@ -10,7 +10,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Vl1F7HrqdeUGd12cWbusrXGfemhiT4zQ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1hGoF4X0TJxR8uRH1I2ptpIfbS-zCsjx9&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Hulu.",
     "seriesStatus": "Incomplete Series",
@@ -78,7 +78,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1-UXm7hdyp6gY90y0zcCfsVNAVGK8AcRQ"
         }
       ]
-    }
+    },
+    "posterFileId": "1hGoF4X0TJxR8uRH1I2ptpIfbS-zCsjx9"
   },
   {
     "id": "a-pup-named-scooby-doo-complete-series",
@@ -91,7 +92,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/13nABDahcNtEnHG6LFQ9JYhak-wgi5WXz/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/1KLZCKbql421IIORH1GGQn1R5Qh.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Bqmx25W1x_nZTXKQypfIL5gKrN1vUAEX&sz=w500",
     "notes": "Complete Series · 33 episodes",
     "description": "Complete Series on Cartoon Network.",
     "seriesStatus": "Complete Series",
@@ -336,7 +337,8 @@ const RAW_TV_SHOWS = [
           "name": "Mayhem of the Moving Mollusk"
         }
       ]
-    }
+    },
+    "posterFileId": "1Bqmx25W1x_nZTXKQypfIL5gKrN1vUAEX"
   },
   {
     "id": "adventures-of-sonic-the-hedgehog",
@@ -349,7 +351,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1dyTl-L90z4-mV9BsaCt65gIGRLSrfLnq/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/z24YFviGeEGUgOw4TytKuC4izVM.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1jDa7zyILWyHsoXEQHlVo3Ozx8aV6gJHq&sz=w500",
     "notes": "Incomplete Series · 69 episodes",
     "description": "Incomplete Series on DIC'S.",
     "seriesStatus": "Incomplete Series",
@@ -773,7 +775,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1b7tgUhUN2fmE4wtnFqUSALjVeT5gBKPs"
         }
       ]
-    }
+    },
+    "posterFileId": "1jDa7zyILWyHsoXEQHlVo3Ozx8aV6gJHq"
   },
   {
     "id": "alice-in-borderland-series-netflix-ripped",
@@ -786,7 +789,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1TzitsDP-8b6SZ_5WPeADtBu-Bi5x-uKJ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/2iUyLK0QyTI6VlXOp3SZbBeR7UW.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1aJGWcpdS10X9r5DTUHna_u6P0rjnSaSg&sz=w500",
     "notes": "Incomplete Series · 29 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -966,7 +969,8 @@ const RAW_TV_SHOWS = [
           "name": "Episode 8"
         }
       ]
-    }
+    },
+    "posterFileId": "1aJGWcpdS10X9r5DTUHna_u6P0rjnSaSg"
   },
   {
     "id": "alien-earth",
@@ -979,7 +983,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1uh0DxTwaR1Z3qBRR77fvYL8qehio3gYo/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/yueXS3q8BtoWekcHOATFHicLl3e.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1mLf7VAjxnw8YkSZLa0wJK4In_oZIa7Ud&sz=w500",
     "notes": "Incomplete Series · 1 episodes",
     "description": "Incomplete Series on Hulu.",
     "seriesStatus": "Incomplete Series",
@@ -993,7 +997,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1uh0DxTwaR1Z3qBRR77fvYL8qehio3gYo"
         }
       ]
-    }
+    },
+    "posterFileId": "1mLf7VAjxnw8YkSZLa0wJK4In_oZIa7Ud"
   },
   {
     "id": "all-american-2018-wip",
@@ -1006,7 +1011,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/12H6RIOjWakrCkS1F2U1fSFvjrvyjjQJX/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/c8FTtjQcQfqSI0McmVc1OOOf7Z7.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1NeICNDWOR_rVquRbVp615lmTUVnqdNOw&sz=w500",
     "notes": "Incomplete Series · 32 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -1240,7 +1245,8 @@ const RAW_TV_SHOWS = [
           "name": "GalaxyTV"
         }
       ]
-    }
+    },
+    "posterFileId": "1NeICNDWOR_rVquRbVp615lmTUVnqdNOw"
   },
   {
     "id": "american-dad-2005-2026-completed",
@@ -1253,7 +1259,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1HDXaV7WmGfabV1z1hQvl8G76MtlwrIFk/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/eb9sH2am9IUSQ8GhXTNAVoujk8W.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=17fc0HT3DJkVYhIJFB9nlLqHgGuOl4NbG&sz=w500",
     "notes": "Complete Series · 453 episodes",
     "description": "Complete Series on Fox.",
     "seriesStatus": "Complete Series",
@@ -4257,7 +4263,8 @@ const RAW_TV_SHOWS = [
           "name": "Camera Stan"
         }
       ]
-    }
+    },
+    "posterFileId": "17fc0HT3DJkVYhIJFB9nlLqHgGuOl4NbG"
   },
   {
     "id": "american-manhunt-o-j-simpson",
@@ -4270,7 +4277,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1TM4kX8z0vaKDaCEhjwH2n33GC9vt1dRS/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/okLe7Zpqnhoo6GXtmYwa688Xl9i.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1YjxAF2rN_ub2e0nlURvKJ-gvnd8iLVIz&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -4302,7 +4309,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1ldEWarFcz0l1xle1uEK7cNhWH4hXpUo3"
         }
       ]
-    }
+    },
+    "posterFileId": "1YjxAF2rN_ub2e0nlURvKJ-gvnd8iLVIz"
   },
   {
     "id": "american-manhunt-osama-bin-laden",
@@ -4315,7 +4323,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Z9lnZ6-DkfwV2qz_Ho-F_gSKE8TylCvu/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/g9CkBu9ZFGdguoukibrkyvbvCTo.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=11UM3iEmCJCCPLnN811Ibb8TNnKOcajmf&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -4341,7 +4349,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1NI7JMYHswMrDqDmvKk7ZtUugMV1CT1Xl"
         }
       ]
-    }
+    },
+    "posterFileId": "11UM3iEmCJCCPLnN811Ibb8TNnKOcajmf"
   },
   {
     "id": "american-manhunt-the-boston-marathon-bombing-series",
@@ -4354,7 +4363,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1FsKvWSVm5rMX2DuUr4hdhjQEr3WH7ZAU/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/yagaaZpOgmX3cku7fgMCb4dyNeC.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1MI2E7AkHB1NbTbMHcQmG4cFmGcc-8Cw7&sz=w500",
     "notes": "Incomplete Series · 1 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -4369,7 +4378,8 @@ const RAW_TV_SHOWS = [
           "name": "The Boston Marathon Bombing - White Hat, Black Hat"
         }
       ]
-    }
+    },
+    "posterFileId": "1MI2E7AkHB1NbTbMHcQmG4cFmGcc-8Cw7"
   },
   {
     "id": "american-murder-gabby-petito",
@@ -4382,7 +4392,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1zihG7dp9afb0YnHXHsOGJpcRe2ejxvVH/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/83PrIV5PH124m1sR4UIubm7E9sO.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1-NgIVlcCXt4FTJ4IGCHvfdgZ_9jUwe3Y&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -4408,7 +4418,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1sx6dYG-_JP0TLNVSYrHuAtf1-Kjoiomj"
         }
       ]
-    }
+    },
+    "posterFileId": "1-NgIVlcCXt4FTJ4IGCHvfdgZ_9jUwe3Y"
   },
   {
     "id": "among-us-2026",
@@ -4421,7 +4432,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1wTKTSkenau_RQ0jqTYvDjL77czsKQ9MG/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ourBbG4B1dAjfFUCzuUYEZpR101.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1hbq8BuFoCl3qllUu9DIrtxSt-ygv87dq&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on CBS.",
     "seriesStatus": "Incomplete Series",
@@ -4489,7 +4500,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1NIEOk7Y0SDk_o6ZQVvBGsagp2CdhikPp"
         }
       ]
-    }
+    },
+    "posterFileId": "1hbq8BuFoCl3qllUu9DIrtxSt-ygv87dq"
   },
   {
     "id": "arthur-complete-series-wip",
@@ -4502,7 +4514,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1cP0wvZUZ4cS2NvYwuIlMGeOg7n9uiYd0/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/nYN8okmcsmhd4bGVcqifZ5OCumB.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1aOx4GAVUK33p31tYSACpiRHF2B0fhHKA&sz=w500",
     "notes": "Incomplete Series · 51 episodes",
     "description": "Incomplete Series on Cookie Jar.",
     "seriesStatus": "Incomplete Series",
@@ -4862,7 +4874,8 @@ const RAW_TV_SHOWS = [
           "name": "E40 - How the Cookie Crumbles + Sue Ellen's Little Sister"
         }
       ]
-    }
+    },
+    "posterFileId": "1aOx4GAVUK33p31tYSACpiRHF2B0fhHKA"
   },
   {
     "id": "ash-vs-evil-dead-series",
@@ -4875,7 +4888,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1epq5wnsT_89WrD1u_UBXDlYwqJbCP2kq/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/9tNtSk46s3f1ePr59p0JG6uacc8.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1tivUinNMOtAzDnJA72rxADu6xhjEBCxf&sz=w500",
     "notes": "Incomplete Series · 17 episodes",
     "description": "Incomplete Series on Fox.",
     "seriesStatus": "Incomplete Series",
@@ -5004,7 +5017,8 @@ const RAW_TV_SHOWS = [
           "name": "Delusion"
         }
       ]
-    }
+    },
+    "posterFileId": "1tivUinNMOtAzDnJA72rxADu6xhjEBCxf"
   },
   {
     "id": "baby-reindeer",
@@ -5017,7 +5031,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1pjLb0CqIQ7W5xGyXN3WXnOwg962mrwPL/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/tN9OcbkAOPwHSr1sgMornZtQZBx.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=18fn_tucLsDn_QESjIhYeFZP2QlPEhHcF&sz=w500",
     "notes": "Incomplete Series · 7 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -5074,7 +5088,8 @@ const RAW_TV_SHOWS = [
           "name": "Episode 7"
         }
       ]
-    }
+    },
+    "posterFileId": "18fn_tucLsDn_QESjIhYeFZP2QlPEhHcF"
   },
   {
     "id": "back-at-the-barnyard-series-2007",
@@ -5087,7 +5102,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1mzF3njb0Heyt1wBZf9ntxr5H0OKbYyfY/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/9O988PZT6hOyA9Pqb14YAEA1r6C.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1KhzqxQk03P3-azfZx8vptmH7RqubmHEp&sz=w500",
     "notes": "Incomplete Series · 25 episodes",
     "description": "Incomplete Series on Nickleodeon.",
     "seriesStatus": "Incomplete Series",
@@ -5245,7 +5260,8 @@ const RAW_TV_SHOWS = [
           "fileId": "174jm-VnhpDt95oslth2M5FGtPFLbGotf"
         }
       ]
-    }
+    },
+    "posterFileId": "1KhzqxQk03P3-azfZx8vptmH7RqubmHEp"
   },
   {
     "id": "beast-games",
@@ -5258,7 +5274,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/13k0hrY18GlLjexsatO5wxX3OBWdGnc-q/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/pxuXTR0iyBm2bMVzP5U9W9JA1JF.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1KtZ_VYC7TsJRGkzBgctQ3D6qn1Bd7D0Y&sz=w500",
     "notes": "Incomplete Series · 9 episodes",
     "description": "Incomplete Series on Amazon Prime Video.",
     "seriesStatus": "Incomplete Series",
@@ -5328,7 +5344,8 @@ const RAW_TV_SHOWS = [
           "name": "$10,000,000 Coin Flip"
         }
       ]
-    }
+    },
+    "posterFileId": "1KtZ_VYC7TsJRGkzBgctQ3D6qn1Bd7D0Y"
   },
   {
     "id": "beavis-and-butt-head-1996-completed-series-movie",
@@ -5341,7 +5358,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1WkL_4sfRhtqAa0EYH7inDpDS_tX_4hsW/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/8BwmD9hMsfUHTAAsVephjJS8pIF.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Q_OoGIZmc5MxJp212ZHsqd0NdQ94h5MH&sz=w500",
     "notes": "Complete Series · 224 episodes",
     "description": "Complete Series on MTV.",
     "seriesStatus": "Complete Series",
@@ -6868,7 +6885,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1kdqWMJVrMnV5VArpfuORvBMkjTfvTqUC"
         }
       ]
-    }
+    },
+    "posterFileId": "1Q_OoGIZmc5MxJp212ZHsqd0NdQ94h5MH"
   },
   {
     "id": "beavis-and-butt-head-2022",
@@ -6881,7 +6899,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1xD-T5NAtFBrQCuJ6oz4AuC7leC3wR8GJ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/75am8jsmRHHcpIPkm4RyrMn851A.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1K8BQGw8Fp4mOVJy5BmJomkqvnPHCuwnB&sz=w500",
     "notes": "Incomplete Series · 58 episodes",
     "description": "Incomplete Series on MTV.",
     "seriesStatus": "Incomplete Series",
@@ -7167,7 +7185,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1Wd-nfeL8TrQey-fhh8KT4uEeDWd_HEt5"
         }
       ]
-    }
+    },
+    "posterFileId": "1K8BQGw8Fp4mOVJy5BmJomkqvnPHCuwnB"
   },
   {
     "id": "beef-series-ripped-from-netflix",
@@ -7180,7 +7199,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/12ATvnfjKcFYvRmvmHlqdE1mU8M6zvABl/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/25ih0Xq2zWbxhhKxwhvswKYQyEr.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1IarfMXB2-mBb9h-386kKhlAEVgBxglDa&sz=w500",
     "notes": "Incomplete Series · 5 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -7218,7 +7237,8 @@ const RAW_TV_SHOWS = [
           "fileId": "16l6x0rX4scWzoQ4ozZYd3u9kcIe6bqgt"
         }
       ]
-    }
+    },
+    "posterFileId": "1IarfMXB2-mBb9h-386kKhlAEVgBxglDa"
   },
   {
     "id": "ben-10-collection",
@@ -7231,7 +7251,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1xxzSg6I98nmZXTtpTH8UGjPU3ns6C7e9/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/a4H0UR7aUkGZlT6Q9r9grBrjJWR.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1HMyDwkaAvxXf_hC9biUc1uQstMp8MH9r&sz=w500",
     "notes": "Incomplete Series · 90 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -7597,7 +7617,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1ExhAEnXRYOYfpFtAtzJI6346ErORd0rG"
         }
       ]
-    }
+    },
+    "posterFileId": "1HMyDwkaAvxXf_hC9biUc1uQstMp8MH9r"
   },
   {
     "id": "bloodhounds-2023-2026",
@@ -7610,7 +7631,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/14zGm5qDfi53aV7_6aqKrbu15ohNQR0y1/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/uSQzD7TXsL96J5ggDrJFdUs8uXU.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=145QzCUHbT7dJKFM0FQe6Q7EKRo2d3zg5&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -7692,7 +7713,8 @@ const RAW_TV_SHOWS = [
           "name": "Episode 1"
         }
       ]
-    }
+    },
+    "posterFileId": "145QzCUHbT7dJKFM0FQe6Q7EKRo2d3zg5"
   },
   {
     "id": "blue-s-clues-complete-1996-2007",
@@ -7705,7 +7727,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/18s1sr_2UVMYCqcSfhN4GwQpKw6pLWYIt/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/dSCi1cLsKiQ7713m8Lf9J8iHbRH.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1560ZZSrV2U0s-2cGLNNqXQHh4pqKdKb8&sz=w500",
     "notes": "Complete Series · 141 episodes",
     "description": "Complete Series on Nickleodeon.",
     "seriesStatus": "Complete Series",
@@ -8710,7 +8732,8 @@ const RAW_TV_SHOWS = [
           "name": "Bluestock"
         }
       ]
-    }
+    },
+    "posterFileId": "1560ZZSrV2U0s-2cGLNNqXQHh4pqKdKb8"
   },
   {
     "id": "bluey-seasons-1-3-dvdripped",
@@ -8723,7 +8746,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1VFyhdzPl3vQl6Muh07B-XSuC14Pzy3tL/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/9p4pNoGcuyCfHcGWKNrTopqMWtq.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1suiWXQVYOWZT65aeHsLt1AuC-GvwHkDP&sz=w500",
     "notes": "Incomplete Series · 65 episodes",
     "description": "Incomplete Series on Disney XD.",
     "seriesStatus": "Incomplete Series",
@@ -9137,7 +9160,8 @@ const RAW_TV_SHOWS = [
           "name": "Fairytale"
         }
       ]
-    }
+    },
+    "posterFileId": "1suiWXQVYOWZT65aeHsLt1AuC-GvwHkDP"
   },
   {
     "id": "breaking-bad-complete-seasons-1-5",
@@ -9150,7 +9174,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1xhKCIe3aPSGl4D5hmC19EMlem0sdt1B3/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1rBAKTeXx7XSQMX4c5r_qUoEtUHH7qljA&sz=w500",
     "notes": "Complete Series · 61 episodes",
     "description": "Complete Series on Sony Pictures Television.",
     "seriesStatus": "Complete Series",
@@ -9593,7 +9617,8 @@ const RAW_TV_SHOWS = [
           "name": "Felina - MyMeFlix"
         }
       ]
-    }
+    },
+    "posterFileId": "1rBAKTeXx7XSQMX4c5r_qUoEtUHH7qljA"
   },
   {
     "id": "cobra-kai-full-series",
@@ -9606,7 +9631,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1creJ_0fa7pU0Y--FQEiJLMoAOjehXOGK/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/5qMupAz4A9EN5Rutrkmov45mNXZ.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1pl_MPzmTQB9xf6ojOS1Y6aOccJT2ydT9&sz=w500",
     "notes": "Complete Series · 10 episodes",
     "description": "Complete Series on Sony Pictures Television.",
     "seriesStatus": "Complete Series",
@@ -9684,7 +9709,8 @@ const RAW_TV_SHOWS = [
           "name": "Mercy"
         }
       ]
-    }
+    },
+    "posterFileId": "1pl_MPzmTQB9xf6ojOS1Y6aOccJT2ydT9"
   },
   {
     "id": "conversations-with-a-killer-john-wayne-gacy-tapes-netflix-ripped",
@@ -9697,7 +9723,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1ulUeyGezDrreWnlDV0W1WAOZ_622rL95/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/dSwfINzvtVJZYy1L7fsrRfOetAm.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1gH3wJthdPiYbzoJOn9ofolOOlwR7lbQv&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -9723,7 +9749,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1y7n2O8ar8VKQnbXqMOHsxYmkvXVax5b8"
         }
       ]
-    }
+    },
+    "posterFileId": "1gH3wJthdPiYbzoJOn9ofolOOlwR7lbQv"
   },
   {
     "id": "courage-the-cowardly-dog-s01-s04-1999",
@@ -9736,7 +9763,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1PdnorvcIB0TPOg_ZChN4vltNXhazPr8Q/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/uJQsBgzlrgZpjeB5fHBtJQA04nS.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1KbHTQUBJMentZ3FQhPBJ6qsgw3hDwGzr&sz=w500",
     "notes": "Incomplete Series · 56 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -10143,7 +10170,8 @@ const RAW_TV_SHOWS = [
           "fileId": "13wxr8i1AOWthrPO2cmKh7VzF4d_DRggW"
         }
       ]
-    }
+    },
+    "posterFileId": "1KbHTQUBJMentZ3FQhPBJ6qsgw3hDwGzr"
   },
   {
     "id": "cow-and-chicken-1997-1999",
@@ -10156,7 +10184,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/16YAKoeqDcfiTcdWpVD6NEN2wOIErO__z/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/1vsIbN9FOsr97vIAGLYpRu7ZiSq.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=13C-Cd1JdfGfQu84NEx54Fc7RyCHisDHb&sz=w500",
     "notes": "Incomplete Series · 104 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -10796,7 +10824,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1D_6SoRslpdMUgB8Gomx0R52buO8kYBAf"
         }
       ]
-    }
+    },
+    "posterFileId": "13C-Cd1JdfGfQu84NEx54Fc7RyCHisDHb"
   },
   {
     "id": "creeped-out-wip",
@@ -10809,7 +10838,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1wlYsXupTHpcsC5S8PQ40IEIU4cp_0_5g/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/5TFYkGC8eSUlIz2TMqL4IKPUbBK.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1i0eX4_tl3Z9NtfD80kAkM6y4n84sLSkj&sz=w500",
     "notes": "Incomplete Series · 13 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -10908,7 +10937,8 @@ const RAW_TV_SHOWS = [
           "name": "Side Show - Part 2"
         }
       ]
-    }
+    },
+    "posterFileId": "1i0eX4_tl3Z9NtfD80kAkM6y4n84sLSkj"
   },
   {
     "id": "dark-series-complete",
@@ -10921,7 +10951,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/13EZ9RDlFM9FKVRA-SFcyn4kkMTJ0I_NU/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/eRtnI7qTJIiPUmlY3J8TTM3jlT7.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=11o_MrrFLBPn48Mt4jXQmlfi4KeBdgW9h&sz=w500",
     "notes": "Complete Series · 26 episodes",
     "description": "Complete Series on Netflix.",
     "seriesStatus": "Complete Series",
@@ -11115,7 +11145,8 @@ const RAW_TV_SHOWS = [
           "name": "5 1-German 5 1 ESub - Tv"
         }
       ]
-    }
+    },
+    "posterFileId": "11o_MrrFLBPn48Mt4jXQmlfi4KeBdgW9h"
   },
   {
     "id": "dexter-2006-2013-wip-work-in-progress",
@@ -11128,7 +11159,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1cgfDcSZRdkKdH2LzJMxvA689yttVXhvN/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/i8ORB1biusVy703lGxUi5Rle6zA.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1suENcNYsLPg7xoDbVPq0pXl-zwYaH9m1&sz=w500",
     "notes": "Incomplete Series · 18 episodes",
     "description": "Incomplete Series on SHOWTIME.",
     "seriesStatus": "Incomplete Series",
@@ -11258,7 +11289,8 @@ const RAW_TV_SHOWS = [
           "name": "Sherlock"
         }
       ]
-    }
+    },
+    "posterFileId": "1suENcNYsLPg7xoDbVPq0pXl-zwYaH9m1"
   },
   {
     "id": "dexter-new-blood",
@@ -11271,7 +11303,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Pevn-ZMTd59Aj76UNZV6vkIwhgWdDOlX/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1dfMXUgDHdacIMeNErO75auxXpDq7TzD4&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on SHOWTIME.",
     "seriesStatus": "Incomplete Series",
@@ -11349,7 +11381,8 @@ const RAW_TV_SHOWS = [
           "name": "Sins of the Father"
         }
       ]
-    }
+    },
+    "posterFileId": "1dfMXUgDHdacIMeNErO75auxXpDq7TzD4"
   },
   {
     "id": "dexter-original-sin",
@@ -11362,7 +11395,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1aCvIWN9UWL2ZKttt0TyuDlmWllTORhwb/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/jmbtI8hhNkw5Hpksr34x3gCCmjS.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1zAjemgG7sJpB78O2Ta0gaMNAKtch0jlA&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on SHOWTIME.",
     "seriesStatus": "Incomplete Series",
@@ -11440,7 +11473,8 @@ const RAW_TV_SHOWS = [
           "name": "ESub - Tv"
         }
       ]
-    }
+    },
+    "posterFileId": "1zAjemgG7sJpB78O2Ta0gaMNAKtch0jlA"
   },
   {
     "id": "dexter-resurrection",
@@ -11453,7 +11487,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/17k7memWbEF_LCn4pY3drHIxCWOBSev-_/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/o2Oyi3boT100bY5kCP4MBiTeetO.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1hCkCPYxJ54Jz7wPtQr16POJcooLxPnx_&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on SHOWTIME.",
     "seriesStatus": "Incomplete Series",
@@ -11521,7 +11555,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1X3xBp1MM5xpCOap37i78bhgtMUawsAoF"
         }
       ]
-    }
+    },
+    "posterFileId": "1hCkCPYxJ54Jz7wPtQr16POJcooLxPnx_"
   },
   {
     "id": "dexters-laboratory-complete-1996-2003-extras",
@@ -11534,7 +11569,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1gh4e7w3uH2Lw0WlHr8CuB74lI14AC_de/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/inJJn8lUPWdvdy2h259UnoHWVqC.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Gsj52oEhbhcf1WyhMXLcW_SX_2lp68Ad&sz=w500",
     "notes": "Complete Series · 226 episodes",
     "description": "Complete Series on Cartoon Network.",
     "seriesStatus": "Complete Series",
@@ -12140,7 +12175,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1mNA_hL08awhA3HoXi-_VH4eGW-q3VwhW"
         }
       ]
-    }
+    },
+    "posterFileId": "1Gsj52oEhbhcf1WyhMXLcW_SX_2lp68Ad"
   },
   {
     "id": "donald-duck-shorts-1940-1941",
@@ -12153,7 +12189,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1_2e-06cxvfGsAqeofHf_mMLCW8nSXBQa/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3ph3D9YZZWSVA15oPNZgwbVwaC2.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1jSKSM6PMPTAMNvmO_uKTOQOCAPklHq-y&sz=w500",
     "notes": "Incomplete Series · 98 episodes",
     "description": "Incomplete Series on Disney channel.",
     "seriesStatus": "Incomplete Series",
@@ -12749,7 +12785,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1OP-7748dnUPzUGMd_EvIhvLv7RdoUAUl"
         }
       ]
-    }
+    },
+    "posterFileId": "1jSKSM6PMPTAMNvmO_uKTOQOCAPklHq-y"
   },
   {
     "id": "ducktales-1987",
@@ -12762,7 +12799,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/12lNSQHF4YRxDV6h7Yks8QVB5qqKUDs5e/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/l39HDf6WYzV8VLY5EnCRC81DWOy.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1LrSG0cCmhDkaTrJ-G2-vffLHbPyia2cA&sz=w500",
     "notes": "Incomplete Series · 107 episodes",
     "description": "Incomplete Series on Disney channel.",
     "seriesStatus": "Incomplete Series",
@@ -13396,7 +13433,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1dcIHDQ8XcU4ektSVU8abAqVCQL7wCmDl"
         }
       ]
-    }
+    },
+    "posterFileId": "1LrSG0cCmhDkaTrJ-G2-vffLHbPyia2cA"
   },
   {
     "id": "ducktales-2017",
@@ -13409,7 +13447,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1e6mHHOiT1wU0fYY_3msjr3claQTYKHfj/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1irecc7tfFcWO0Y0b-ahvHQQ9HlQ9Ngd-&sz=w500",
     "notes": "Incomplete Series · 77 episodes",
     "description": "Incomplete Series on Disney channel.",
     "seriesStatus": "Incomplete Series",
@@ -13897,7 +13935,8 @@ const RAW_TV_SHOWS = [
           "name": "The Last Adventure!"
         }
       ]
-    }
+    },
+    "posterFileId": "1irecc7tfFcWO0Y0b-ahvHQQ9HlQ9Ngd-"
   },
   {
     "id": "dukes-of-hazzard-1979",
@@ -13910,7 +13949,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/15tjdPPHmO_DNfTt9zipTpdGl5le1xLC9/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/r9eXJUxP6zgrpCMEOJzaEXzXLsp.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1iTzIATowk6m55cETE03VPtJ-_hZhO4JK&sz=w500",
     "notes": "Incomplete Series · 13 episodes",
     "description": "Incomplete Series on CBS.",
     "seriesStatus": "Incomplete Series",
@@ -13996,7 +14035,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1zrQU_oU6ebuCW6a0HnXnkyS-qmkfFjpe"
         }
       ]
-    }
+    },
+    "posterFileId": "1iTzIATowk6m55cETE03VPtJ-_hZhO4JK"
   },
   {
     "id": "ed-edd-n-eddy-series-wip-1999-2008",
@@ -14009,7 +14049,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1k1MjInFccEm6IrtK-P-A7dOuPMHKEVaz/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/nfKenwmfmdtoXGhaYiDIftrBchw.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Bm3YbPANS3yGI5A8l9YlYo9tdJkRbArx&sz=w500",
     "notes": "Incomplete Series · 34 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -14228,7 +14268,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1VXqLbIoLNYjHhTqpr6hiQTHKc8UCY9C0"
         }
       ]
-    }
+    },
+    "posterFileId": "1Bm3YbPANS3yGI5A8l9YlYo9tdJkRbArx"
   },
   {
     "id": "family-guy-season-1-24-complete-petergrffin",
@@ -14241,7 +14282,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1MlW9gQUj2awccOkyN5hWsAyHQotqtprs/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3PFsEuAiyLkWsP4GG6dIV37Q6gu.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=16sRdx96TdhvYChekj58Ww1NOZW9DehyM&sz=w500",
     "notes": "Complete Series · 300 episodes",
     "description": "Complete Series on Fox.",
     "seriesStatus": "Complete Series",
@@ -16159,7 +16200,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1ppshzOZe2WLtivAcLYQmwZtgl0mTuaWe"
         }
       ]
-    }
+    },
+    "posterFileId": "16sRdx96TdhvYChekj58Ww1NOZW9DehyM"
   },
   {
     "id": "garfield-friends-full-series",
@@ -16172,7 +16214,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1MGL9_QhFKKXPHG0syiRV2FfAgrBZHmOY/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3HyTfZ9sSCoZPYrYHMffhRVm3Af.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1XiZFOD2KJwhVwqEHRyUENduaJ5-R6SHa&sz=w500",
     "notes": "Complete Series · 3 episodes",
     "description": "Complete Series on Paws Garfield company.",
     "seriesStatus": "Complete Series",
@@ -16198,7 +16240,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1hfcTIBm6EEKbVrRZF-t_pxWX0v658wrG"
         }
       ]
-    }
+    },
+    "posterFileId": "1XiZFOD2KJwhVwqEHRyUENduaJ5-R6SHa"
   },
   {
     "id": "happy-tree-friends-1999",
@@ -16211,7 +16254,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1jmSb-Ld9BzwnOYOV1juSwCHoN1hQR7DF/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ztbEMJuGfj3QmceGTiwI7kFwBok.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1GQ1neBxyKED4R84oIKP_JezHaMg9TZcB&sz=w500",
     "notes": "Incomplete Series · 331 episodes",
     "description": "Incomplete Series on G4.",
     "seriesStatus": "Incomplete Series",
@@ -18053,7 +18096,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1liLp_WMkOTm-Dd3BtRqCBJf_ecvSRj-U"
         }
       ]
-    }
+    },
+    "posterFileId": "1GQ1neBxyKED4R84oIKP_JezHaMg9TZcB"
   },
   {
     "id": "hazbin-hotel-series",
@@ -18066,7 +18110,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1NesnMlV9y5KpXdBtSGjQHnV7m78vJG_L/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/aVYHMW8pdzJ9qG1OGRMKyGy9xor.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1qUCIxrhpAXFY7PmZrZHgdW8fM0wkT-ZG&sz=w500",
     "notes": "Incomplete Series · 14 episodes",
     "description": "Incomplete Series on Amazon Prime Video.",
     "seriesStatus": "Incomplete Series",
@@ -18130,7 +18174,8 @@ const RAW_TV_SHOWS = [
           "name": "The Show Must Go On"
         }
       ]
-    }
+    },
+    "posterFileId": "1qUCIxrhpAXFY7PmZrZHgdW8fM0wkT-ZG"
   },
   {
     "id": "heated-rivalry",
@@ -18143,7 +18188,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/19x20exiZY_bKO7FOZmwNc6Tvj_BPN_1p/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3YCKbtAkYWCMDLHvkUjGhG7eWoS.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1bc2k-F-QdEYreHEhg6nsnZqOnfURIsAn&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on HBO.",
     "seriesStatus": "Incomplete Series",
@@ -18187,7 +18232,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1y6DbDWk0x9MsyoqrTE6zkzEw-tP96f4z"
         }
       ]
-    }
+    },
+    "posterFileId": "1bc2k-F-QdEYreHEhg6nsnZqOnfURIsAn"
   },
   {
     "id": "hello-kittys-furry-tale-theatre-1987-original-animated-series",
@@ -18200,7 +18246,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1EEo6AKYMACuOaFzgyTFkeTaGLGpWzg7O/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/mtwpp7iTH8HqpJ7z9NRi1iBPMUh.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Qh_aAsxill3K5qGjqgqAaDeu5BYm89Hb&sz=w500",
     "notes": "Incomplete Series · 13 episodes",
     "description": "Incomplete Series on DIC'S.",
     "seriesStatus": "Incomplete Series",
@@ -18286,7 +18332,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1bsM_-y3G4WCTF2Jb6sv3tCn5WnMD7rhH"
         }
       ]
-    }
+    },
+    "posterFileId": "1Qh_aAsxill3K5qGjqgqAaDeu5BYm89Hb"
   },
   {
     "id": "hello-kittys-paradise-full-series-dvdrip-1999",
@@ -18299,7 +18346,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1NKORtOE7Ad1ZcKen_5eWEfoa68NmhFfA/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/8r1jIOqp3jBipuGtFOFBTuiubgL.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=15StyBwRp92A__ssIxovX58KKW4it_GZ4&sz=w500",
     "notes": "Complete Series · 16 episodes",
     "description": "Complete Series on DIC'S.",
     "seriesStatus": "Complete Series",
@@ -18403,7 +18450,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1lkk1DXu0JO5i1te8SRAvwf1fr4C8nYOG"
         }
       ]
-    }
+    },
+    "posterFileId": "15StyBwRp92A__ssIxovX58KKW4it_GZ4"
   },
   {
     "id": "hey-jessie-wip",
@@ -18416,7 +18464,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1BfOM0Yf5uhNZhCmgJCJdDiGjCld1JAem/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/tspQe0FuiaUj0U1R1norNbiYTe4.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1bd3tvhQpMIN28pzq-IFQdL0h2Qkk8VBR&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Disney XD.",
     "seriesStatus": "Incomplete Series",
@@ -18460,7 +18508,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1jumLNOv3lsZB42sF9gs6q91JPmqedarR"
         }
       ]
-    }
+    },
+    "posterFileId": "1bd3tvhQpMIN28pzq-IFQdL0h2Qkk8VBR"
   },
   {
     "id": "house",
@@ -18473,7 +18522,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1uKItkJNW_7WF1ZKM8EnGtQ4QlmmBaTUH/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1YRzXb8ECW7SNWyrWQdaMm_XPyNFyo8-6&sz=w500",
     "notes": "Incomplete Series · 176 episodes",
     "description": "Incomplete Series on Amazon Prime Video.",
     "seriesStatus": "Incomplete Series",
@@ -19573,7 +19622,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1bTt0zVMlP7Wkbj7Zp9r2dqvoOUok3lY0"
         }
       ]
-    }
+    },
+    "posterFileId": "1YRzXb8ECW7SNWyrWQdaMm_XPyNFyo8-6"
   },
   {
     "id": "i-am-weasel-s01-s05-1997-1999",
@@ -19586,7 +19636,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1rwcRBE6UJAkXBV4aFMNWCvtLWhkwHkuI/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ibSVhfayNItAAoGkI8bHYOHPQdH.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=12H_QKnUJ1n13szRGFjuWGxgxxmJP1Iif&sz=w500",
     "notes": "Incomplete Series · 79 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -20155,7 +20205,8 @@ const RAW_TV_SHOWS = [
           "name": "I Are Legend"
         }
       ]
-    }
+    },
+    "posterFileId": "12H_QKnUJ1n13szRGFjuWGxgxxmJP1Iif"
   },
   {
     "id": "inside-job",
@@ -20168,7 +20219,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/14TVHK3IhSi05KDXn4RVSqogEY4BWDYja/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/qwJUDMJ4i3KBYjeUFK9Js87iJEa.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1LpFHvSA7iteYrFHyoGsuDHBLdY-Uipgs&sz=w500",
     "notes": "Incomplete Series · 18 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -20236,7 +20287,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1-TqrdEOb37mGF7EaVeU3jiQVVuNb_OpD"
         }
       ]
-    }
+    },
+    "posterFileId": "1LpFHvSA7iteYrFHyoGsuDHBLdY-Uipgs"
   },
   {
     "id": "invincible-complete-series-s01-s04",
@@ -20249,7 +20301,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1CoMgg3dNQJdZOF61DMckEHn0LSxMzlPT/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/4tblBrslcKSifMVZ3TmtT2ukMor.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=19Nz6YhQfNXWB4tPdRiZrSOYfLKL-FsAK&sz=w500",
     "notes": "Complete Series · 33 episodes",
     "description": "Complete Series on Amazon Prime Video.",
     "seriesStatus": "Complete Series",
@@ -20463,7 +20515,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1qHongdzMJHSq-qUGr5P3PieyQe7ROF1-"
         }
       ]
-    }
+    },
+    "posterFileId": "19Nz6YhQfNXWB4tPdRiZrSOYfLKL-FsAK"
   },
   {
     "id": "it-welcome-to-derry",
@@ -20476,7 +20529,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1735zlkSrSfS4oOpDtkhDX6lPTCNQuWA7/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/nyy3BITeIjviv6PFIXtqvc8i6xi.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1EPW1bmk1sR3XN_nqxGAw7dwOKRFkjTxX&sz=w500",
     "notes": "Incomplete Series · 9 episodes",
     "description": "Incomplete Series on HBO.",
     "seriesStatus": "Incomplete Series",
@@ -20534,7 +20587,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1Ifbm1uG9N1-W1GEDU4nD_1cIjX7cK6kl"
         }
       ]
-    }
+    },
+    "posterFileId": "1EPW1bmk1sR3XN_nqxGAw7dwOKRFkjTxX"
   },
   {
     "id": "jackass-wip",
@@ -20547,7 +20601,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Q-1atVdh0xSftk_A1P6EPVnGKRCJGyhL/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/q8O8ElquAya9SugLNH6N5TWNE4h.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1dcxZyK10an47B0VvmaCpVERxTHoi7H4q&sz=w500",
     "notes": "Incomplete Series · 26 episodes",
     "description": "Incomplete Series on MTV.",
     "seriesStatus": "Incomplete Series",
@@ -20734,7 +20788,8 @@ const RAW_TV_SHOWS = [
           "name": "The Bed Wetter"
         }
       ]
-    }
+    },
+    "posterFileId": "1dcxZyK10an47B0VvmaCpVERxTHoi7H4q"
   },
   {
     "id": "jeffrey-epstein-filthy-rich",
@@ -20747,7 +20802,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/10vHlKtFC5fSDgEaGBk98FXai5fT0QJbK/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/vV72HIa2a1nnqb5nCHUf5Dn2Y5d.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1MThilKqBYvU0HKzOWBcwU1vN6XWC7MRg&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -20779,7 +20834,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1ZZNze0r6PcgjtEBiKrGQOzUC7g-ggU9i"
         }
       ]
-    }
+    },
+    "posterFileId": "1MThilKqBYvU0HKzOWBcwU1vN6XWC7MRg"
   },
   {
     "id": "johnny-bravo-s01-s04-specials-1997",
@@ -20792,7 +20848,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1V8nmswqprd4ER8eE6JKGSbXXvX-iF2lr/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/obbdeoOk8XSXzJrWGiBbaeMMSMl.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1rSKbwoJpvE3XbPa-yP1DHzQoThKabqVi&sz=w500",
     "notes": "Incomplete Series · 185 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -22103,7 +22159,8 @@ const RAW_TV_SHOWS = [
           "name": "Back On Shaq"
         }
       ]
-    }
+    },
+    "posterFileId": "1rSKbwoJpvE3XbPa-yP1DHzQoThKabqVi"
   },
   {
     "id": "johnny-test-2005-wip",
@@ -22116,7 +22173,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1kqK_n5iNIgDmFsE7XaWRqUk9ovmxFieY/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/cGceNrHpUl3utUzE502xSY8l9ST.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1rYAdEgJAPHlv-FciGvYInDGDgITWjvuV&sz=w500",
     "notes": "Incomplete Series · 26 episodes",
     "description": "Incomplete Series on 4KidsEntertainment.",
     "seriesStatus": "Incomplete Series",
@@ -22285,7 +22342,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1gbB8ovmpiopNxwmpii_OXy4-QKi9WD52"
         }
       ]
-    }
+    },
+    "posterFileId": "1rYAdEgJAPHlv-FciGvYInDGDgITWjvuV"
   },
   {
     "id": "katrina-come-hell-and-high-water",
@@ -22298,7 +22356,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/16vYTxPNhcwiVGAL-cp_US9bD5nk6C1Cu/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/f16yvVS9QJf1x0dxx1bPE7cnKKR.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=17QfiP7pndL0mjRapkftjqtEYZh-b-2lX&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -22324,7 +22382,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1Vo3-dZUBBRZb8I82y6uX_4p930mPkH9j"
         }
       ]
-    }
+    },
+    "posterFileId": "17QfiP7pndL0mjRapkftjqtEYZh-b-2lX"
   },
   {
     "id": "king-of-the-hill-1997-2010-complete-series",
@@ -22337,7 +22396,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1dErHkhkyij2sB4lbvNxDIAHo929Bux5c/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/lvf0q6kX0NCjFp7VxEuC6ArBa42.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1ge0RBZiX6NVM6PI0pTNUFgORdNtEUdEj&sz=w500",
     "notes": "Complete Series · 277 episodes",
     "description": "Complete Series on Hulu.",
     "seriesStatus": "Complete Series",
@@ -23973,7 +24032,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1wzh3m_7BhHlzMEEvjCI9BUmL9pkbs8RG"
         }
       ]
-    }
+    },
+    "posterFileId": "1ge0RBZiX6NVM6PI0pTNUFgORdNtEUdEj"
   },
   {
     "id": "knuckles-series",
@@ -23986,7 +24046,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1vbSZDMAPbBulwtgyyRMNvd2KmD7NXsoP/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/sK6Nr6KNUA4WlAHyNBTioz9FK87.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1ej_fpc-fPXQ8A8aBDhZiDzyjy1avQz3T&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Paramount Pictures.",
     "seriesStatus": "Incomplete Series",
@@ -24036,7 +24096,8 @@ const RAW_TV_SHOWS = [
           "name": "What Happens in Reno Stays in Reno"
         }
       ]
-    }
+    },
+    "posterFileId": "1ej_fpc-fPXQ8A8aBDhZiDzyjy1avQz3T"
   },
   {
     "id": "lanterns-2026",
@@ -24049,7 +24110,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1nWW0nrF-cSr74Lgs5Z5nXpj50d84weuo/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/23JHczmoLS41U760uaBNKZ3mLst.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1ZN4DXjclzXceyDQ4Fn3EsU3hq6xQg7DN&sz=w500",
     "notes": "Incomplete Series · 7 episodes",
     "description": "Incomplete Series on HBO.",
     "seriesStatus": "Incomplete Series",
@@ -24106,7 +24167,8 @@ const RAW_TV_SHOWS = [
           "name": "Trust Fall -Pahe in"
         }
       ]
-    }
+    },
+    "posterFileId": "1ZN4DXjclzXceyDQ4Fn3EsU3hq6xQg7DN"
   },
   {
     "id": "last-kids-on-earth-2019-2021-netflix-ripped",
@@ -24119,7 +24181,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1EGZnaoibORUAPZhaxBfrsJLcJpJ5wNZd/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/lTpGn2hgB0WGFGp6Q6ArkEWWTsk.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1BxiCKAY_-mDI-gpCR_eF2psTSBIoPQJt&sz=w500",
     "notes": "Incomplete Series · 2 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -24141,7 +24203,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1_oWlBOChj-jlKuK5Q8hSTviXPrzrP_rs"
         }
       ]
-    }
+    },
+    "posterFileId": "1BxiCKAY_-mDI-gpCR_eF2psTSBIoPQJt"
   },
   {
     "id": "looney-tunes-show-complete-series",
@@ -24154,7 +24217,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1ea6xrA49ADP6gtW_TNbBI78RTfLLws0w/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/bZWdejWhkgJmXjdQ70DjiJS7v7O.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=173gTgeGQmopvLIfaiBXsWzOXrGlwZACq&sz=w500",
     "notes": "Complete Series · 52 episodes",
     "description": "Complete Series on Boomerang.",
     "seriesStatus": "Complete Series",
@@ -24528,7 +24591,8 @@ const RAW_TV_SHOWS = [
           "name": "SuperRabbit"
         }
       ]
-    }
+    },
+    "posterFileId": "173gTgeGQmopvLIfaiBXsWzOXrGlwZACq"
   },
   {
     "id": "malcom-in-the-middle-s1-s7-complete-2000-2006",
@@ -24541,7 +24605,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/19BH1F6PQ-TO8X8P5pWT_s4oDwev4xS5w/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ckLLIsNy3Z0Go1PYHA2PHzVymUA.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1npcUaEplUsr8oQ26WW9yS60CrguBP7jd&sz=w500",
     "notes": "Complete Series · 162 episodes",
     "description": "Complete Series on Hulu.",
     "seriesStatus": "Complete Series",
@@ -25507,7 +25571,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1dLYvPc-QIVEIpcaGcygL_ISJzjrfYgiB"
         }
       ]
-    }
+    },
+    "posterFileId": "1npcUaEplUsr8oQ26WW9yS60CrguBP7jd"
   },
   {
     "id": "mh370-the-plane-that-disappeared-series",
@@ -25520,7 +25585,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/14ijx1aKdYxk8M2JihIjmp6kPYKBhG10q/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/n16M7juqhFpX7Ti3z1fHywjgmZk.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1u-lQ9NPQGZKOjwb46Jw7Mycvl8mqYuvh&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -25546,7 +25611,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1n3woRf9-TizTwvnS_HQSeyuSP3EegcyB"
         }
       ]
-    }
+    },
+    "posterFileId": "1u-lQ9NPQGZKOjwb46Jw7Mycvl8mqYuvh"
   },
   {
     "id": "michael-jackson-the-verdict",
@@ -25559,7 +25625,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1ZTDAd8XKds3D__Nm8VuK4JLFWOgL72s3/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/8R40yI5AJ931Hd3P4Yf8pdFgwJ1.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1F2PojwlLlvU6Oyto-Pq2YH6phoZUFYZ7&sz=w500",
     "notes": "Incomplete Series · 7 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -25585,7 +25651,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1j6RxlxBC1yVxfwu9C_scAMrvb7wK3imi"
         }
       ]
-    }
+    },
+    "posterFileId": "1F2PojwlLlvU6Oyto-Pq2YH6phoZUFYZ7"
   },
   {
     "id": "modern-family-2009-2020",
@@ -25598,7 +25665,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1P95IOE1iAaY0wwuBMfVWekr_g_1AN1wx/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/k5Qg5rgPoKdh3yTJJrLtyoyYGwC.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1mzHH073qsixcy4skq9w4yQFJYlyJz6d9&sz=w500",
     "notes": "Incomplete Series · 24 episodes",
     "description": "Incomplete Series on Hulu.",
     "seriesStatus": "Incomplete Series",
@@ -25774,7 +25841,8 @@ const RAW_TV_SHOWS = [
           "name": "Family Portrait"
         }
       ]
-    }
+    },
+    "posterFileId": "1mzHH073qsixcy4skq9w4yQFJYlyJz6d9"
   },
   {
     "id": "monarch-legacy-of-monsters",
@@ -25787,7 +25855,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1SMoVywgXknoaLKi8QS-oqS_GhaYKaD9i/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/7LBbaEaLSbqdviBYaSS1rRPMnrs.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1YsCbr6xN4Jeg68A05rhvuIloH1_jFtiy&sz=w500",
     "notes": "Incomplete Series · 2 episodes",
     "description": "Incomplete Series on Legendary Television.",
     "seriesStatus": "Incomplete Series",
@@ -25807,7 +25875,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1QqtB2V1Qj2OTQMy9o_ytnleMmTwvHH_5"
         }
       ]
-    }
+    },
+    "posterFileId": "1YsCbr6xN4Jeg68A05rhvuIloH1_jFtiy"
   },
   {
     "id": "monster-the-lizzie-borden-story",
@@ -25820,7 +25889,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1JmCZiEDXkZRtaXyQ_-58MqCx_TC4qFqq/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/57XScX1aYtKi1LvHYFQLPUxVhTG.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=152DEmhl46sjOLNJ2V1ioV25lwtJvKWnZ&sz=w500",
     "notes": "Incomplete Series · 8 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -25884,7 +25953,8 @@ const RAW_TV_SHOWS = [
           "name": "2CH -PSA"
         }
       ]
-    }
+    },
+    "posterFileId": "152DEmhl46sjOLNJ2V1ioV25lwtJvKWnZ"
   },
   {
     "id": "monster-ed-gein-story",
@@ -25897,7 +25967,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1MVq0MVGAlD-5ejJindeteTPcL_2hancG/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/iDHzRALtZCzHVmx7uyjTTKvMAPB.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1QbTmyCxDVpo7IZ2PQAKgKg3NWnrznwof&sz=w500",
     "notes": "Incomplete Series · 8 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -25953,7 +26023,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1xKu67JanSb9T0bsX29YF-ZzyVXrk5wYV"
         }
       ]
-    }
+    },
+    "posterFileId": "1QbTmyCxDVpo7IZ2PQAKgKg3NWnrznwof"
   },
   {
     "id": "monster-the-menendez-brothers",
@@ -25966,7 +26037,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1EGmUdYWzglyXCgCgnFCCizuf6Lrtw94W/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/x9YC2rpXHUFMqI1hCekKDm9UE4w.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=107AC8qK_aBsd41bketdoy3eqjsoauFsV&sz=w500",
     "notes": "Incomplete Series · 9 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -26028,7 +26099,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1XwmjS0Q58Mvb4Q-aoIOgyHp_13VrMEPS"
         }
       ]
-    }
+    },
+    "posterFileId": "107AC8qK_aBsd41bketdoy3eqjsoauFsV"
   },
   {
     "id": "mr-mcmahon-series-netflix-ripped",
@@ -26041,7 +26113,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/102qVUV5tYrjz9vf4ZqYhAZh0Bz08ZfBc/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/mtLYsALvuHlnw7PHg0frCCwSRVy.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=15M8Nox5I7b-lCIV0OMZkojMDD_fByE-G&sz=w500",
     "notes": "Incomplete Series · 8 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -26100,7 +26172,8 @@ const RAW_TV_SHOWS = [
           "name": "The Finish"
         }
       ]
-    }
+    },
+    "posterFileId": "15M8Nox5I7b-lCIV0OMZkojMDD_fByE-G"
   },
   {
     "id": "murdaugh-murders-a-southern-scandal",
@@ -26113,7 +26186,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1PnCnO0HlneB9Zze-2N992sxRuUfw8H3r/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/so8k0YprvHS2eFT3lMqB1PokjAS.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1N-5v7X_PWPG_tWUn_I8gAL8lDl2FkYQT&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -26165,7 +26238,8 @@ const RAW_TV_SHOWS = [
           "name": "A Southern Scandal - A Tangled Web We Weave"
         }
       ]
-    }
+    },
+    "posterFileId": "1N-5v7X_PWPG_tWUn_I8gAL8lDl2FkYQT"
   },
   {
     "id": "my-life-with-the-walter-boys-complete-2023-2025",
@@ -26178,7 +26252,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1v1PvvUX1yssDUvogHUBFkBSuQ_xGe59w/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/dQOwpTpBQEqRUcev4423LrU32G6.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1tI1zaFAzxVhdubh2QsxRtQGidizizHgL&sz=w500",
     "notes": "Complete Series · 11 episodes",
     "description": "Complete Series on Netflix.",
     "seriesStatus": "Complete Series",
@@ -26254,7 +26328,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1_th70odsFryWnABV03yl03FVis5oSMG4"
         }
       ]
-    }
+    },
+    "posterFileId": "1tI1zaFAzxVhdubh2QsxRtQGidizizHgL"
   },
   {
     "id": "my-little-pony-friendship-is-magic",
@@ -26267,7 +26342,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1bXKkXM4FUGAWateSCPuP-91R1KAShQTy/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/uvCchgn7uUUE2MJfhzg39M4RaZW.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=17370mr7Xz8ukPQEKNcZnKW1YKEZy1Yl9&sz=w500",
     "notes": "Incomplete Series · 9 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -26329,7 +26404,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1Q5Gj70IJlhNlrf2hg3GGOaq5AV3WLjpp"
         }
       ]
-    }
+    },
+    "posterFileId": "17370mr7Xz8ukPQEKNcZnKW1YKEZy1Yl9"
   },
   {
     "id": "mythic-quest-complete-2023-2025",
@@ -26342,7 +26418,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1IhJ5niX57K5w9_AtFzjLb8VdhlYcX_T-/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/7QxQlpqEjx3vRpEtuh6Y0R6eY9O.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1H71Ovhm-O8wlaziAkaZlSDnrrVp7rVgO&sz=w500",
     "notes": "Complete Series · 20 episodes",
     "description": "Complete Series on Apple TV.",
     "seriesStatus": "Complete Series",
@@ -26472,7 +26548,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1AKNyov4fAnQN_S_5Ia_QhZ1grf2HGhss"
         }
       ]
-    }
+    },
+    "posterFileId": "1H71Ovhm-O8wlaziAkaZlSDnrrVp7rVgO"
   },
   {
     "id": "night-stalker-the-hunt-for-a-serial-killer",
@@ -26485,7 +26562,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1l8MSjlOhjrUWKKNBx20b4CSpq8x0CH4r/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/fOX6cKsDSCRKrDCk4vWFv2MgzM3.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1qrCVJ3WLGcnTBLOfgaTlcH0vmP2z7mwY&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -26521,7 +26598,8 @@ const RAW_TV_SHOWS = [
           "name": "The Hunt for a Serial Killer - Manhunt"
         }
       ]
-    }
+    },
+    "posterFileId": "1qrCVJ3WLGcnTBLOfgaTlcH0vmP2z7mwY"
   },
   {
     "id": "one-piece-live-action",
@@ -26534,7 +26612,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1FERmlwy4ADVmmHCSIc6OwQWXU7rHai-_/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1r8PVY5qfN1t6qk8Smw6JUBN00iz02lKN&sz=w500",
     "notes": "Incomplete Series · 16 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -26648,7 +26726,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1OmPhCM5P5cZc_jDkesZ7UGozZ9ylT8nl"
         }
       ]
-    }
+    },
+    "posterFileId": "1r8PVY5qfN1t6qk8Smw6JUBN00iz02lKN"
   },
   {
     "id": "outer-banks-full-series",
@@ -26661,7 +26740,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1pOGEy1TdmcgRTB1aUI_xN2shEx042jzA/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ovDgO2LPfwdVRfvScAqo9aMiIW.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1liAU9Q4RDixNQQaOS97je_N6yrgdQCc5&sz=w500",
     "notes": "Complete Series · 19 episodes",
     "description": "Complete Series on Netflix.",
     "seriesStatus": "Complete Series",
@@ -26804,7 +26883,8 @@ const RAW_TV_SHOWS = [
           "name": "Trapped"
         }
       ]
-    }
+    },
+    "posterFileId": "1liAU9Q4RDixNQQaOS97je_N6yrgdQCc5"
   },
   {
     "id": "peacemaker",
@@ -26817,7 +26897,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1KJT7EsoKmtXkZQwu8DwLNkIX_eDgpi0c/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1TaGCEzzKKgybfnZ6dT80GyUOLqaVb_jJ&sz=w500",
     "notes": "Incomplete Series · 8 episodes",
     "description": "Incomplete Series on DC Entertainment.",
     "seriesStatus": "Incomplete Series",
@@ -26873,7 +26953,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1PsIdd06z0Mhty68ksw6rR0AiOLuY_exV"
         }
       ]
-    }
+    },
+    "posterFileId": "1TaGCEzzKKgybfnZ6dT80GyUOLqaVb_jJ"
   },
   {
     "id": "phineas-and-ferb-series",
@@ -26886,7 +26967,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1FVJ9n-anQr4o9KwJOJU3yoNCCkbwvzw3/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/g6TidT7be954rrzPPBTIXkSmfXj.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1yhwrSu9OiV1z5lJd_aEuIXWqf65ioZGr&sz=w500",
     "notes": "Incomplete Series · 71 episodes",
     "description": "Incomplete Series on Disney XD.",
     "seriesStatus": "Incomplete Series",
@@ -27312,7 +27393,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1vshrzNvCI3RF7G12g--DGGJQn390Eint"
         }
       ]
-    }
+    },
+    "posterFileId": "1yhwrSu9OiV1z5lJd_aEuIXWqf65ioZGr"
   },
   {
     "id": "pingu-series-1990-1994",
@@ -27325,7 +27407,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1cljrgzVXRmi7DgceWvLdoEjeNQeXPplF/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/nLE7NR3EsEbv2NfG0bLIaOEhGfY.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1HsKHP8UDaUqyLqxeD3jFeJJlpa4k6Lhn&sz=w500",
     "notes": "Incomplete Series · 20 episodes",
     "description": "Incomplete Series on 4KidsEntertainment.",
     "seriesStatus": "Incomplete Series",
@@ -27453,7 +27535,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1f7fy9THKY4XyK3eS4Ty7RhaSwwRTvb1V"
         }
       ]
-    }
+    },
+    "posterFileId": "1HsKHP8UDaUqyLqxeD3jFeJJlpa4k6Lhn"
   },
   {
     "id": "president-curtis-s01-complete",
@@ -27466,7 +27549,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Ub5XbHxybE3sPdlv4ULKjFLBDS2YoCjU/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/lc9riW73Oee2pBxi1UrDPgyQjEr.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1OM5VF2WIJOlAER-Mw12EMOA71GVJmeC6&sz=w500",
     "notes": "Complete Series · 10 episodes",
     "description": "Complete Series on Adult Swim.",
     "seriesStatus": "Complete Series",
@@ -27544,7 +27627,8 @@ const RAW_TV_SHOWS = [
           "name": "WEB-DLRip-AVC edit"
         }
       ]
-    }
+    },
+    "posterFileId": "1OM5VF2WIJOlAER-Mw12EMOA71GVJmeC6"
   },
   {
     "id": "raising-dion-full-series-wip",
@@ -27557,7 +27641,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1HlTKY3mofWNfCLm7r_Cq3LHNe85PhmAv/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/nydKXBiLn4vpL1d5o1utbPKYdii.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1snpF5qOF54GkwtX3Z6EAwYF6zbKevLDX&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -27593,7 +27677,8 @@ const RAW_TV_SHOWS = [
           "name": "Issue #104- Welcome to BIONA, Hope You Suvive the Eperiece"
         }
       ]
-    }
+    },
+    "posterFileId": "1snpF5qOF54GkwtX3Z6EAwYF6zbKevLDX"
   },
   {
     "id": "regular-show-s01-s08-movie-2010",
@@ -27606,7 +27691,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1wk3-gL8RUVl4UjCQfEXebFmg7QRtSG9j/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/mS5SLxMYcKfUxA0utBSR5MOAWWr.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1VIZRKBnT8XerKygcR9pXhx-fQbuMFy0I&sz=w500",
     "notes": "Incomplete Series · 203 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -28791,7 +28876,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1q1PFmdU3DJRopHbRU5Xmg2zJxA3hjfzX"
         }
       ]
-    }
+    },
+    "posterFileId": "1VIZRKBnT8XerKygcR9pXhx-fQbuMFy0I"
   },
   {
     "id": "regular-show-the-lost-tapes",
@@ -28804,7 +28890,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1IDhtpvnNqrxJtjn0KY8Tk0wZ2vJ9X7dq/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/jqY3dj70ffSqKpM8XVUEToOEeLG.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1wXeml3YgcFfmhUtHwxx0Zo8WXl_ibM6y&sz=w500",
     "notes": "Incomplete Series · 5 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -28847,7 +28933,8 @@ const RAW_TV_SHOWS = [
           "name": "Boba or Bo-Bust"
         }
       ]
-    }
+    },
+    "posterFileId": "1wXeml3YgcFfmhUtHwxx0Zo8WXl_ibM6y"
   },
   {
     "id": "rick-and-morty-w-i-p",
@@ -28860,7 +28947,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1a81RfuLu-_VzLoULPOyKMfrnaAEsHNPF/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/owhkU6KRqdXoUQpjV8uyZGPtX58.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1RcXfajPJGrYp4kyUQvBawwkUQZ2cj0KK&sz=w500",
     "notes": "Incomplete Series · 16 episodes",
     "description": "Incomplete Series on Fox.",
     "seriesStatus": "Incomplete Series",
@@ -28982,7 +29069,8 @@ const RAW_TV_SHOWS = [
           "name": "Get Schwifty"
         }
       ]
-    }
+    },
+    "posterFileId": "1RcXfajPJGrYp4kyUQvBawwkUQZ2cj0KK"
   },
   {
     "id": "samurai-jack-s01-s05-2001",
@@ -28995,7 +29083,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1pJjOkYHaUYLY6RgnaEYhHbYUCnvTw_hg/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ddZ7Q2WZ0xAHkVXYvcEgNGFgVkw.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=170yltPEYQ8hR3G-7K6cKdN9-NQoYloM5&sz=w500",
     "notes": "Incomplete Series · 62 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -29444,7 +29532,8 @@ const RAW_TV_SHOWS = [
           "name": "CI"
         }
       ]
-    }
+    },
+    "posterFileId": "170yltPEYQ8hR3G-7K6cKdN9-NQoYloM5"
   },
   {
     "id": "scooby-doo-where-are-you-full-series",
@@ -29457,7 +29546,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1yVsRF2Jb2zmi-Vf0KVcahJvC9tyJCVIX/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/lTzUSCtXR77CmGmEHcaxpxu2b4h.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=18MFM-qZ-mPEKydAVUnSUaVxYvJfUlGx2&sz=w500",
     "notes": "Complete Series · 31 episodes",
     "description": "Complete Series on Boomerang.",
     "seriesStatus": "Complete Series",
@@ -29637,7 +29726,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1YwbeKQi6TOhDWdvnjHcaiKtRpf1VuwJj"
         }
       ]
-    }
+    },
+    "posterFileId": "18MFM-qZ-mPEKydAVUnSUaVxYvJfUlGx2"
   },
   {
     "id": "scooby-doo-mystery-incorporated",
@@ -29650,7 +29740,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1HvP6ph7USgKLvOoZaquNrGHg3EiVHum6/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/mu8zU2jQfPbGO5bC6RHYrSypxUd.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1YElcjm4q1dEW_IRkcd2jtznwNx1B0voo&sz=w500",
     "notes": "Incomplete Series · 34 episodes",
     "description": "Incomplete Series on Boomerang.",
     "seriesStatus": "Incomplete Series",
@@ -29898,7 +29988,8 @@ const RAW_TV_SHOWS = [
           "name": "NIght Terrors"
         }
       ]
-    }
+    },
+    "posterFileId": "1YElcjm4q1dEW_IRkcd2jtznwNx1B0voo"
   },
   {
     "id": "scream-tv-series",
@@ -29911,7 +30002,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1twbiX15UuWBI3-aD5q-KrTaC9bKqQemu/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/cb2WD75HjajBmFtPzfU5ukGqfeo.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1oaE7Kf21gqWiruWlYx1KOo_rPili2otc&sz=w500",
     "notes": "Incomplete Series · 11 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -29998,7 +30089,8 @@ const RAW_TV_SHOWS = [
           "name": "I know What You Did Last Summer"
         }
       ]
-    }
+    },
+    "posterFileId": "1oaE7Kf21gqWiruWlYx1KOo_rPili2otc"
   },
   {
     "id": "sean-combs-the-reckoning",
@@ -30011,7 +30103,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1lB6EsHIrw1-Tsa08e1orYy1tRZRUFReQ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/zvozYQ1idmnkF0ugfTud82lpNIJ.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1hxTYzxFXJ1mKN0qUyZfXNL_v3gVsgxhf&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -30043,7 +30135,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1F1cnUCJjVSZx2d5WtWSdjyIxf3ZOPKX7"
         }
       ]
-    }
+    },
+    "posterFileId": "1hxTYzxFXJ1mKN0qUyZfXNL_v3gVsgxhf"
   },
   {
     "id": "seinfeld",
@@ -30056,7 +30149,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Pao2BVjL-88gUP7PXcU8soeH1jaH_l-i/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1jjDGR4XsXR7yRT2030WUfkp3YmaZX0De&sz=w500",
     "notes": "Incomplete Series · 7 episodes",
     "description": "Incomplete Series on Fox.",
     "seriesStatus": "Incomplete Series",
@@ -30099,7 +30192,8 @@ const RAW_TV_SHOWS = [
           "name": "The Stock Tip ia"
         }
       ]
-    }
+    },
+    "posterFileId": "1jjDGR4XsXR7yRT2030WUfkp3YmaZX0De"
   },
   {
     "id": "sheep-in-the-big-city-2000",
@@ -30112,7 +30206,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/121aIEUpg-cOiT1nOQs6U_TDLZNgCXDL3/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/v8Odrud2q6rnkJM4qlzUQYsgBBX.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Uj17VL8V7je995UsA5CMb_IB6siJdM0U&sz=w500",
     "notes": "Incomplete Series · 27 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -30311,7 +30405,8 @@ const RAW_TV_SHOWS = [
           "name": "Baa-hind the Scenes"
         }
       ]
-    }
+    },
+    "posterFileId": "1Uj17VL8V7je995UsA5CMb_IB6siJdM0U"
   },
   {
     "id": "sidemen-xix-inside-series",
@@ -30324,7 +30419,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/13rTjgZYhTdwRCzVSLIDoKWVIWooQTB_6/view?usp=drivesdk",
-    "poster": "",
+    "poster": "https://drive.google.com/thumbnail?id=13rTjgZYhTdwRCzVSLIDoKWVIWooQTB_6&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -30359,7 +30454,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1UkX5FndzSWvM9ZXe-zwf4J4VnimumD8O/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/r2QXomqKjkKHVtYGGtkf2l2Y7go.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1tVQ3VAqCe6-wxT7kxI_BBrcqGKuSSKsc&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Apple TV.",
     "seriesStatus": "Incomplete Series",
@@ -30427,7 +30522,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1MtHr39q0dQHANtyXIjHe_4Gfvx6riqC_"
         }
       ]
-    }
+    },
+    "posterFileId": "1tVQ3VAqCe6-wxT7kxI_BBrcqGKuSSKsc"
   },
   {
     "id": "sonic-boom",
@@ -30440,7 +30536,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1JoEHzuhOaeAINH7cRjTJgMqomNnczvI7/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/d8m6CBrCjcLsIH8iGV3sKdLkoAg.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=13U5CQw7T8e76iaufkmSAi13IzVdGtb2W&sz=w500",
     "notes": "Incomplete Series · 59 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -30812,7 +30908,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1oeuVzXLbbITetvGDzxdjUe424pZfzVyj"
         }
       ]
-    }
+    },
+    "posterFileId": "13U5CQw7T8e76iaufkmSAi13IzVdGtb2W"
   },
   {
     "id": "sonic-prime",
@@ -30825,7 +30922,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1LzcjShgIVM_6Uvaw_eWk_i2SQK3kgJTr/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/iEBJOgEOz0y8M7pUNGsOiRtZh5v.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1YKplV9GFbqBo571hS0CENsXdsVdHD68o&sz=w500",
     "notes": "Incomplete Series · 22 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -30991,7 +31088,8 @@ const RAW_TV_SHOWS = [
           "name": "From the Top"
         }
       ]
-    }
+    },
+    "posterFileId": "1YKplV9GFbqBo571hS0CENsXdsVdHD68o"
   },
   {
     "id": "sonic-the-hedgehog-1993",
@@ -31004,7 +31102,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1A2zWTrxraQ5lrERKOozLYgVQnrTyp6O1/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/zQFFrIbgO3yw9Y9gf2vznEvrJ9E.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1jCpDDb5fHO2ZNAIb4N27tQ7ENXr7TCmK&sz=w500",
     "notes": "Incomplete Series · 29 episodes",
     "description": "Incomplete Series on DIC'S.",
     "seriesStatus": "Incomplete Series",
@@ -31170,7 +31268,8 @@ const RAW_TV_SHOWS = [
           "fileId": "18u256Khmh4e-ruTahV-asQ41Uc80s0SN"
         }
       ]
-    }
+    },
+    "posterFileId": "1jCpDDb5fHO2ZNAIb4N27tQ7ENXr7TCmK"
   },
   {
     "id": "sonic-underground-the-complete-series-dvd-ripped",
@@ -31183,7 +31282,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1L8eqegE5We2c0x3Rb-C0Y21na9-aWAJZ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/rVjYevHn5RxkIkk4SwNnqIS8LJB.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1ouzSWZSnf-deexWcbsq4F0802vuxFqoi&sz=w500",
     "notes": "Complete Series · 39 episodes",
     "description": "Complete Series on DIC'S.",
     "seriesStatus": "Complete Series",
@@ -31457,7 +31556,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1jtxKWQEvhXHMJZlfQnByTf-SRb5U2_4c"
         }
       ]
-    }
+    },
+    "posterFileId": "1ouzSWZSnf-deexWcbsq4F0802vuxFqoi"
   },
   {
     "id": "sonic-x-full-series-dvd-ripped",
@@ -31470,7 +31570,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1MwNSJDehijaePXN51fe4dZuaYcK4BHdn/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/1EFqCQv0td8LMogXCpNEAW3uxgL.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1LMuPyxGBK02xb0ZEsN8Njj8Kzvd8aKS9&sz=w500",
     "notes": "Complete Series · 89 episodes",
     "description": "Complete Series on 4KidsEntertainment.",
     "seriesStatus": "Complete Series",
@@ -32018,7 +32118,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1sX0Ltlgq-vuGonaIwHI7bk8V68Np_v5Z"
         }
       ]
-    }
+    },
+    "posterFileId": "1LMuPyxGBK02xb0ZEsN8Njj8Kzvd8aKS9"
   },
   {
     "id": "south-park-1997-full-series",
@@ -32031,7 +32132,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/14emP1jrX3tTSr-CArg-HkuPLdXkepqZS/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/k7n2EVge7G77eMr3brztRGG1fFU.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1-dItH0AkhwRlUtfou9PH4kAyVeWxt3aS&sz=w500",
     "notes": "Complete Series · 343 episodes",
     "description": "Complete Series on comedy central.",
     "seriesStatus": "Complete Series",
@@ -34465,7 +34566,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1vP3--0PP-wjJyg6PBv_vYMnF8Jco5QnD"
         }
       ]
-    }
+    },
+    "posterFileId": "1-dItH0AkhwRlUtfou9PH4kAyVeWxt3aS"
   },
   {
     "id": "speed-buggy-complete-series-1973-1983",
@@ -34478,7 +34580,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1OekEDqDENwi3SbBCY-8bGd3n5w6DQDj_/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/sDfNsTKBSDwgvXHSsrSfeXzRgAe.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=152beLCu8S0hGDo84R58ovlyiTX5LanHI&sz=w500",
     "notes": "Complete Series · 16 episodes",
     "description": "Complete Series on Cartoon Network.",
     "seriesStatus": "Complete Series",
@@ -34582,7 +34684,8 @@ const RAW_TV_SHOWS = [
           "fileId": "19-BREbNYpKgieMszF0TJVWTao_U8mwc0"
         }
       ]
-    }
+    },
+    "posterFileId": "152beLCu8S0hGDo84R58ovlyiTX5LanHI"
   },
   {
     "id": "spider-noir-complete-black-white-color",
@@ -34595,7 +34698,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1S4SVsSjEUPMHXzQQQ7kjgjLK8r5Gk1TA/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/oD8WSVqz84ZRfelkr7JPeJwR9Iv.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1NedQsLO09FhCgFMto6jW4PnT2wQgXjO1&sz=w500",
     "notes": "Complete Series · 16 episodes",
     "description": "Complete Series on Amazon Prime Video.",
     "seriesStatus": "Complete Series",
@@ -34651,7 +34754,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1OZXajNlIheHPnI4wRRPh-2JKw-d_Q9Kb"
         }
       ]
-    }
+    },
+    "posterFileId": "1NedQsLO09FhCgFMto6jW4PnT2wQgXjO1"
   },
   {
     "id": "spongebob-squarepants-seasons-1-to-15-dvdripped-complete-series",
@@ -34664,7 +34768,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1nnvhsADcxjQ3T6Vq34El9xpmD45aM6AV/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/5h0EU2lqBb03dp5vtRuUHJwqzem.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1B9gYnwVTrVpqSdwlTWqf0yMDh4b3UBK3&sz=w500",
     "notes": "Complete Series · 261 episodes",
     "description": "Complete Series on Nickleodeon.",
     "seriesStatus": "Complete Series",
@@ -36177,7 +36281,8 @@ const RAW_TV_SHOWS = [
           "fileId": "14VBDgL3WoIgglyabOunU6xRzBy8TMrXV"
         }
       ]
-    }
+    },
+    "posterFileId": "1B9gYnwVTrVpqSdwlTWqf0yMDh4b3UBK3"
   },
   {
     "id": "squid-games-full-series-netflix-ripped-completed",
@@ -36190,7 +36295,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1E_vTmvglW_IT1s2Je1NShr5aZTq4oDe-/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1qjJXaa50t49uD8CAVde_4RElg20xe4KB&sz=w500",
     "notes": "Complete Series · 36 episodes",
     "description": "Complete Series on Netflix.",
     "seriesStatus": "Complete Series",
@@ -36405,7 +36510,8 @@ const RAW_TV_SHOWS = [
           "name": "Front Man"
         }
       ]
-    }
+    },
+    "posterFileId": "1qjJXaa50t49uD8CAVde_4RElg20xe4KB"
   },
   {
     "id": "star-wars-the-clone-wars-2008-2020",
@@ -36418,7 +36524,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1fZUXQghvaMO7xHboVnt3w7Pj_nvopzIQ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/e1nWfnnCVqxS2LeTO3dwGyAsG2V.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1RB4R8usbWKl-rWOvYNJmoaoFO9Bc2JK9&sz=w500",
     "notes": "Incomplete Series · 135 episodes",
     "description": "Incomplete Series on Disney+.",
     "seriesStatus": "Incomplete Series",
@@ -37369,7 +37475,8 @@ const RAW_TV_SHOWS = [
           "name": "Victory And Death"
         }
       ]
-    }
+    },
+    "posterFileId": "1RB4R8usbWKl-rWOvYNJmoaoFO9Bc2JK9"
   },
   {
     "id": "stranger-things",
@@ -37382,7 +37489,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1n_w3MhB8WoLaJNGClnczDrSmbvZXBipk/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1EWle4iboeWs95CwWC6pL74O3XlN8k9e8&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -37414,7 +37521,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1NqoMZKPXRzY2Zq7UjOsLvbjI5MrLdWhh"
         }
       ]
-    }
+    },
+    "posterFileId": "1EWle4iboeWs95CwWC6pL74O3XlN8k9e8"
   },
   {
     "id": "stranger-things-tales-from-85-season-1",
@@ -37427,7 +37535,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1iPYqAfXV6L1Uid6kAWsVY_qGIns_Uqac/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Wt6x3YzgcEF9KUj_8WRWhCAaA6niQjEV&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -37505,7 +37613,8 @@ const RAW_TV_SHOWS = [
           "name": "Chapter Ten - Countdown"
         }
       ]
-    }
+    },
+    "posterFileId": "1Wt6x3YzgcEF9KUj_8WRWhCAaA6niQjEV"
   },
   {
     "id": "super-mario-super-show",
@@ -37518,7 +37627,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1AhmpK4ge7FZolS5mVZEPnOStY_Wzexvl/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/mCvS2DuNC2FvvhF5WmV5XAay0Go.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1xuQ-fr28Bh4CDglSJgmXqPSOPYvXi47S&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on DIC'S.",
     "seriesStatus": "Incomplete Series",
@@ -37544,7 +37653,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1sU6ShpeyXfTL53Y7E29R5H9AO2FBKBrk"
         }
       ]
-    }
+    },
+    "posterFileId": "1xuQ-fr28Bh4CDglSJgmXqPSOPYvXi47S"
   },
   {
     "id": "super-mario-world",
@@ -37557,7 +37667,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1axrTZ8cjywQJ1QDL4w4U5Waqh3gdZ0l6/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/hULt7Ejw3jpbOwb7JT3LwyuRVD.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1wWXp8rcDjtzMNU1z7RRKDL-EUJoNxGH8&sz=w500",
     "notes": "Incomplete Series · 13 episodes",
     "description": "Incomplete Series on DIC'S.",
     "seriesStatus": "Incomplete Series",
@@ -37643,7 +37753,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1V0B3qy4WBMtTbdMOgpJPtP8txU2V6758"
         }
       ]
-    }
+    },
+    "posterFileId": "1wWXp8rcDjtzMNU1z7RRKDL-EUJoNxGH8"
   },
   {
     "id": "supernatural-2005",
@@ -37656,7 +37767,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/155ele4hUEBqACfUp4oBu7gjwPEMGJpGM/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/8iixmfGx5EIFPdpNvB2JvI3VIqX.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1-wmEdLD3DVVoT145yD8bLFSrcJAt4yKI&sz=w500",
     "notes": "Incomplete Series · 327 episodes",
     "description": "Incomplete Series on Amazon Prime Video.",
     "seriesStatus": "Incomplete Series",
@@ -39654,7 +39765,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1yvY8D6OhnC1Xqw_2G8VltI8fV4mPVOmi"
         }
       ]
-    }
+    },
+    "posterFileId": "1-wmEdLD3DVVoT145yD8bLFSrcJAt4yKI"
   },
   {
     "id": "sweet-tooth",
@@ -39667,7 +39779,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1WvAEpqLreyjtXaEYwk4y9XFwKi43G8G_/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/rgMfhcrVZjuy5b7Pn0KzCRCEnMX.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1secCJiRdcA-9_qf5gJMxjYVWrEJBT00g&sz=w500",
     "notes": "Incomplete Series · 8 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -39731,7 +39843,8 @@ const RAW_TV_SHOWS = [
           "name": "Big Man"
         }
       ]
-    }
+    },
+    "posterFileId": "1secCJiRdcA-9_qf5gJMxjYVWrEJBT00g"
   },
   {
     "id": "ted-full-season-1-2",
@@ -39744,7 +39857,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1KZT8adcslf9xYuzNRUMYyAcYxu4MBCnj/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/cPn71YFDENH0JkWUezlsLyWmLfN.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1v87gcVSvQB5RpiLEtgJokM8JA60ygGpp&sz=w500",
     "notes": "Incomplete Series · 15 episodes",
     "description": "Incomplete Series on Fox.",
     "seriesStatus": "Incomplete Series",
@@ -39851,7 +39964,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1g9-MX-R_842vK7qBaJJeqOtuz_EdPYoG"
         }
       ]
-    }
+    },
+    "posterFileId": "1v87gcVSvQB5RpiLEtgJokM8JA60ygGpp"
   },
   {
     "id": "teen-titans-2003",
@@ -39864,7 +39978,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/11PrkHH1nf_fJ8bUELX_6ugmwI8NHAI-U/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/txuXDV4tb4xEkE4C6xeYMU4McT.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1CR4Sw0-nbSwMtcVUY20MDs16072W7ujA&sz=w500",
     "notes": "Incomplete Series · 13 episodes",
     "description": "Incomplete Series on Warner Bros. Television.",
     "seriesStatus": "Incomplete Series",
@@ -39963,7 +40077,8 @@ const RAW_TV_SHOWS = [
           "name": "Car Trouble"
         }
       ]
-    }
+    },
+    "posterFileId": "1CR4Sw0-nbSwMtcVUY20MDs16072W7ujA"
   },
   {
     "id": "teen-wolf-2011-2014-wip",
@@ -39976,7 +40091,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1xTJKFrAjGg_k_E_u8arcYjCRCiX9Voa0/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/8Ij1O2nU8exLgwPXU8Eo6PZdCDC.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1xsek_-tM2QOzU951Xn2eab77UkvR4G2U&sz=w500",
     "notes": "Incomplete Series · 35 episodes",
     "description": "Incomplete Series on Amazon Prime Video.",
     "seriesStatus": "Incomplete Series",
@@ -40209,7 +40324,8 @@ const RAW_TV_SHOWS = [
           "name": "The Wolves of War"
         }
       ]
-    }
+    },
+    "posterFileId": "1xsek_-tM2QOzU951Xn2eab77UkvR4G2U"
   },
   {
     "id": "the-adventures-of-super-mario-brothers-3-complete",
@@ -40222,7 +40338,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1OltdibSzp7BV8HmvnitJjKKJohpGIDTa/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/enKJ0IKY9CrUa6yGQWBe4ggoF4T.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1eB2BSGU2HnsvOKuylVH46ntueudyUEX6&sz=w500",
     "notes": "Complete Series · 26 episodes",
     "description": "Complete Series on DIC'S.",
     "seriesStatus": "Complete Series",
@@ -40386,7 +40502,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1xhdeCur3b1G4AITjSGw_p7s1St_1uZET"
         }
       ]
-    }
+    },
+    "posterFileId": "1eB2BSGU2HnsvOKuylVH46ntueudyUEX6"
   },
   {
     "id": "the-amazing-digital-circus-series-netflix-ripped",
@@ -40399,7 +40516,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1PsKeK0zLLtjClAdrXWHBj6kMPCcbDmKb/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/lpfrgfomX8uNFxv4VaEzvJGs9TK.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1S5QRmdSeJCr2QGvUCFkBVhsTcae2VKSK&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -40467,7 +40584,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1L3z0yIbPpzYP0LoVhmze4_pm63VzzpsW"
         }
       ]
-    }
+    },
+    "posterFileId": "1S5QRmdSeJCr2QGvUCFkBVhsTcae2VKSK"
   },
   {
     "id": "the-amazing-world-of-gumball-series",
@@ -40480,7 +40598,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1x02cULh9AH5TxOj0eWVpiVYTHCKC4uQT/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/VYnnyA2hyxi3VUPgCA71mMtt69.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1SWv-i19vzHFxXhgmJtnxmbl9ZVv-zMNX&sz=w500",
     "notes": "Incomplete Series · 1 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -40494,7 +40612,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1x02cULh9AH5TxOj0eWVpiVYTHCKC4uQT"
         }
       ]
-    }
+    },
+    "posterFileId": "1SWv-i19vzHFxXhgmJtnxmbl9ZVv-zMNX"
   },
   {
     "id": "the-boys-series-1-5-complete-2019-2026",
@@ -40507,7 +40626,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1QvkNODV1QNcxeE3Bp1x6zARyU3smCh77/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/in1R2dDc421JxsoRWaIIAqVI2KE.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Hw66cgxwUjA7uALIdArL05qUo7T_MfiF&sz=w500",
     "notes": "Complete Series · 40 episodes",
     "description": "Complete Series on Amazon Prime Video.",
     "seriesStatus": "Complete Series",
@@ -40779,7 +40898,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1orleOWRSfxRrNQueJFxwNTVAp_rL0PWa"
         }
       ]
-    }
+    },
+    "posterFileId": "1Hw66cgxwUjA7uALIdArL05qUo7T_MfiF"
   },
   {
     "id": "the-cleveland-show-complete-series",
@@ -40792,7 +40912,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1GAWuoPgzl7pwUzUSQ7rFpuevHJZBXALD/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/Qp4gvTc5Cp15VBdt77oXKQ54xF.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1mhm-8Gm0yJbu0tb904yLSzciNcqiBy6p&sz=w500",
     "notes": "Complete Series · 93 episodes",
     "description": "Complete Series on Fox.",
     "seriesStatus": "Complete Series",
@@ -41334,7 +41454,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1nCQkbNKMzLkox4IiE43nF86vhc3SjPM9"
         }
       ]
-    }
+    },
+    "posterFileId": "1mhm-8Gm0yJbu0tb904yLSzciNcqiBy6p"
   },
   {
     "id": "the-dinosaurs-netflix-ripped",
@@ -41347,7 +41468,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1bCXKh1mQUFknCPyY_uvIAivMLcwnBMdX/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/x37IK9WWhuzi7tgyMT4ff3kiT5X.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=18g9Q0Nwvqglit-kJiAz_1cdlDPVXieZk&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -41379,7 +41500,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1iaKVwhA9WGAKmm3qYs5R2C93Zwzt4bPO"
         }
       ]
-    }
+    },
+    "posterFileId": "18g9Q0Nwvqglit-kJiAz_1cdlDPVXieZk"
   },
   {
     "id": "the-fairly-oddparents-2006-wip",
@@ -41392,7 +41514,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/16Q8hxXHBCOoi7iiyOLWlk6t8z33dj9UO/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3ryMj7tIvVtiXyI2tLvHYTjOjq4.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1SWxykLkeZSeMNXfjjZgAv5e_PBdmntvC&sz=w500",
     "notes": "Incomplete Series · 2 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -41412,7 +41534,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1D1INEOyL3PbIkay8L3VlSLyBPztxuSI7"
         }
       ]
-    }
+    },
+    "posterFileId": "1SWxykLkeZSeMNXfjjZgAv5e_PBdmntvC"
   },
   {
     "id": "the-falcon-and-the-winter-soldier-s01",
@@ -41425,7 +41548,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1TScPU3eTICr1hhmpQDdkCRziqNc4q2Zw/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/6kbAMLteGO8yyewYau6bJ683sw7.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1EMgSxtAxX_tuKvJRgva4DSp2kbxAfIv5&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Disney+.",
     "seriesStatus": "Incomplete Series",
@@ -41475,7 +41598,8 @@ const RAW_TV_SHOWS = [
           "name": "RARBG"
         }
       ]
-    }
+    },
+    "posterFileId": "1EMgSxtAxX_tuKvJRgva4DSp2kbxAfIv5"
   },
   {
     "id": "the-grim-adventures-of-billy-and-mandy-2001-2008-s01-s07",
@@ -41488,7 +41612,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1RaBFt4lOnDkVgtH-IR2RSD22-FdNwE4L/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/kbFIKt6NGppNr7OOn288A8gBObs.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1vt9jqKhs1pfrzbLGMJ-ttopSLJyVVMXC&sz=w500",
     "notes": "Incomplete Series · 106 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -42142,7 +42266,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1xXRubNm8kDk59d7RpucW_Hcry9yNxDYc"
         }
       ]
-    }
+    },
+    "posterFileId": "1vt9jqKhs1pfrzbLGMJ-ttopSLJyVVMXC"
   },
   {
     "id": "the-last-dance-michael-jordan",
@@ -42155,7 +42280,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1d-V8BLAbEdzzTmibY6dAkEdOo0s25keT/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/oVf4xGGbDtwVHiKn8uTuSriY7PH.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=173kwUhYUL73W5HCKpp-jq5TgJ2vV3U24&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -42191,7 +42316,8 @@ const RAW_TV_SHOWS = [
           "name": "Episode IV"
         }
       ]
-    }
+    },
+    "posterFileId": "173kwUhYUL73W5HCKpp-jq5TgJ2vV3U24"
   },
   {
     "id": "the-legend-of-the-three-caballeros",
@@ -42204,7 +42330,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1fVrmRW-8eUpksSeyEW-1rEpbAHmgvYyY/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/289sp4yd303R477Ji9MoWgVOFQD.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1el4zYwxjbyYXgr6D2-wulAIYYhv-AgiZ&sz=w500",
     "notes": "Incomplete Series · 13 episodes",
     "description": "Incomplete Series on Disney XD.",
     "seriesStatus": "Incomplete Series",
@@ -42290,7 +42416,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1Ez3AvG3nVgxTVL8iw917y5u8jIW-js7-"
         }
       ]
-    }
+    },
+    "posterFileId": "1el4zYwxjbyYXgr6D2-wulAIYYhv-AgiZ"
   },
   {
     "id": "the-patrick-star-show-s1-s4-complete",
@@ -42303,7 +42430,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1c0hhCtJ9O95V1Qc403JMZe7xKnszUCdf/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/44zbV1t35gxgcSN7sTlkUY85GC9.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=18kNdLbhltUSCjIJ1BUN6C2qpErc5vjdh&sz=w500",
     "notes": "Complete Series · 74 episodes",
     "description": "Complete Series on Nickleodeon.",
     "seriesStatus": "Complete Series",
@@ -42707,7 +42834,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1zwFMN346DVOrm0uC76oDwQaXom9eNThA"
         }
       ]
-    }
+    },
+    "posterFileId": "18kNdLbhltUSCjIJ1BUN6C2qpErc5vjdh"
   },
   {
     "id": "the-power-puff-girls-1998-2004",
@@ -42720,7 +42848,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1b79qErBiE_HF06XGelV49QAXD1jOR1sB/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/468mmhMd21pY4Yx0S0woqeEcxtL.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1UqvZ9ocFDj6CcDGxKvLxFmVbgq2Rl15V&sz=w500",
     "notes": "Incomplete Series · 26 episodes",
     "description": "Incomplete Series on Cartoon Network.",
     "seriesStatus": "Incomplete Series",
@@ -42886,7 +43014,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1Mb75Ncsn9l75Ba0QoM5NuxAKdCdYMam7"
         }
       ]
-    }
+    },
+    "posterFileId": "1UqvZ9ocFDj6CcDGxKvLxFmVbgq2Rl15V"
   },
   {
     "id": "the-purge-series-2018-2019",
@@ -42899,7 +43028,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1O9CYQ9NCOUCEUxv9aHhdjPeaT2Zv2VUG/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/9CaS2XFd0Db42grzzVBnWcSkrbg.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=16Ot_OMfxxK64JSbryqUvUycM89nV7FRn&sz=w500",
     "notes": "Incomplete Series · 20 episodes",
     "description": "Incomplete Series on Blumhouse Television.",
     "seriesStatus": "Incomplete Series",
@@ -43049,7 +43178,8 @@ const RAW_TV_SHOWS = [
           "name": "701am"
         }
       ]
-    }
+    },
+    "posterFileId": "16Ot_OMfxxK64JSbryqUvUycM89nV7FRn"
   },
   {
     "id": "the-real-ghostbusters-complete-series",
@@ -43062,7 +43192,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1703uJ_tFsUX_8by7OcgcGRMwXd9-RtFw/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/kLquadlhGPfpKHkVNRgrq0tzHkL.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=17dJfJyGnyManL_E-BiDXmckzYILOYiFX&sz=w500",
     "notes": "Complete Series · 18 episodes",
     "description": "Complete Series on 4KidsEntertainment.",
     "seriesStatus": "Complete Series",
@@ -43180,7 +43310,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1UNDDrKcXw0S2YSwLitIrZRUsrsPkgtwt"
         }
       ]
-    }
+    },
+    "posterFileId": "17dJfJyGnyManL_E-BiDXmckzYILOYiFX"
   },
   {
     "id": "the-rookie-s01-s08-2018",
@@ -43193,7 +43324,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1tUKIleQavXLV-Qvt2Ny0BQPuKOP6DpqF/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/70kTz0OmjjZe7zHvIDrq2iKW7PJ.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1lCNuZGpIhDT7_Bx03eFnVg5mzTZ1NYTC&sz=w500",
     "notes": "Incomplete Series · 98 episodes",
     "description": "Incomplete Series on Hulu.",
     "seriesStatus": "Incomplete Series",
@@ -43895,7 +44026,8 @@ const RAW_TV_SHOWS = [
           "name": "ION10"
         }
       ]
-    }
+    },
+    "posterFileId": "1lCNuZGpIhDT7_Bx03eFnVg5mzTZ1NYTC"
   },
   {
     "id": "the-secret-of-skinwalker-ranch",
@@ -43908,7 +44040,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1Su-OzjDaJmmc0cQXq6vd0KIyoz-Li-OE/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/j8PpovebgIhrt89AQVvkogcX34v.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1IJ49zy0vhZCZgwKO5F4d5H1bCZ81O63x&sz=w500",
     "notes": "Incomplete Series · 15 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -44006,7 +44138,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1CviyVkzjpBXxy6gb49aKBzxIBIrweshg"
         }
       ]
-    }
+    },
+    "posterFileId": "1IJ49zy0vhZCZgwKO5F4d5H1bCZ81O63x"
   },
   {
     "id": "the-simpsons",
@@ -44019,7 +44152,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1rgOaL7TNsMCBxznj4x5G8vx-57sUEZRb/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1PkoMOrOo2IJOHVKoQeR3NnXf6XFkpg9_&sz=w500",
     "notes": "Incomplete Series · 19 episodes",
     "description": "Incomplete Series on Fox.",
     "seriesStatus": "Incomplete Series",
@@ -44142,7 +44275,8 @@ const RAW_TV_SHOWS = [
           "name": "WEB -BATV"
         }
       ]
-    }
+    },
+    "posterFileId": "1PkoMOrOo2IJOHVKoQeR3NnXf6XFkpg9_"
   },
   {
     "id": "the-tiktok-killer",
@@ -44155,7 +44289,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1tkBNQzmczbm2AtJoDEiGaQKvkJiTZGVa/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/3sZfTsu02nhCoIEGdyQ2iYK09JN.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1atwvuF28rBsNaFtHTq2wol2dTxd1gKop&sz=w500",
     "notes": "Incomplete Series · 2 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -44177,7 +44311,8 @@ const RAW_TV_SHOWS = [
           "name": "The Criminal Influencer"
         }
       ]
-    }
+    },
+    "posterFileId": "1atwvuF28rBsNaFtHTq2wol2dTxd1gKop"
   },
   {
     "id": "the-walking-dead-2010-2022-wip",
@@ -44190,7 +44325,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1v0iezs-eZZ6Gz4tofY0ih4wM5HsrBys1/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/ng3cMtxYKt1OSQYqFlnKWnVsqNO.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1ZJ6ELUS0DT7G0xw1Es_kWWmk2pNyvRNj&sz=w500",
     "notes": "Incomplete Series · 32 episodes",
     "description": "Incomplete Series on AMC.",
     "seriesStatus": "Incomplete Series",
@@ -44404,7 +44539,8 @@ const RAW_TV_SHOWS = [
           "fileId": "12j23phl-aMO47ul7V9rpxRjj1IVYhX0P"
         }
       ]
-    }
+    },
+    "posterFileId": "1ZJ6ELUS0DT7G0xw1Es_kWWmk2pNyvRNj"
   },
   {
     "id": "the-wonderful-world-of-mickey-mouse-2020",
@@ -44417,7 +44553,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1yT7nCSd8Zmq55Gmx9T_K3VQ-xxNZ3E0T/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/b0f6YBKSm4CUuU52Awct79SYUjo.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=15S9PGsZT6bVUpvZB_aV5jIHkyMJYPEtv&sz=w500",
     "notes": "Incomplete Series · 25 episodes",
     "description": "Incomplete Series on Disney channel.",
     "seriesStatus": "Incomplete Series",
@@ -44604,7 +44740,8 @@ const RAW_TV_SHOWS = [
           "name": "The Wonderful Autumn of Mickey Mouse 6CH-MNKYDDL"
         }
       ]
-    }
+    },
+    "posterFileId": "15S9PGsZT6bVUpvZB_aV5jIHkyMJYPEtv"
   },
   {
     "id": "the-x-flies-s1-s9-films-extras-wip-1993-2018",
@@ -44617,7 +44754,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/14Ho9gLHIstwv5jz47vxqHqT9vtq9T2jo/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/rcBx0p8h51LHceyhquYMxbspJQu.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1dEKqHPCI1FuYbkWifyoCu5HqYd3MtAcv&sz=w500",
     "notes": "Incomplete Series · 137 episodes",
     "description": "Incomplete Series on Hulu.",
     "seriesStatus": "Incomplete Series",
@@ -45461,7 +45598,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1GSzsw9MIEyBPFl7inTNam4ve5gskJ5V-"
         }
       ]
-    }
+    },
+    "posterFileId": "1dEKqHPCI1FuYbkWifyoCu5HqYd3MtAcv"
   },
   {
     "id": "the-twilight-zone-1959-1963-complete-s01-s05-720p-bluray-x265-hevc-2ch-mrn",
@@ -45474,7 +45612,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1oaR7KXCuQ9eTQe3ZakU3vTBTrXcUytli/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/7uY4pCOxbEdv4M8jTE4uMPVoSIW.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1lHpauOFQOaFBu49JHmV0E9Ak8x4CGv-k&sz=w500",
     "notes": "Complete Series · 156 episodes",
     "description": "Complete Series on CBS.",
     "seriesStatus": "Complete Series",
@@ -46582,7 +46720,8 @@ const RAW_TV_SHOWS = [
           "name": "2CH-MRN"
         }
       ]
-    }
+    },
+    "posterFileId": "1lHpauOFQOaFBu49JHmV0E9Ak8x4CGv-k"
   },
   {
     "id": "this-is-the-zodiac-speaking",
@@ -46595,7 +46734,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1tEC_kGBEaZT1IMrAM3afUfQj31z6TMh6/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/crvYcZTN7TTEa85nClY3JqL2F0O.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=16n41zHYtm56_Od1X6XsWDiRddg-aVpEy&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -46621,7 +46760,8 @@ const RAW_TV_SHOWS = [
           "fileId": "16Q258Sg7qok_z0zJ67TT4U7rkVhhWTIS"
         }
       ]
-    }
+    },
+    "posterFileId": "16n41zHYtm56_Od1X6XsWDiRddg-aVpEy"
   },
   {
     "id": "thomas-friends-series-cassic-era",
@@ -46634,7 +46774,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1t6Yue0OQxsE2wq7JnGDNscXS8ZDR9Bl1/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/wrFb5dE2yxUjz3a5V7PEXPPzsFU.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1_xxaNLnlC_4MeSWAYtO4IgqPkzvrdJOQ&sz=w500",
     "notes": "Incomplete Series · 135 episodes",
     "description": "Incomplete Series on HiT Entertainment.",
     "seriesStatus": "Incomplete Series",
@@ -47514,7 +47654,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1rn7dnXNH6jkMrjOE4pRyWbDI_IG01m7T"
         }
       ]
-    }
+    },
+    "posterFileId": "1_xxaNLnlC_4MeSWAYtO4IgqPkzvrdJOQ"
   },
   {
     "id": "tom-and-jerry-series",
@@ -47527,7 +47668,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1NojNStCZkCEsR8JhxnzyTqi8GEf-jXyh/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/41EWXLXTZO4MLb2BL28mWZuydyq.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1-Ep5U05myF2E_LC1jH6wHjp0nSw2AXSx&sz=w500",
     "notes": "Incomplete Series · 3 episodes",
     "description": "Incomplete Series on Boomerang.",
     "seriesStatus": "Incomplete Series",
@@ -47557,7 +47698,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1cShmBweyxywBob5lyEps-Us4KNpI4cZO"
         }
       ]
-    }
+    },
+    "posterFileId": "1-Ep5U05myF2E_LC1jH6wHjp0nSw2AXSx"
   },
   {
     "id": "trailer-park-boys-the-animated-series",
@@ -47570,7 +47712,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1QsuoT9BzROwlKVfVPKXiqQEosYJyaZdJ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/emro60z8wYdPwuUOiCawbbqfAs0.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1x_97euUIxAc5F2q5SoEL_2vN-LkltHBz&sz=w500",
     "notes": "Incomplete Series · 20 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -47720,7 +47862,8 @@ const RAW_TV_SHOWS = [
           "name": "The Animated Series - Well Boys, I Guess I Gotta Get Dead"
         }
       ]
-    }
+    },
+    "posterFileId": "1x_97euUIxAc5F2q5SoEL_2vN-LkltHBz"
   },
   {
     "id": "tremors-tv-show",
@@ -47733,7 +47876,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1MXnVTdmhOsazi48oJ4ESQ32CBzzgHyzX/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/uJXjZ3OgU8v0HKUPbHk1DZUW3m9.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1TRJE2VXTHavO3nPvQFQPswX53eGaiazQ&sz=w500",
     "notes": "Incomplete Series · 4 episodes",
     "description": "Incomplete Series on Stampede Entertainment.",
     "seriesStatus": "Incomplete Series",
@@ -47765,7 +47908,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1a1nmAX0X57I917Zz6TtQDdyr4qFPDdFs"
         }
       ]
-    }
+    },
+    "posterFileId": "1TRJE2VXTHavO3nPvQFQPswX53eGaiazQ"
   },
   {
     "id": "tulsa-king",
@@ -47778,7 +47922,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1oSAKSlLf6iYxjCt4SbweGAl7-vMlN6Ly/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Fo2sxAYMo0bXwQDQCY5vLcPb70Z0yMTV&sz=w500",
     "notes": "Incomplete Series · 19 episodes",
     "description": "Incomplete Series on Paramount Pictures.",
     "seriesStatus": "Incomplete Series",
@@ -47921,7 +48065,8 @@ const RAW_TV_SHOWS = [
           "name": "GalaxyTV"
         }
       ]
-    }
+    },
+    "posterFileId": "1Fo2sxAYMo0bXwQDQCY5vLcPb70Z0yMTV"
   },
   {
     "id": "wandavision-s01",
@@ -47934,7 +48079,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1CBUZDo6N9dfYC5kDY05Ka09pedJfZZ9V/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/glKDfE6btIRcVB5zrjspRIs4r52.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1m0d_XbdLzPMaK4iaHUogcnh15_WUpuCO&sz=w500",
     "notes": "Incomplete Series · 9 episodes",
     "description": "Incomplete Series on Disney+.",
     "seriesStatus": "Incomplete Series",
@@ -48005,7 +48150,8 @@ const RAW_TV_SHOWS = [
           "name": "GalaxyTV"
         }
       ]
-    }
+    },
+    "posterFileId": "1m0d_XbdLzPMaK4iaHUogcnh15_WUpuCO"
   },
   {
     "id": "weak-hero-netflix-ripped-2022",
@@ -48018,7 +48164,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1n8KNgUkTKsqUalmMjUehKw2O1vW9CW4Q/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/hS9VVF5ffTVWNoC9B48QNsZFGy9.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1H9N32YgJ1wr_7vTY-4odLzjB1Wedk-uo&sz=w500",
     "notes": "Incomplete Series · 8 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -48082,7 +48228,8 @@ const RAW_TV_SHOWS = [
           "name": "Episode 8"
         }
       ]
-    }
+    },
+    "posterFileId": "1H9N32YgJ1wr_7vTY-4odLzjB1Wedk-uo"
   },
   {
     "id": "what-s-new-scooby-doo-2002",
@@ -48095,7 +48242,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1WxM5vVEm7VPf3v6Jceb8EZ-68QqTjAdq/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/qP3DZrKLSPe5WR2N066BIfB2dIq.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=16IUb7aKCLxj5b-ItvDFIJUhfHFF3eNjJ&sz=w500",
     "notes": "Incomplete Series · 28 episodes",
     "description": "Incomplete Series on Boomerang.",
     "seriesStatus": "Incomplete Series",
@@ -48296,7 +48443,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1HDpqyf1yJDWXA3Jb252vCF1vNo90RoKj"
         }
       ]
-    }
+    },
+    "posterFileId": "16IUb7aKCLxj5b-ItvDFIJUhfHFF3eNjJ"
   },
   {
     "id": "xoxo-kitty-wip",
@@ -48309,7 +48457,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/18ykp5yKH5CiyG1gbAtL31ABBeEVaKjUo/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/hxvTdKAwv27PUfpXOQp6AwWr6V.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1d7xjKvWq8G0jrHJz_k_3cyd3NIg9pxhc&sz=w500",
     "notes": "Incomplete Series · 2 episodes",
     "description": "Incomplete Series on Netflix.",
     "seriesStatus": "Incomplete Series",
@@ -48331,7 +48479,8 @@ const RAW_TV_SHOWS = [
           "name": "TIL"
         }
       ]
-    }
+    },
+    "posterFileId": "1d7xjKvWq8G0jrHJz_k_3cyd3NIg9pxhc"
   },
   {
     "id": "young-sheldon-incomplete-seasons",
@@ -48344,7 +48493,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1nfNw-JrLQqwI3VTpjO4Xo2X2hjzTAq-2/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/42dEkEZRVy1x36JH2LP12k6c9A.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1BJyJWmnlVRRIyMOt64OPcoIZ9nXwEvou&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Warner Bros. Television.",
     "seriesStatus": "Incomplete Series",
@@ -48382,7 +48531,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1YO85t4PKEJ9PRsIRxfKFbq_BoyyGmfIh"
         }
       ]
-    }
+    },
+    "posterFileId": "1BJyJWmnlVRRIyMOt64OPcoIZ9nXwEvou"
   },
   {
     "id": "your-friendly-neighborhood-spider-man-series",
@@ -48395,7 +48545,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1hfOL9HMIUWYuW0f-4osealaujeannGNh/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/kjcsNeqF52YUQ2rUBGLMHwLkxvR.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1zuOl6Jre9FvPQauVdPu9x4DOiZsTWOEz&sz=w500",
     "notes": "Incomplete Series · 10 episodes",
     "description": "Incomplete Series on Sony Pictures Television.",
     "seriesStatus": "Incomplete Series",
@@ -48472,7 +48622,8 @@ const RAW_TV_SHOWS = [
           "fileId": "1X6xF55Y7T7Ukzmp_8ObvryuTw9b0Mmc5"
         }
       ]
-    }
+    },
+    "posterFileId": "1zuOl6Jre9FvPQauVdPu9x4DOiZsTWOEz"
   },
   {
     "id": "zootopia",
@@ -48485,7 +48636,7 @@ const RAW_TV_SHOWS = [
     "quality": "",
     "status": "unwatched",
     "driveUrl": "https://drive.google.com/file/d/1UK7-4qr2c-Nkn1W_Gji2o4N1aonjnroZ/view?usp=drivesdk",
-    "poster": "https://image.tmdb.org/t/p/w500/f8ioP9ivtwnmGoF95L8xKR4e05N.jpg",
+    "poster": "https://drive.google.com/thumbnail?id=1Gscie_cDAIrK_O3dwXhQVf9e0zkSttID&sz=w500",
     "notes": "Incomplete Series · 6 episodes",
     "description": "Incomplete Series on Walt Disney Television.",
     "seriesStatus": "Incomplete Series",
@@ -48535,6 +48686,7 @@ const RAW_TV_SHOWS = [
           "name": "Dinner Rush"
         }
       ]
-    }
+    },
+    "posterFileId": "1Gscie_cDAIrK_O3dwXhQVf9e0zkSttID"
   }
 ];
