@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
-<link rel="stylesheet" href="styles.css?v=12" />
+<link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body class="home-mode cv-booting">
   <!-- iOS Frosted Navigation Bar with Dynamic Island Status Capsule -->
@@ -240,6 +240,14 @@
         <iframe id="playerIframe" src="" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
 
+      <div class="player-quota-help" id="playerQuotaHelp">
+        <span class="player-quota-text">If Drive says “playback limits reached”, open the file directly or try the other player.</span>
+        <div class="player-quota-actions">
+          <button type="button" class="btn btn-ios-blue" onclick="openActiveInDrive()">Open in Drive</button>
+          <button type="button" class="btn" onclick="retryPlayerWithAlternateEmbed()">Try other player</button>
+        </div>
+      </div>
+
       <div class="player-close-zone" id="playerCloseZone" aria-hidden="false">
         <button class="player-close-btn" type="button" onclick="closePlayer()" aria-label="Close video player" title="Close (Esc)">×</button>
       </div>
@@ -387,8 +395,8 @@
   </div>
 
   <script src="data.js?v=3"></script>
-  <script src="tv-shows-data.js?v=2"></script>
-  <script src="app.js?v=14"></script>
+  <script src="tv-shows-data.js?v=4"></script>
+  <script src="app.js?v=16"></script>
   <script src="features.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator) {
