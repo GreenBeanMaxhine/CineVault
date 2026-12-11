@@ -1,5 +1,5 @@
-const CACHE_NAME = "cinevault-shell-v1";
-const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./features.js", "./manifest.webmanifest"];
+const CACHE_NAME = "cinevault-shell-v2";
+const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./features.js", "./manifest.webmanifest", "./tv-shows.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(req).then((cached) => {
       const network = fetch(req)
         .then((res) => {
-          if (res && res.ok && url.pathname.match(/\.(html|css|js|webmanifest)$/)) {
+          if (res && res.ok && url.pathname.match(/\.(html|css|js|webmanifest|json)$/)) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
           }
