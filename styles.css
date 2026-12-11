@@ -3780,3 +3780,96 @@ button,
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ===== Poster centering fixes ===== */
+.poster-wrap img,
+.nf-card .poster-wrap img,
+.cv-card .poster-wrap img,
+.modal-poster,
+.clean-detail-art .modal-poster,
+.player-mini-poster,
+.ios-list-thumb {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* Prefer top-center for tall portrait art so faces aren't clipped as often */
+.nf-card .poster-wrap img,
+.cv-card .poster-wrap img {
+  object-position: center 15% !important;
+}
+
+/* ===== Episode picker: code + real title ===== */
+.ep-item {
+  align-items: flex-start;
+}
+.ep-code {
+  margin-top: 1px;
+}
+.ep-name {
+  white-space: normal;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Drive quota / playback-limit helper ===== */
+.player-quota-help {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px 12px;
+  background: rgba(0, 0, 0, 0.72);
+  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.player-quota-text {
+  flex: 1;
+  min-width: 180px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+.player-quota-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .player-quota-help {
+    padding: 10px 12px;
+  }
+}
+
+/* Episode picker: season/episode code only */
+.episode-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 6px;
+  padding: 8px 10px 12px;
+}
+.ep-item.ep-item-codeonly {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  min-height: 40px;
+}
+.ep-item.ep-item-codeonly .ep-code {
+  min-width: 0;
+  background: transparent;
+  color: var(--text-primary, #fff);
+  font-size: 0.82rem;
+  padding: 0;
+}
+.ep-item.ep-item-codeonly:hover {
+  background: var(--ios-blue, #fd0315);
+}
+.ep-item.ep-item-codeonly:hover .ep-code {
+  color: #fff;
+}
