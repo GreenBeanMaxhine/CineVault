@@ -20,7 +20,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.1";
+    const APP_BUILD_VERSION = "2026.12.11.3";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -227,7 +227,7 @@ function dehydrateMovie(m){
     }
 
     // Movies from data.js + any admin-added custom items.
-    // TV series from tv-shows.json are merged in asynchronously by loadTvShowsCatalog().
+    // TV series from tv-shows-data.js (RAW_TV_SHOWS) are merged below before first render.
     let library = [...RAW_MOVIES, ...customItems]
       .filter((item) => !deletedSet.has(item.id))
       .map(applyUserOverlays);
@@ -2714,7 +2714,7 @@ async function refreshAllPosters() {
       }
 
       // 7. TV Shows
-      const showItems = library.filter((m) => m.type === "show").sort(byArtworkThenYear);
+      const showItems = visible.filter((m) => m.type === "show").sort(byArtworkThenYear);
       if (showItems.length) {
         lanes.push({
           id: "lane-shows",
@@ -3476,7 +3476,7 @@ async function refreshAllPosters() {
     } catch (e) {}
 
 
-    // --- TV shows from tv-shows.json (episode-aware source → flat library cards) ---
+    // --- TV shows (from tv-shows-data.js → RAW_TV_SHOWS) ---
     function firstEpisodeDriveLink(series) {
       const seasons = series && series.seasons ? series.seasons : {};
       const keys = Object.keys(seasons).sort((a, b) => {
@@ -3487,7 +3487,7 @@ async function refreshAllPosters() {
       for (const key of keys) {
         const episodes = seasons[key] || [];
         for (const ep of episodes) {
-          if (ep && ep.driveLink) return ep.driveLink;
+          if (ep && ep.driveLink) return String(ep.driveLink);
         }
       }
       return "";
@@ -3541,49 +3541,41 @@ async function refreshAllPosters() {
         network: network,
         seriesStatus: seriesStatus,
         totalEpisodes: episodeCount,
-        // Keep full season/episode map for a future episode picker UI.
         seasons: series.seasons || {}
       };
     }
 
-    async function loadTvShowsCatalog() {
-      try {
-        updateLibraryStatusCapsule("Loading TV shows...");
-        const res = await fetch(new URL("tv-shows.json", document.baseURI), { cache: "no-cache" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rawList = await res.json();
-        if (!Array.isArray(rawList) || !rawList.length) {
-          updateLibraryStatusCapsule();
-          return;
-        }
-
-        const existingIds = new Set(library.map((m) => m.id));
-        let added = 0;
-        for (const series of rawList) {
-          const item = normalizeTvShow(series);
-          if (!item.driveUrl) continue; // nothing playable yet
-          if (existingIds.has(item.id) || deletedSet.has(item.id)) continue;
-          existingIds.add(item.id);
-          library.push(applyUserOverlays(item));
-          added++;
-        }
-
-        if (added > 0) {
-          // Refresh UI now that shows are present
-          if (typeof renderGenres === "function") renderGenres();
-          if (typeof renderSpotlight === "function") renderSpotlight();
-          if (typeof renderCatalog === "function") renderCatalog();
-          if (typeof hydrateAllPosters === "function") hydrateAllPosters(false);
-          showToast(`Loaded ${added} TV series`);
-        }
-        updateLibraryStatusCapsule();
-      } catch (err) {
-        console.warn("tv-shows.json load failed:", err);
-        updateLibraryStatusCapsule();
-        // Non-fatal: movies still work if the JSON is missing.
+    function mergeTvShowsIntoLibrary() {
+      const source = (typeof RAW_TV_SHOWS !== "undefined" && Array.isArray(RAW_TV_SHOWS)) ? RAW_TV_SHOWS : [];
+      if (!source.length) {
+        console.warn("RAW_TV_SHOWS is missing or empty — include tv-shows-data.js before app.js");
+        return 0;
       }
+      const existingIds = new Set(library.map((m) => m.id));
+      let added = 0;
+      for (const series of source) {
+        const item = normalizeTvShow(series);
+        if (!item.driveUrl) continue;
+        if (existingIds.has(item.id) || deletedSet.has(item.id)) continue;
+        existingIds.add(item.id);
+        library.push(applyUserOverlays(item));
+        added++;
+      }
+      return added;
     }
 
+    // Run once after helpers exist and library is initialized
+    (function mergeShowsNow() {
+      try {
+        const n = mergeTvShowsIntoLibrary();
+        if (n > 0) console.info("CineVault: merged " + n + " TV series from RAW_TV_SHOWS");
+        else if (typeof RAW_TV_SHOWS === "undefined") console.warn("CineVault: tv-shows-data.js did not load");
+      } catch (e) {
+        console.warn("TV show merge failed:", e);
+      }
+    })();
+
+    // Merge TV series immediately so the first render includes them
     // Initialize CineVault iOS Edition
     setTimeout(() => document.body.classList.remove("cv-booting"), 1800);
     updateFlaggedUI();
@@ -3593,5 +3585,4 @@ async function refreshAllPosters() {
     startFeaturedAutoShuffle();
     hydrateAllPosters(false);
     hydrateMissingDescriptions();
-    loadTvShowsCatalog();
   
