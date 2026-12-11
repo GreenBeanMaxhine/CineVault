@@ -20,7 +20,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.07.1";
+    const APP_BUILD_VERSION = "2026.12.11.1";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -135,6 +135,11 @@ function dehydrateMovie(m){
     function isCompleteTitle(m) {
       if (!m) return false;
       const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
+      // Shows only need a title + playable Drive link to be visible.
+      // Posters/descriptions are filled in asynchronously by the existing hydrators.
+      if (m.type === "show") {
+        return has(m.title) && has(m.driveUrl);
+      }
       return (
         has(m.title) &&
         has(m.year) &&
@@ -167,11 +172,11 @@ function dehydrateMovie(m){
         return;
       }
       if (isAdmin && incomplete > 0) {
-        statusText.textContent = `${complete} Movies ready · ${incomplete} incomplete`;
+        statusText.textContent = `${complete} titles ready · ${incomplete} incomplete`;
         statusDot?.classList.add("error");
         statusDot?.classList.remove("done");
       } else {
-        statusText.textContent = `${complete} Movie${complete === 1 ? "" : "s"} ready`;
+        statusText.textContent = `${complete} title${complete === 1 ? "" : "s"} ready`;
         statusDot?.classList.remove("error");
         statusDot?.classList.add("done");
       }
@@ -199,12 +204,6 @@ function dehydrateMovie(m){
       posterCache = { ...legacyPosters, ...currentPosters };
       userState = JSON.parse(localStorage.getItem(STATE_CACHE_KEY) || "{}");
       customItems = JSON.parse(localStorage.getItem(CUSTOM_ITEMS_KEY) || "[]");
-      // Clear the existing TV-show catalog while keeping the Shows tab and add-show workflow.
-      const movieOnlyCustomItems = customItems.filter((item) => item.type !== "show");
-      if (movieOnlyCustomItems.length !== customItems.length) {
-        customItems = movieOnlyCustomItems;
-        localStorage.setItem(CUSTOM_ITEMS_KEY, JSON.stringify(customItems));
-      }
       deletedIds = JSON.parse(localStorage.getItem(DELETED_IDS_KEY) || "[]");
       linkHealth = JSON.parse(localStorage.getItem(LINK_HEALTH_KEY) || "{}");
       tmdbApiKey = localStorage.getItem(TMDB_API_KEY_STORAGE) || TMDB_API_KEY_DEFAULT;
@@ -216,18 +215,22 @@ function dehydrateMovie(m){
 
     const deletedSet = new Set(deletedIds);
 
-    let library = [...RAW_MOVIES.filter((item) => item.type !== "show"), ...customItems]
+    function applyUserOverlays(item) {
+      const saved = userState[item.id] || {};
+      return {
+        ...item,
+        driveUrl: saved.customDriveUrl || item.driveUrl,
+        status: saved.status || item.status || "unwatched",
+        poster: saved.customPoster || posterCache[item.id] || item.poster || "",
+        description: saved.customDescription !== undefined ? saved.customDescription : (item.description || "")
+      };
+    }
+
+    // Movies from data.js + any admin-added custom items.
+    // TV series from tv-shows.json are merged in asynchronously by loadTvShowsCatalog().
+    let library = [...RAW_MOVIES, ...customItems]
       .filter((item) => !deletedSet.has(item.id))
-      .map((item) => {
-        const saved = userState[item.id] || {};
-        return {
-          ...item,
-          driveUrl: saved.customDriveUrl || item.driveUrl,
-          status: saved.status || item.status || "unwatched",
-          poster: saved.customPoster || posterCache[item.id] || item.poster || "",
-          description: saved.customDescription !== undefined ? saved.customDescription : (item.description || "")
-        };
-      });
+      .map(applyUserOverlays);
 
     let selectedGenre = "All";
     let viewMode = "rows"; // "rows" | "grid" | "list"
@@ -3472,6 +3475,115 @@ async function refreshAllPosters() {
       }
     } catch (e) {}
 
+
+    // --- TV shows from tv-shows.json (episode-aware source → flat library cards) ---
+    function firstEpisodeDriveLink(series) {
+      const seasons = series && series.seasons ? series.seasons : {};
+      const keys = Object.keys(seasons).sort((a, b) => {
+        const na = /^\d+$/.test(a) ? parseInt(a, 10) : 9999;
+        const nb = /^\d+$/.test(b) ? parseInt(b, 10) : 9999;
+        return na - nb || String(a).localeCompare(String(b));
+      });
+      for (const key of keys) {
+        const episodes = seasons[key] || [];
+        for (const ep of episodes) {
+          if (ep && ep.driveLink) return ep.driveLink;
+        }
+      }
+      return "";
+    }
+
+    function extractYearFromTitle(title) {
+      const m = String(title || "").match(/\b(19|20)\d{2}\b/);
+      return m ? parseInt(m[0], 10) : null;
+    }
+
+    function countSeriesEpisodes(series) {
+      if (typeof series.totalEpisodes === "number" && series.totalEpisodes > 0) {
+        return series.totalEpisodes;
+      }
+      const seasons = series.seasons || {};
+      let n = 0;
+      Object.keys(seasons).forEach((k) => {
+        n += Array.isArray(seasons[k]) ? seasons[k].length : 0;
+      });
+      return n;
+    }
+
+    function normalizeTvShow(series) {
+      const driveUrl = firstEpisodeDriveLink(series);
+      const episodeCount = countSeriesEpisodes(series);
+      const seasonCount = Object.keys(series.seasons || {}).length;
+      const seriesStatus = series.status || "";
+      const network = series.network || "";
+      const year = extractYearFromTitle(series.title);
+      const notesParts = [];
+      if (seriesStatus) notesParts.push(seriesStatus);
+      if (episodeCount) notesParts.push(episodeCount + " episode" + (episodeCount === 1 ? "" : "s"));
+      if (seasonCount) notesParts.push(seasonCount + " season" + (seasonCount === 1 ? "" : "s"));
+      if (network) notesParts.push(network);
+
+      return {
+        id: series.id || ("show-" + String(series.title || "unknown").toLowerCase().replace(/[^a-z0-9]+/g, "-")),
+        title: series.title || "Untitled Series",
+        type: "show",
+        year: year,
+        genre: network || "TV",
+        rating: "",
+        quality: "",
+        status: "unwatched",
+        driveUrl: driveUrl,
+        poster: "",
+        notes: notesParts.join(" · "),
+        description: network
+          ? (seriesStatus ? seriesStatus + " on " + network + "." : "TV series on " + network + ".")
+          : (seriesStatus || "TV series in your vault."),
+        network: network,
+        seriesStatus: seriesStatus,
+        totalEpisodes: episodeCount,
+        // Keep full season/episode map for a future episode picker UI.
+        seasons: series.seasons || {}
+      };
+    }
+
+    async function loadTvShowsCatalog() {
+      try {
+        updateLibraryStatusCapsule("Loading TV shows...");
+        const res = await fetch(new URL("tv-shows.json", document.baseURI), { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rawList = await res.json();
+        if (!Array.isArray(rawList) || !rawList.length) {
+          updateLibraryStatusCapsule();
+          return;
+        }
+
+        const existingIds = new Set(library.map((m) => m.id));
+        let added = 0;
+        for (const series of rawList) {
+          const item = normalizeTvShow(series);
+          if (!item.driveUrl) continue; // nothing playable yet
+          if (existingIds.has(item.id) || deletedSet.has(item.id)) continue;
+          existingIds.add(item.id);
+          library.push(applyUserOverlays(item));
+          added++;
+        }
+
+        if (added > 0) {
+          // Refresh UI now that shows are present
+          if (typeof renderGenres === "function") renderGenres();
+          if (typeof renderSpotlight === "function") renderSpotlight();
+          if (typeof renderCatalog === "function") renderCatalog();
+          if (typeof hydrateAllPosters === "function") hydrateAllPosters(false);
+          showToast(`Loaded ${added} TV series`);
+        }
+        updateLibraryStatusCapsule();
+      } catch (err) {
+        console.warn("tv-shows.json load failed:", err);
+        updateLibraryStatusCapsule();
+        // Non-fatal: movies still work if the JSON is missing.
+      }
+    }
+
     // Initialize CineVault iOS Edition
     setTimeout(() => document.body.classList.remove("cv-booting"), 1800);
     updateFlaggedUI();
@@ -3481,4 +3593,5 @@ async function refreshAllPosters() {
     startFeaturedAutoShuffle();
     hydrateAllPosters(false);
     hydrateMissingDescriptions();
+    loadTvShowsCatalog();
   
