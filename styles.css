@@ -3873,3 +3873,15 @@ button,
 .ep-item.ep-item-codeonly:hover .ep-code {
   color: #fff;
 }
+
+/* Broken episode marker in picker */
+.ep-item.ep-dead {
+  opacity: 0.55;
+  border: 0.5px solid rgba(255, 69, 58, 0.45);
+}
+.ep-item.ep-dead .ep-code {
+  color: #ff6b6b;
+}
+.ep-item.ep-dead:hover {
+  background: rgba(255, 69, 58, 0.2);
+}
