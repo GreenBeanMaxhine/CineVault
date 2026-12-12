@@ -21,7 +21,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.10";
+    const APP_BUILD_VERSION = "2026.12.11.11";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -188,6 +188,9 @@ function dehydrateMovie(m){
       if (localStorage.getItem(APP_VERSION_KEY) !== APP_BUILD_VERSION) {
         localStorage.removeItem("cinevault_descriptions_v1");
         localStorage.removeItem("cinevault_tmdb_top10_ratings_v1");
+        // Drop cached posters so show art reloads from tv-shows-data.js / posterFileId
+        localStorage.removeItem(POSTER_CACHE_KEY);
+        localStorage.removeItem(LEGACY_POSTER_CACHE_KEY);
         localStorage.setItem(APP_VERSION_KEY, APP_BUILD_VERSION);
       }
     } catch (e) {}
@@ -227,36 +230,13 @@ function dehydrateMovie(m){
       return m ? decodeURIComponent(m[1]) : "";
     }
 
-    function collectShowEpisodeFileIds(item) {
-      const ids = new Set();
-      const seasons = (item && item.seasons) || {};
-      Object.keys(seasons).forEach((sk) => {
-        (seasons[sk] || []).forEach((ep) => {
-          let fid = ep.fileId || "";
-          if (!fid && ep.driveLink) {
-            const m = String(ep.driveLink).match(/\/d\/([^/?#]+)/);
-            if (m) fid = m[1];
-          }
-          if (fid) ids.add(fid);
-        });
-      });
-      return ids;
+    function driveThumbnailUrl(fileId) {
+      if (!fileId) return "";
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w500`;
     }
 
-    function drivePosterFromShow(item) {
-      if (!item) return "";
-      // 1) Dedicated poster image uploaded to Drive (best quality, survives episode cleanup)
-      if (item.posterFileId) {
-        return `https://drive.google.com/thumbnail?id=${item.posterFileId}&sz=w500`;
-      }
-      // 2) Existing poster URL if it still points at a living episode file or a stable poster id
-      const existingId = extractDriveFileIdFromUrl(item.poster);
-      const liveIds = collectShowEpisodeFileIds(item);
-      if (existingId && (liveIds.has(existingId) || existingId === item.posterFileId)) {
-        return `https://drive.google.com/thumbnail?id=${existingId}&sz=w500`;
-      }
-      // 3) Fall back to the first remaining episode thumbnail
-      const seasons = item.seasons || {};
+    function firstEpisodeFileId(item) {
+      const seasons = (item && item.seasons) || {};
       const keys = Object.keys(seasons).sort((a, b) => {
         const na = /^\d+$/.test(a) ? parseInt(a, 10) : 9999;
         const nb = /^\d+$/.test(b) ? parseInt(b, 10) : 9999;
@@ -269,37 +249,45 @@ function dehydrateMovie(m){
             const m = String(ep.driveLink).match(/\/d\/([^/?#]+)/);
             if (m) fid = m[1];
           }
-          if (fid) return `https://drive.google.com/thumbnail?id=${fid}&sz=w500`;
+          if (fid) return fid;
         }
       }
       try {
         const info = extractDriveInfo(item.driveUrl || "");
-        if (info.kind === "file" && info.id) {
-          return `https://drive.google.com/thumbnail?id=${info.id}&sz=w500`;
-        }
+        if (info.kind === "file" && info.id) return info.id;
       } catch (e) {}
       return "";
     }
 
+    function drivePosterFromShow(item) {
+      if (!item) return "";
+      // Dedicated poster image (from your posters Drive folder)
+      if (item.posterFileId) return driveThumbnailUrl(item.posterFileId);
+      // Keep whatever poster is already on the record if it's a Drive image
+      const existingId = extractDriveFileIdFromUrl(item.poster);
+      if (existingId && !isTmdbPosterUrl(item.poster)) return driveThumbnailUrl(existingId);
+      // Last resort: frame from first remaining episode
+      return driveThumbnailUrl(firstEpisodeFileId(item));
+    }
+
     function applyUserOverlays(item) {
       const saved = userState[item.id] || {};
-      let poster = saved.customPoster || posterCache[item.id] || item.poster || "";
-      // School networks often block TMDB — shows use Google Drive images only.
+      let poster = saved.customPoster || item.poster || posterCache[item.id] || "";
       if (item.type === "show") {
-        const resolved = drivePosterFromShow({ ...item, poster });
-        // Prefer dedicated posterFileId or a poster that still matches a live episode.
+        // Never force-replace a good Drive poster. Only fill gaps / strip TMDB.
         if (item.posterFileId) {
-          poster = `https://drive.google.com/thumbnail?id=${item.posterFileId}&sz=w500`;
-        } else if (resolved) {
-          poster = resolved;
+          poster = driveThumbnailUrl(item.posterFileId);
+        } else if (!poster || isTmdbPosterUrl(poster)) {
+          poster = drivePosterFromShow(item) || "";
         } else if (isTmdbPosterUrl(poster)) {
           poster = "";
         }
-        // Drop cached posters that pointed at deleted episode files
+        // If this poster file was explicitly removed as a broken episode, rebind.
         const posterId = extractDriveFileIdFromUrl(poster);
-        const liveIds = collectShowEpisodeFileIds(item);
-        if (posterId && liveIds.size && !liveIds.has(posterId) && posterId !== item.posterFileId) {
-          poster = drivePosterFromShow({ ...item, poster: "" }) || "";
+        if (posterId && isEpisodeRemoved(item.id, { fileId: posterId })) {
+          poster = item.posterFileId
+            ? driveThumbnailUrl(item.posterFileId)
+            : driveThumbnailUrl(firstEpisodeFileId(item));
         }
       }
       return {
@@ -477,18 +465,15 @@ function dehydrateMovie(m){
         if (firstLink) break;
       }
       if (firstLink) item.driveUrl = firstLink;
-      // Poster may still point at a deleted episode file — rebind it.
+      // Only change poster if it pointed at an episode we just removed.
+      const posterId = extractDriveFileIdFromUrl(item.poster);
       if (item.posterFileId) {
-        item.poster = `https://drive.google.com/thumbnail?id=${item.posterFileId}&sz=w500`;
-      } else {
-        const posterId = extractDriveFileIdFromUrl(item.poster);
-        const liveIds = collectShowEpisodeFileIds(item);
-        if (!posterId || !liveIds.has(posterId)) {
-          item.poster = drivePosterFromShow({ ...item, poster: "" }) || "";
-        }
+        item.poster = driveThumbnailUrl(item.posterFileId);
+      } else if (posterId && isEpisodeRemoved(item.id, { fileId: posterId })) {
+        item.poster = driveThumbnailUrl(firstEpisodeFileId(item)) || "";
       }
-      if (item.poster && posterCache) {
-        posterCache[item.id] = item.poster;
+      if (item.poster) {
+        try { posterCache[item.id] = item.poster; } catch (e) {}
       }
       return item;
     }
@@ -3617,13 +3602,11 @@ async function refreshAllPosters() {
             if (eps.length) seasons[sk] = eps;
           });
           const totalEpisodes = Object.keys(seasons).reduce((n, k) => n + seasons[k].length, 0);
-          const posterFileId = m.posterFileId || extractDriveFileIdFromUrl(m.poster) || "";
-          // Prefer dedicated poster file id; never export a poster tied only to a removed episode
-          let poster = "";
+          let poster = m.poster || "";
           if (m.posterFileId) {
-            poster = `https://drive.google.com/thumbnail?id=${m.posterFileId}&sz=w500`;
-          } else {
-            poster = drivePosterFromShow(m) || m.poster || "";
+            poster = driveThumbnailUrl(m.posterFileId);
+          } else if (!poster || isTmdbPosterUrl(poster)) {
+            poster = drivePosterFromShow(m) || "";
           }
           return {
             id: m.id,
