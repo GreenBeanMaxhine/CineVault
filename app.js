@@ -1388,8 +1388,6 @@ function dehydrateMovie(m){
         fallback.target = "_blank";
         fallback.rel = "noopener noreferrer";
       }
-      const quota = document.getElementById("playerQuotaHelp");
-      if (quota) quota.style.display = "flex";
     }
 
     function togglePlayerEditBar() {
@@ -1435,8 +1433,6 @@ function dehydrateMovie(m){
       document.getElementById("playerBackdrop").classList.remove("open");
       document.getElementById("playerEditBar").classList.remove("open");
       document.getElementById("playerIframe").src = "";
-      const quota = document.getElementById("playerQuotaHelp");
-      if (quota) quota.style.display = "none";
       activePlayerItemId = null;
       if (viewMode === "rows") renderCatalog();
     }
