@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
-<link rel="stylesheet" href="styles.css?v=15" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body class="home-mode cv-booting">
   <!-- iOS Frosted Navigation Bar with Dynamic Island Status Capsule -->
@@ -395,14 +395,40 @@
     <button class="btn btn-ios-blue" id="toastUndoBtn" style="padding:4px 11px; font-size:0.76rem; display:none;" onclick="undoLastDelete()">Undo</button>
   </div>
 
-  <script src="data.js?v=3"></script>
-  <script src="tv-shows-data.js?v=7"></script>
-  <script src="app.js?v=22"></script>
-  <script src="features.js?v=3"></script>
+  <script src="data.js"></script>
+  <script src="tv-shows-data.js"></script>
+  <script src="app.js"></script>
+  <script src="features.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+          .then(function (reg) {
+            // Look for a new SW on each visit so deploys apply without hard refresh
+            try { reg.update(); } catch (e) {}
+            // If a new worker is waiting, activate it
+            if (reg.waiting) {
+              reg.waiting.postMessage({ type: "SKIP_WAITING" });
+            }
+            reg.addEventListener("updatefound", function () {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener("statechange", function () {
+                if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                  // New version ready — reload once to pick up fresh files
+                  window.location.reload();
+                }
+              });
+            });
+          })
+          .catch(function () {});
+        // Reload when the new SW takes control
+        var refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
       });
     }
   </script>
