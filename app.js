@@ -21,7 +21,7 @@ function dehydrateMovie(m){
     const TMDB_API_KEY_STORAGE = "cinevault_tmdb_api_key_v1";
     // Preconfigured by the owner. This browser-side key is visible in the HTML source.
     const TMDB_API_KEY_DEFAULT = "67232d7d06412062c7f4c2c051dab43d";
-    const APP_BUILD_VERSION = "2026.12.11.11";
+    const APP_BUILD_VERSION = "2026.12.11.12";
     const APP_VERSION_KEY = "cinevault_app_version";
 
     // --- Admin gate (client-side; change this password) ---
@@ -226,13 +226,20 @@ function dehydrateMovie(m){
     }
 
     function extractDriveFileIdFromUrl(url) {
-      const m = String(url || "").match(/[?&]id=([^&]+)/) || String(url || "").match(/\/d\/([^/?#]+)/);
-      return m ? decodeURIComponent(m[1]) : "";
+      const s = String(url || "");
+      let m = s.match(/[?&]id=([^&]+)/);
+      if (m) return decodeURIComponent(m[1]);
+      m = s.match(/\/d\/([^/?#=]+)/);
+      if (m) return decodeURIComponent(m[1]);
+      m = s.match(/lh3\.googleusercontent\.com\/d\/([^/=?#]+)/);
+      if (m) return decodeURIComponent(m[1]);
+      return "";
     }
 
     function driveThumbnailUrl(fileId) {
       if (!fileId) return "";
-      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w500`;
+      // googleusercontent is more reliable for <img> tags than drive.google.com/thumbnail
+      return `https://lh3.googleusercontent.com/d/${fileId}=w500`;
     }
 
     function firstEpisodeFileId(item) {
@@ -272,23 +279,24 @@ function dehydrateMovie(m){
 
     function applyUserOverlays(item) {
       const saved = userState[item.id] || {};
-      let poster = saved.customPoster || item.poster || posterCache[item.id] || "";
+      let poster = saved.customPoster || "";
       if (item.type === "show") {
-        // Never force-replace a good Drive poster. Only fill gaps / strip TMDB.
+        // Shows: trust data file poster / posterFileId over localStorage cache
+        // (cache often holds dead episode thumbnails after a link cleanup).
         if (item.posterFileId) {
           poster = driveThumbnailUrl(item.posterFileId);
-        } else if (!poster || isTmdbPosterUrl(poster)) {
+        } else if (item.poster && !isTmdbPosterUrl(item.poster)) {
+          // Normalize any Drive poster URL to googleusercontent
+          const pid = extractDriveFileIdFromUrl(item.poster);
+          poster = pid ? driveThumbnailUrl(pid) : item.poster;
+        } else if (poster && !isTmdbPosterUrl(poster)) {
+          const pid = extractDriveFileIdFromUrl(poster);
+          poster = pid ? driveThumbnailUrl(pid) : poster;
+        } else {
           poster = drivePosterFromShow(item) || "";
-        } else if (isTmdbPosterUrl(poster)) {
-          poster = "";
         }
-        // If this poster file was explicitly removed as a broken episode, rebind.
-        const posterId = extractDriveFileIdFromUrl(poster);
-        if (posterId && isEpisodeRemoved(item.id, { fileId: posterId })) {
-          poster = item.posterFileId
-            ? driveThumbnailUrl(item.posterFileId)
-            : driveThumbnailUrl(firstEpisodeFileId(item));
-        }
+      } else {
+        poster = poster || posterCache[item.id] || item.poster || "";
       }
       return {
         ...item,
@@ -2177,6 +2185,7 @@ function dehydrateMovie(m){
       let removedDuplicatePoster = false;
       for (const item of library) {
         if (!item.poster) continue;
+        if (item.type === "show") continue; // shows use dedicated Drive posters — never wipe as "duplicates"
         const identity = posterIdentity(item.poster);
         if (!identity) continue;
         if (seenPosterIdentities.has(identity) && !userState[item.id]?.customPoster) {
@@ -2517,7 +2526,7 @@ async function refreshAllPosters() {
 
       el.innerHTML = `
         <div class="cv-hero-bg ${hasPoster ? "" : "no-art"}" ${hasPoster ? `style="background-image: url('${safePosterCss}')"` : ""}></div>
-        ${hasPoster ? `<img class="cv-hero-poster" src="${escapeHtml(m.poster)}" alt="" draggable="false" onerror="this.style.display='none'" />` : ""}
+        ${hasPoster ? `<img class="cv-hero-poster" src="${escapeHtml(m.poster)}" alt="" draggable="false" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
         <div class="cv-hero-shade-left"></div>
         <div class="cv-hero-shade-top"></div>
         <div class="cv-hero-shade-bottom"></div>
@@ -2770,7 +2779,7 @@ async function refreshAllPosters() {
               loading="lazy"
               draggable="false"
               style="display:${hasPoster ? "block" : "none"}"
-              onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+              referrerpolicy="no-referrer" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
             />
             <div class="poster-fallback" data-poster-fb="${m.id}" style="display:${hasPoster ? "none" : "flex"}">
               <span>${safeTitle}</span>
@@ -3310,7 +3319,7 @@ async function refreshAllPosters() {
             <div class="ios-list-row">
               ${
                 m.poster
-                  ? `<img class="ios-list-thumb" src="${m.poster}" alt="${escapeHtml(m.title)}" loading="lazy" onclick="watchInSite('${m.id}')" onerror="this.style.display='none'" />`
+                  ? `<img class="ios-list-thumb" src="${m.poster}" alt="${escapeHtml(m.title)}" loading="lazy" onclick="watchInSite('${m.id}')" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
                   : `<div class="ios-list-thumb-fb" onclick="watchInSite('${m.id}')">${m.year}</div>`
               }
               <div class="ios-list-main" onclick="openModal('${m.id}')">
