@@ -2,54 +2,47 @@
 (() => {
   "use strict";
 
-  const API =
-    "https://cinevault-storage-api.theandrewellis12.workers.dev/api/storage";
-
-  const TOKEN_KEY = "cinevault_storage_session";
-  const EXPIRY_KEY = "cinevault_storage_expiry";
+  const API = "https://cinevault-storage-api.theandrewellis12.workers.dev/api/storage";
+  const SESSION_KEY = "cinevault_storage_session";
 
   const labels = {
     overview: ["Overview", "Monitor connected storage and manage your media uploads."],
-    accounts: ["Accounts", "Authorize and monitor your Google accounts."],
-    uploads: ["Upload center", "Prepare media uploads to authorized Google Drive accounts."],
+    accounts: ["Accounts", "Authorize and monitor the Google accounts you control."],
+    uploads: ["Upload center", "Send authorized media files to a connected Google Drive."],
     history: ["Upload history", "Review completed, pending, and failed transfers."],
     settings: ["Settings", "Configure upload behavior and storage preferences."]
   };
 
   let selectedFiles = [];
-  let serviceAvailable = false;
-  let authenticated = false;
+  let backendReady = false;
+  let sessionToken = sessionStorage.getItem(SESSION_KEY) || "";
 
   const $ = id => document.getElementById(id);
 
-  function getToken() {
-    const token = sessionStorage.getItem(TOKEN_KEY);
-    const expiry = Number(sessionStorage.getItem(EXPIRY_KEY));
+  function showView(name, updateHash = true) {
+    if (!labels[name]) name = "overview";
 
-    if (!token || !expiry || Date.now() >= expiry * 1000) {
-      clearSession();
-      return null;
+    document.querySelectorAll(".view").forEach(v =>
+      v.classList.toggle("active", v.id === `view-${name}`)
+    );
+
+    document.querySelectorAll(".side-link").forEach(b =>
+      b.classList.toggle("active", b.dataset.view === name)
+    );
+
+    $("page-title").textContent = labels[name][0];
+    $("page-description").textContent = labels[name][1];
+
+    if (updateHash) {
+      history.replaceState(null, "", `#${name}`);
     }
-
-    return token;
-  }
-
-  function saveSession(token, expiresAt) {
-    sessionStorage.setItem(TOKEN_KEY, token);
-    sessionStorage.setItem(EXPIRY_KEY, String(expiresAt));
-  }
-
-  function clearSession() {
-    sessionStorage.removeItem(TOKEN_KEY);
-    sessionStorage.removeItem(EXPIRY_KEY);
   }
 
   async function api(path, options = {}) {
     const headers = new Headers(options.headers || {});
-    const token = getToken();
 
-    if (token) {
-      headers.set("Authorization", `Bearer ${token}`);
+    if (sessionToken) {
+      headers.set("Authorization", `Bearer ${sessionToken}`);
     }
 
     const response = await fetch(`${API}${path}`, {
@@ -58,35 +51,23 @@
       credentials: "omit"
     });
 
-    const data = response.status === 204 ? null : await response.json();
+    let data = null;
+
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
 
     if (!response.ok) {
-      if (response.status === 401) {
-        clearSession();
-        authenticated = false;
-      }
-
-      throw new Error(data?.error || `Storage service returned ${response.status}`);
+      const error = new Error(
+        data.error || `Storage service returned ${response.status}`
+      );
+      error.status = response.status;
+      throw error;
     }
 
     return data;
-  }
-
-  function showView(name) {
-    if (!labels[name]) return;
-
-    document.querySelectorAll(".view").forEach(view => {
-      view.classList.toggle("active", view.id === `view-${name}`);
-    });
-
-    document.querySelectorAll(".side-link").forEach(button => {
-      button.classList.toggle("active", button.dataset.view === name);
-    });
-
-    $("page-title").textContent = labels[name][0];
-    $("page-description").textContent = labels[name][1];
-
-    history.replaceState(null, "", `#${name}`);
   }
 
   function humanBytes(value) {
@@ -98,18 +79,10 @@
     return `${(n / 1024 ** 3).toFixed(2)} GB`;
   }
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[character]);
-  }
+  function setBackendState(ready) {
+    backendReady = ready;
 
-  function setServiceState(available) {
-    serviceAvailable = available;
+    $("backend-notice").hidden = ready;
 
     [
       "connect-account-top",
@@ -117,26 +90,27 @@
       "connect-empty",
       "connect-empty-accounts"
     ].forEach(id => {
-      const element = $(id);
-      if (element) element.disabled = !available;
+      const el = $(id);
+      if (el) el.disabled = !ready;
     });
 
     $("start-upload").disabled = true;
-    $("upload-status").textContent =
-      "Uploads will be enabled after the secure Drive upload system is implemented.";
+
+    $("upload-status").textContent = ready
+      ? "Storage service online. Connect your Google account to continue."
+      : "Storage service is unavailable. Please try again later.";
   }
 
-  function setAuthState(ready, message = "") {
-    authenticated = ready;
+  function clearAccountDisplay() {
+    $("overview-accounts").innerHTML = "";
+    $("accounts-list").innerHTML = "";
+    $("overview-activity").innerHTML = "";
+    $("history-list").innerHTML = "";
 
-    const notice = $("backend-notice");
-    notice.hidden = ready;
-
-    if (!ready) {
-      notice.querySelector("strong").textContent = "Google account connection required";
-      notice.querySelector("p").textContent =
-        message || "Connect your authorized Google account to load live storage information.";
-    }
+    $("stat-accounts").textContent = "0";
+    $("stat-used").textContent = "—";
+    $("stat-free").textContent = "—";
+    $("stat-uploads").textContent = "0";
   }
 
   function renderAccounts(accounts = []) {
@@ -146,183 +120,173 @@
     ];
 
     if (!accounts.length) {
-      $("stat-accounts").textContent = "0";
-      $("stat-used").textContent = "0 MB";
-      $("stat-free").textContent = "0 MB";
-
-      targets.forEach((target, index) => {
-        target.className = "empty-state" + (index === 0 ? " compact" : "");
-        target.innerHTML = index === 0
-          ? `<div class="empty-icon">▤</div>
-             <strong>No accounts connected</strong>
-             <p>Connect a Google account to display its Drive storage.</p>
-             <button class="secondary-button" id="connect-empty">Connect Google account</button>`
-          : `<div class="empty-icon large">▤</div>
-             <strong>No Google accounts connected</strong>
-             <p>Connect your authorized Google account to get started.</p>
-             <button class="secondary-button" id="connect-empty-accounts">Connect account</button>`;
-
-        const button = target.querySelector("button");
-        if (button) {
-          button.disabled = !serviceAvailable;
-          button.addEventListener("click", connectAccount);
-        }
-      });
-
+      targets.forEach(target => target.innerHTML = "");
       return;
     }
 
-    targets.forEach((target, index) => {
-      target.className = index === 0
+    targets.forEach((target, idx) => {
+      target.className = idx === 0
         ? "account-list compact"
         : "account-list";
 
-      target.innerHTML = accounts.map(account => {
-        const used = Number(account.storageUsedBytes) || 0;
-        const total = Number(account.storageQuotaBytes) || 0;
-        const percent = total ? Math.min(100, used / total * 100) : 0;
+      target.innerHTML = accounts.map(a => {
+        const used = Number(a.storageUsedBytes) || 0;
+        const total = Number(a.storageQuotaBytes) || 0;
+        const pct = total ? Math.min(100, used / total * 100) : 0;
+        const email = escapeHtml(a.email || "Google account");
 
         return `
           <article class="account-row">
             <div class="account-top">
               <div>
-                <strong>${escapeHtml(account.email || "Google account")}</strong>
-                <small>${escapeHtml(account.displayName || "Connected Google Drive")}</small>
+                <strong>${email}</strong>
+                <small>${escapeHtml(a.displayName || "Connected Google Drive")}</small>
               </div>
               <span class="account-state">Connected</span>
             </div>
             <div class="meter">
-              <span style="width:${percent.toFixed(1)}%"></span>
+              <span style="width:${pct.toFixed(1)}%"></span>
             </div>
             <div class="account-meta">
               <span>${humanBytes(used)} used</span>
               <span>${total ? humanBytes(total) : "Quota unavailable"}</span>
             </div>
-          </article>`;
+          </article>
+        `;
       }).join("");
     });
 
     $("stat-accounts").textContent = accounts.length;
 
     $("stat-used").textContent = humanBytes(
-      accounts.reduce((sum, account) =>
-        sum + (Number(account.storageUsedBytes) || 0), 0)
+      accounts.reduce(
+        (sum, a) => sum + (Number(a.storageUsedBytes) || 0),
+        0
+      )
     );
 
     $("stat-free").textContent = humanBytes(
-      accounts.reduce((sum, account) => {
-        const total = Number(account.storageQuotaBytes) || 0;
-        const used = Number(account.storageUsedBytes) || 0;
-        return sum + Math.max(0, total - used);
-      }, 0)
+      accounts.reduce(
+        (sum, a) => sum + Math.max(
+          0,
+          (Number(a.storageQuotaBytes) || 0) -
+          (Number(a.storageUsedBytes) || 0)
+        ),
+        0
+      )
     );
   }
 
   function renderHistory(items = []) {
-    const overview = $("overview-activity");
-    const historyList = $("history-list");
-
-    if (!items.length) {
-      overview.className = "empty-state compact";
-      overview.innerHTML = `
-        <div class="empty-icon">◷</div>
-        <strong>No activity yet</strong>
-        <p>Upload events will appear here when uploads are enabled.</p>`;
-
-      historyList.className = "empty-state";
-      historyList.innerHTML = `
-        <div class="empty-icon large">◷</div>
-        <strong>No upload history</strong>
-        <p>Completed transfers will appear here.</p>`;
-
-      return;
-    }
-
     const html = items.slice(0, 8).map(item => `
       <div class="activity-row">
         <strong>${escapeHtml(item.fileName || "Media upload")}</strong>
         <span>${escapeHtml(item.status || "Unknown")}</span>
-      </div>`).join("");
+      </div>
+    `).join("");
 
-    overview.className = "activity-list";
-    overview.innerHTML = html;
+    $("overview-activity").innerHTML =
+      html || "<span>No upload activity yet.</span>";
 
-    historyList.className = "activity-list";
-    historyList.innerHTML = html;
+    $("history-list").innerHTML =
+      html || "<span>No upload history yet.</span>";
+
+    $("history-list").className = "activity-list";
   }
 
-  async function exchangeHandoff() {
-    const hash = location.hash.slice(1);
-    const params = new URLSearchParams(hash);
-    const handoff = params.get("handoff");
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
+  }
 
-    if (params.has("oauth_error")) {
-      history.replaceState(null, "", "#overview");
-      throw new Error("Google authorization failed. Please try connecting again.");
+  async function checkHealth() {
+    try {
+      await api("/health");
+      setBackendState(true);
+      return true;
+    } catch (error) {
+      console.error("Storage health check failed:", error);
+      setBackendState(false);
+      return false;
     }
+  }
 
-    if (!handoff) return;
-
-    // Remove the one-time code from the visible URL immediately.
-    history.replaceState(null, "", "#overview");
-
+  async function exchangeHandoff(code) {
     const result = await api("/session/exchange", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: handoff })
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ code })
     });
 
-    saveSession(result.token, result.expiresAt);
-  }
-
-  async function connectAccount() {
-    if (!serviceAvailable) return;
-
-    try {
-      const result = await api("/google/connect");
-
-      if (!result?.authorizationUrl) {
-        throw new Error("Google authorization URL missing.");
-      }
-
-      location.assign(result.authorizationUrl);
-    } catch (error) {
-      alert(`Could not start Google authorization. ${error.message}`);
+    if (!result.token) {
+      throw new Error("The server did not return a session token.");
     }
+
+    sessionToken = result.token;
+    sessionStorage.setItem(SESSION_KEY, sessionToken);
   }
 
   async function loadDashboard() {
+    if (!backendReady) return;
+
+    if (!sessionToken) {
+      clearAccountDisplay();
+      $("upload-status").textContent =
+        "Connect your Google account to view storage information.";
+      return;
+    }
+
     try {
-      const healthResponse = await fetch(`${API}/health`, {
-        credentials: "omit"
-      });
-
-      if (!healthResponse.ok) {
-        throw new Error("Storage service unavailable.");
-      }
-
-      setServiceState(true);
-
       const data = await api("/overview");
 
-      setAuthState(true);
       renderAccounts(data.accounts || []);
       renderHistory(data.recentUploads || []);
 
       $("stat-uploads").textContent =
         Number(data.uploadsThisMonth) || 0;
 
+      $("upload-status").textContent =
+        "Google Drive connected. File uploads are not enabled yet.";
+
     } catch (error) {
-      if (!serviceAvailable) {
-        setAuthState(false, "The storage service could not be reached. Please try again later.");
-        return;
+      console.error("Dashboard loading failed:", error);
+
+      if (error.status === 401) {
+        sessionToken = "";
+        sessionStorage.removeItem(SESSION_KEY);
+        clearAccountDisplay();
+
+        $("upload-status").textContent =
+          "Your session expired. Please reconnect Google.";
+      } else {
+        $("upload-status").textContent =
+          "Could not load Google Drive information.";
+      }
+    }
+  }
+
+  async function connectAccount() {
+    if (!backendReady) return;
+
+    try {
+      const result = await api("/google/connect");
+
+      if (!result.authorizationUrl) {
+        throw new Error("Authorization URL missing.");
       }
 
-      setAuthState(false,
-        error.message.includes("Authentication")
-          ? "Connect your authorized Google account to view your storage."
-          : error.message
-      );
+      location.href = result.authorizationUrl;
+
+    } catch (error) {
+      console.error("Google connection failed:", error);
+      alert(`Could not start Google authorization. ${error.message}`);
     }
   }
 
@@ -336,86 +300,129 @@
         <div class="file-row">
           <strong>${escapeHtml(file.name)}</strong>
           <span>${humanBytes(file.size)}</span>
-        </div>`).join("");
+        </div>
+      `).join("");
     }
 
     $("clear-files").disabled = !selectedFiles.length;
 
-    // Uploads intentionally remain disabled until implemented.
+    // Uploads are intentionally disabled on the server for now.
     $("start-upload").disabled = true;
   }
 
-  function initializeEvents() {
-    document.querySelectorAll("[data-view]").forEach(button => {
-      button.addEventListener("click", () => showView(button.dataset.view));
-    });
+  async function startUploads() {
+    if (!backendReady || !sessionToken || !selectedFiles.length) return;
 
-    document.querySelectorAll("[data-go]").forEach(button => {
-      button.addEventListener("click", () => showView(button.dataset.go));
-    });
+    const status = $("upload-status");
+    status.textContent = "Uploads are not enabled yet.";
 
-    [
-      "connect-account-top",
-      "connect-account",
-      "connect-empty",
-      "connect-empty-accounts"
-    ].forEach(id => {
-      const element = $(id);
-      if (element) element.addEventListener("click", connectAccount);
-    });
+    try {
+      await api("/uploads", { method: "POST" });
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
 
-    const dropZone = document.querySelector(".drop-zone");
+  function handleOAuthHash() {
+    const params = new URLSearchParams(location.hash.slice(1));
 
-    $("media-files").addEventListener("change", event => {
-      selectedFiles = Array.from(event.target.files || []);
-      renderFileSelection();
-    });
+    const handoff = params.get("handoff");
+    const oauthError = params.get("oauth_error");
 
-    ["dragenter", "dragover"].forEach(type => {
-      dropZone.addEventListener(type, event => {
-        event.preventDefault();
-        dropZone.classList.add("drag-over");
-      });
-    });
+    if (oauthError) {
+      history.replaceState(null, "", "#overview");
+      alert(`Google authorization failed: ${oauthError}`);
+      return null;
+    }
 
-    ["dragleave", "drop"].forEach(type => {
-      dropZone.addEventListener(type, event => {
-        event.preventDefault();
-        dropZone.classList.remove("drag-over");
-      });
-    });
+    if (handoff) {
+      history.replaceState(null, "", "#overview");
+      return handoff;
+    }
 
-    dropZone.addEventListener("drop", event => {
-      selectedFiles = Array.from(event.dataTransfer?.files || [])
-        .filter(file =>
-          file.type.startsWith("video/") ||
-          /\.(mkv|mp4|mov|avi|m4v|webm)$/i.test(file.name)
-        );
-
-      renderFileSelection();
-    });
-
-    $("clear-files").addEventListener("click", () => {
-      selectedFiles = [];
-      $("media-files").value = "";
-      renderFileSelection();
-    });
+    return null;
   }
 
   async function initialize() {
-    initializeEvents();
+    const handoff = handleOAuthHash();
+    const initialHash = location.hash.slice(1);
 
-    const initial = location.hash.slice(1);
-    showView(labels[initial] ? initial : "overview");
+    showView(labels[initialHash] ? initialHash : "overview", false);
 
-    try {
-      await exchangeHandoff();
-    } catch (error) {
-      setAuthState(false, error.message);
+    const healthy = await checkHealth();
+
+    if (!healthy) return;
+
+    if (handoff) {
+      try {
+        await exchangeHandoff(handoff);
+      } catch (error) {
+        console.error("Session exchange failed:", error);
+        sessionToken = "";
+        sessionStorage.removeItem(SESSION_KEY);
+        alert(`Google connected, but dashboard login failed: ${error.message}`);
+      }
     }
 
     await loadDashboard();
   }
+
+  document.querySelectorAll("[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => showView(btn.dataset.view));
+  });
+
+  document.querySelectorAll("[data-go]").forEach(btn => {
+    btn.addEventListener("click", () => showView(btn.dataset.go));
+  });
+
+  [
+    "connect-account-top",
+    "connect-account",
+    "connect-empty",
+    "connect-empty-accounts"
+  ].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("click", connectAccount);
+  });
+
+  const dropZone = document.querySelector(".drop-zone");
+
+  $("media-files").addEventListener("change", event => {
+    selectedFiles = Array.from(event.target.files || []);
+    renderFileSelection();
+  });
+
+  ["dragenter", "dragover"].forEach(type => {
+    dropZone.addEventListener(type, event => {
+      event.preventDefault();
+      dropZone.classList.add("drag-over");
+    });
+  });
+
+  ["dragleave", "drop"].forEach(type => {
+    dropZone.addEventListener(type, event => {
+      event.preventDefault();
+      dropZone.classList.remove("drag-over");
+    });
+  });
+
+  dropZone.addEventListener("drop", event => {
+    selectedFiles = Array.from(event.dataTransfer?.files || [])
+      .filter(file =>
+        file.type.startsWith("video/") ||
+        /\.(mkv|mp4|mov|avi|m4v|webm)$/i.test(file.name)
+      );
+
+    renderFileSelection();
+  });
+
+  $("clear-files").addEventListener("click", () => {
+    selectedFiles = [];
+    $("media-files").value = "";
+    renderFileSelection();
+  });
+
+  $("start-upload").addEventListener("click", startUploads);
 
   initialize();
 })();
