@@ -1,7 +1,6 @@
 (() => {
   "use strict";
-  const API = "/api/storage";
-  const labels = {
+const API = "https://cinevault-storage-api.theandrewellis12.workers.dev/api/storage";  const labels = {
     overview: ["Overview", "Monitor connected storage and manage your media uploads."],
     accounts: ["Accounts", "Authorize and monitor the Google accounts you control."],
     uploads: ["Upload center", "Send authorized media files to a connected Google Drive."],
