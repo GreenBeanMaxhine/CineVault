@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Storage Management — CineVault</title>
+  <link rel="stylesheet" href="storage.css">
+</head>
+<body>
+  <div class="storage-app">
+    <aside class="sidebar" aria-label="Storage navigation">
+      <a class="brand" href="./index.html"><span class="brand-mark">CV</span><span><strong>CINEVAULT</strong><small>STORAGE MANAGEMENT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
+      <button class="side-link" data-view="accounts"><span class="nav-icon">▤</span>Accounts</button>
+      <button class="side-link" data-view="uploads"><span class="nav-icon">↑</span>Upload center</button>
+      <button class="side-link" data-view="history"><span class="nav-icon">◷</span>Upload history</button>
+      <div class="side-label settings-label">PREFERENCES</div>
+      <button class="side-link" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>Dashboard interface ready</span><a href="./index.html">Back to CineVault ↗</a></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">CV</span><strong>CINEVAULT</strong></div><div class="breadcrumb">CineVault <span>/</span> Storage</div><div class="top-actions"><span class="environment-pill"><i></i> Admin workspace</span><a class="back-link" href="./index.html">← Movie library</a></div></header>
+
+      <section class="page-heading"><div><div class="eyebrow">STORAGE ADMINISTRATION</div><h1 id="page-title">Overview</h1><p id="page-description">Monitor connected storage and manage your media uploads.</p></div><button class="primary-button" id="connect-account-top">＋ Connect account</button></section>
+
+      <div class="notice" id="backend-notice"><span class="notice-icon">i</span><div><strong>Backend not connected yet</strong><p>This dashboard interface is ready, but Google account connections, live storage figures, and uploads require the secure Cloudflare Worker and Google OAuth setup. No account data is being simulated.</p></div></div>
+
+      <section class="view active" id="view-overview">
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-label">Connected accounts</div><div class="stat-value" id="stat-accounts">—</div><div class="stat-foot">Awaiting Google connection</div><span class="stat-symbol">▤</span></article>
+          <article class="stat-card"><div class="stat-label">Total storage used</div><div class="stat-value" id="stat-used">—</div><div class="stat-foot">Reported by connected accounts</div><span class="stat-symbol">▥</span></article>
+          <article class="stat-card"><div class="stat-label">Available storage</div><div class="stat-value" id="stat-free">—</div><div class="stat-foot">Quotas remain separate per account</div><span class="stat-symbol">◫</span></article>
+          <article class="stat-card"><div class="stat-label">Uploads this month</div><div class="stat-value" id="stat-uploads">—</div><div class="stat-foot">From the upload history</div><span class="stat-symbol">↑</span></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel storage-panel"><div class="panel-heading"><div><h2>Connected storage</h2><p>Account-level storage reported by Google Drive.</p></div><button class="text-button" data-go="accounts">Manage accounts →</button></div><div id="overview-accounts" class="empty-state compact"><div class="empty-icon">▤</div><strong>No accounts connected</strong><p>Connect a Google account to display its actual Drive storage.</p><button class="secondary-button" id="connect-empty">Connect Google account</button></div></article>
+          <article class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Latest upload and account events.</p></div><button class="text-button" data-go="history">View history →</button></div><div id="overview-activity" class="empty-state compact"><div class="empty-icon">◷</div><strong>No activity yet</strong><p>Upload events will appear here after the backend is configured.</p></div></article>
+        </div>
+        <div class="panel guidance-panel"><div class="guidance-mark">✓</div><div><strong>Storage stays account-specific</strong><p>Google Drive does not merge separate accounts into one shared quota. This dashboard will show each account's own usage and only route uploads to accounts you have authorized and are permitted to use under Google's terms.</p></div></div>
+      </section>
+
+      <section class="view" id="view-accounts">
+        <div class="section-toolbar"><div><h2>Google accounts</h2><p>Authorize and monitor the accounts you control.</p></div><button class="primary-button" id="connect-account">＋ Connect Google account</button></div>
+        <div class="panel"><div id="accounts-list" class="empty-state"><div class="empty-icon large">▤</div><strong>No Google accounts connected</strong><p>Once the secure OAuth backend is configured, you can connect an account here. CineVault will request only the Drive permissions needed for its storage features.</p><button class="secondary-button" id="connect-empty-accounts">Connect account</button></div></div>
+        <p class="fine-print">Connecting an account requires Google's authorization screen. Passwords are never requested or stored by CineVault.</p>
+      </section>
+
+      <section class="view" id="view-uploads">
+        <div class="section-toolbar"><div><h2>Upload center</h2><p>Choose media files to send to an authorized Drive account.</p></div></div>
+        <div class="upload-layout">
+          <div class="panel upload-panel"><label class="drop-zone" for="media-files"><span class="upload-symbol">↑</span><strong>Choose media files</strong><span>or drag and drop them here</span><small>Large-file resumable upload will be supported by the backend.</small><input id="media-files" type="file" multiple accept="video/*,.mkv,.mp4,.mov,.avi,.m4v,.webm"></label><div class="selected-files" id="selected-files"><span>No files selected</span></div><div class="upload-actions"><button class="secondary-button" id="clear-files" disabled>Clear selection</button><button class="primary-button" id="start-upload" disabled>Upload files</button></div><div class="inline-status" id="upload-status" role="status">Uploads are unavailable until the backend is configured.</div></div>
+          <aside class="panel upload-info"><h3>Upload behavior</h3><ul><li>Check available capacity before starting.</li><li>Use resumable uploads for large media files.</li><li>Record each Drive file ID in the CineVault catalog.</li><li>Do not delete a local/original copy until upload verification succeeds.</li></ul><div class="info-callout">Only upload files you own or have permission to store. Each Google account remains subject to its own quota and Google's policies.</div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-history"><div class="section-toolbar"><div><h2>Upload history</h2><p>Review successful, pending, and failed transfers.</p></div></div><div class="panel"><div id="history-list" class="empty-state"><div class="empty-icon large">◷</div><strong>No upload history</strong><p>Completed transfers and errors will be listed here when the backend is connected.</p></div></div></section>
+
+      <section class="view" id="view-settings"><div class="section-toolbar"><div><h2>Settings</h2><p>Configure storage behavior and dashboard preferences.</p></div></div><div class="panel settings-card"><div class="setting-row"><div><strong>Upload threshold</strong><p>Keep a safety margin instead of filling an account to its limit.</p></div><select id="threshold" disabled><option>5% free space</option><option selected>10% free space</option><option>15% free space</option><option>20% free space</option></select></div><div class="setting-row"><div><strong>Automatic account selection</strong><p>Choose among authorized accounts with enough available space, subject to each account's limits and applicable terms.</p></div><label class="switch disabled"><input type="checkbox" disabled><span></span></label></div><div class="setting-row"><div><strong>Upload verification</strong><p>Verify the Drive file metadata before adding it to the CineVault library.</p></div><label class="switch"><input type="checkbox" checked disabled><span></span></label></div></div><p class="fine-print">Settings will become editable after the backend and persistent storage database are configured.</p></section>
+
+      <footer class="page-footer">CineVault Storage <span>·</span> Separate administration page <span>·</span> No live account data loaded</footer>
+    </main>
+  </div>
+  <script src="storage.js"></script>
+</body>
+</html>
