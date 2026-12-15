@@ -1,6 +1,6 @@
-const CACHE_NAME = "cinevault-shell-v6";
+const CACHE_NAME = "cinevault-shell-v5";
 // Minimal offline shell only — JS/CSS/data always try network first so deploys show up without ?v= bumps
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./storage.html", "./storage.css", "./storage.js"];
+const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
